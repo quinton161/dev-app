@@ -1,0 +1,142 @@
+import NextAuth from "next-auth";
+import Credentials from "next-auth/providers/credentials";
+import bcrypt from "bcryptjs";
+
+import { UserRole } from "@/src/generated/prisma/enums";
+import { prisma } from "@/src/lib/prisma";
+
+function isUserRole(value: unknown): value is UserRole {
+  return (
+    typeof value === "string" &&
+    Object.values(UserRole).some((role) => role === value)
+  );
+}
+
+export const { handlers, auth, signIn, signOut } = NextAuth({
+  trustHost: true,
+  session: {
+    strategy: "jwt",
+    maxAge: 60 * 60 * 8,
+  },
+  pages: {
+    signIn: "/login",
+  },
+  providers: [
+    Credentials({
+      credentials: {
+        email: { label: "Email", type: "email" },
+        password: { label: "Password", type: "password" },
+      },
+      async authorize(credentials) {
+        const identifier =
+          typeof credentials?.email === "string"
+            ? credentials.email.trim().toLowerCase()
+            : "";
+        const password =
+          typeof credentials?.password === "string"
+            ? credentials.password
+            : "";
+        if (!identifier || !password) {
+          return null;
+        }
+
+        // Sign-in accepts either the verified email address or the optional username.
+        const user = await prisma.user.findFirst({
+          where: {
+            OR: [{ email: identifier }, { username: identifier }],
+          },
+        });
+
+        if (
+          !user ||
+          !user.isActive ||
+          user.registrationStatus === "REJECTED"
+        ) {
+          return null;
+        }
+
+        const passwordIsValid = await bcrypt.compare(
+          password,
+          user.passwordHash,
+        );
+
+        if (!passwordIsValid) {
+          return null;
+        }
+
+        return {
+          id: user.id,
+          name: `${user.firstName} ${user.lastName}`,
+          email: user.email,
+          role: user.role,
+          mustChangePassword: user.mustChangePassword,
+        };
+      },
+    }),
+  ],
+  callbacks: {
+    async jwt({ token, user }) {
+      const userId =
+        typeof user?.id === "string"
+          ? user.id
+          : typeof token.id === "string"
+            ? token.id
+            : token.sub;
+
+      if (typeof userId !== "string") {
+        return null;
+      }
+
+      const [currentUser] = await prisma.$queryRaw<
+        Array<{
+          id: string;
+          firstName: string;
+          lastName: string;
+          email: string;
+          role: string;
+          isActive: boolean;
+          mustChangePassword: boolean;
+        }>
+      >`
+        SELECT
+          "id",
+          "firstName",
+          "lastName",
+          "email",
+          "role",
+          "isActive",
+          "mustChangePassword"
+        FROM "User"
+        WHERE "id" = ${userId}
+        LIMIT 1
+      `;
+
+      if (!currentUser?.isActive || !isUserRole(currentUser.role)) {
+        return null;
+      }
+
+      token.id = currentUser.id;
+      token.name = `${currentUser.firstName} ${currentUser.lastName}`;
+      token.email = currentUser.email;
+      token.role = currentUser.role;
+      token.mustChangePassword = currentUser.mustChangePassword;
+
+      return token;
+    },
+    async session({ session, token }) {
+      if (
+        !session.user ||
+        typeof token.id !== "string" ||
+        !isUserRole(token.role) ||
+        typeof token.mustChangePassword !== "boolean"
+      ) {
+        throw new Error("Invalid authentication session");
+      }
+
+      session.user.id = token.id;
+      session.user.role = token.role;
+      session.user.mustChangePassword = token.mustChangePassword;
+      return session;
+    },
+  },
+});

@@ -1,26 +1,356 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #eef2fb;
+  --foreground: #0b1220;
+
+  /* UHMS brand */
+  --uhms-navy: #0b2a6f;
+  --uhms-blue: #1d4ed8;
+  --uhms-blue-soft: #e8efff;
+  --uhms-sidebar: #10367f;
+  --uhms-sidebar-deep: #0a2456;
+
+  /* Surfaces */
+  --surface: #ffffff;
+  --canvas: #eef2fb;
+  --hairline: #e4eaf4;
+
+  /* Glass system */
+  --glass-edge: rgba(255, 255, 255, 0.62);
+  --glass-edge-bright: rgba(255, 255, 255, 0.92);
+  --glass-shadow: 0 10px 34px -18px rgba(15, 23, 42, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --glass-shadow-lift: 0 26px 54px -26px rgba(15, 23, 42, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --glass-shadow-pop: 0 30px 70px -28px rgba(15, 23, 42, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --ease-glass: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-hairline: var(--hairline);
+  --color-uhms-navy: var(--uhms-navy);
+  --color-uhms-blue: var(--uhms-blue);
+  --color-uhms-blue-soft: var(--uhms-blue-soft);
+  --color-uhms-sidebar: var(--uhms-sidebar);
+  --color-uhms-sidebar-deep: var(--uhms-sidebar-deep);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --shadow-panel:
+    0 1px 2px rgba(15, 23, 42, 0.04), 0 18px 40px -28px rgba(15, 23, 42, 0.45);
+  --shadow-raised:
+    0 1px 2px rgba(15, 23, 42, 0.06), 0 26px 50px -30px rgba(15, 23, 42, 0.55);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  min-height: 100%;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+  background-color: #eef2fb;
+  background-image:
+    radial-gradient(
+      1100px 680px at 4% -12%,
+      rgba(168, 195, 255, 0.7),
+      transparent 62%
+    ),
+    radial-gradient(
+      920px 620px at 104% -4%,
+      rgba(196, 231, 255, 0.78),
+      transparent 58%
+    ),
+    radial-gradient(
+      980px 720px at 88% 104%,
+      rgba(255, 214, 194, 0.55),
+      transparent 60%
+    ),
+    radial-gradient(
+      700px 560px at 18% 96%,
+      rgba(214, 205, 255, 0.5),
+      transparent 62%
+    ),
+    linear-gradient(180deg, #f8faff 0%, #e9effb 48%, #f2f5fd 100%);
+  background-attachment: fixed;
+}
+
+/* One visible focus treatment for every interactive element. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--uhms-blue);
+  outline-offset: 2px;
+  border-radius: 0.75rem;
+}
+
+::selection {
+  background: rgba(29, 78, 216, 0.18);
+  color: var(--uhms-navy);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Ambient environment                                                       */
+/* -------------------------------------------------------------------------- */
+
+.ambient-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(76px);
+  opacity: 0.55;
+  animation: ambient-drift 30s var(--ease-glass) infinite alternate;
+  will-change: transform;
+}
+
+.ambient-blob-a {
+  top: -14%;
+  left: -6%;
+  height: 34rem;
+  width: 34rem;
+  background: radial-gradient(circle, rgba(96, 138, 255, 0.55), transparent 68%);
+}
+
+.ambient-blob-b {
+  top: -8%;
+  right: -8%;
+  height: 30rem;
+  width: 30rem;
+  background: radial-gradient(circle, rgba(120, 216, 255, 0.5), transparent 68%);
+  animation-delay: -8s;
+}
+
+.ambient-blob-c {
+  bottom: -18%;
+  right: 6%;
+  height: 32rem;
+  width: 32rem;
+  background: radial-gradient(circle, rgba(255, 183, 150, 0.42), transparent 68%);
+  animation-delay: -16s;
+}
+
+.ambient-blob-d {
+  bottom: -20%;
+  left: 2%;
+  height: 28rem;
+  width: 28rem;
+  background: radial-gradient(circle, rgba(170, 150, 255, 0.4), transparent 68%);
+  animation-delay: -22s;
+}
+
+.ambient-blob-e {
+  top: 26%;
+  left: 38%;
+  height: 30rem;
+  width: 30rem;
+  background: radial-gradient(circle, rgba(139, 168, 255, 0.34), transparent 70%);
+  animation-delay: -11s;
+}
+
+@keyframes ambient-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, -4%, 0) scale(1.1);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Glass surfaces                                                            */
+/* -------------------------------------------------------------------------- */
+
+.glass-panel {
+  background: linear-gradient(
+    152deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(233, 241, 255, 0.28) 58%,
+    rgba(255, 255, 255, 0.38) 100%
+  );
+  -webkit-backdrop-filter: blur(28px) saturate(175%);
+  backdrop-filter: blur(28px) saturate(175%);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-strong {
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.68) 100%
+  );
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  backdrop-filter: blur(32px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-subtle {
+  background: rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.44);
+}
+
+.glass-inset {
+  background: rgba(255, 255, 255, 0.38);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.glass-popover {
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(30px) saturate(185%);
+  backdrop-filter: blur(30px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: var(--glass-shadow-pop);
+}
+
+/* Soft highlight along the top edge. Deliberately does not set position, so
+   the utility class on the element keeps control of its own layout. */
+.glass-sheen {
+  isolation: isolate;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Depth and motion                                                          */
+/* -------------------------------------------------------------------------- */
+
+.lift {
+  transition:
+    transform 240ms var(--ease-glass),
+    box-shadow 240ms var(--ease-glass),
+    border-color 240ms var(--ease-glass),
+    background-color 240ms var(--ease-glass);
+  will-change: transform;
+}
+
+.lift:hover {
+  transform: translateY(-3px);
+  border-color: var(--glass-edge-bright);
+  box-shadow: var(--glass-shadow-lift);
+}
+
+.lift:active {
+  transform: translateY(-1px) scale(0.996);
+}
+
+.press {
+  transition:
+    transform 160ms var(--ease-glass),
+    box-shadow 180ms var(--ease-glass),
+    background-color 180ms var(--ease-glass),
+    color 180ms var(--ease-glass);
+}
+
+.press:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.enter {
+  animation: rise-in 560ms var(--ease-glass) both;
+}
+
+.stagger-grid > * {
+  animation: rise-in 560ms var(--ease-glass) both;
+}
+
+.stagger-grid > :nth-child(1) {
+  animation-delay: 40ms;
+}
+.stagger-grid > :nth-child(2) {
+  animation-delay: 100ms;
+}
+.stagger-grid > :nth-child(3) {
+  animation-delay: 160ms;
+}
+.stagger-grid > :nth-child(4) {
+  animation-delay: 220ms;
+}
+.stagger-grid > :nth-child(5) {
+  animation-delay: 280ms;
+}
+.stagger-grid > :nth-child(6) {
+  animation-delay: 340ms;
+}
+.stagger-grid > :nth-child(n + 7) {
+  animation-delay: 400ms;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.72),
+    transparent
+  );
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+/* Slim, professional scrollbars for navigation and data panels. */
+@supports (scrollbar-width: thin) {
+  .uhms-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.6) transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .lift:hover,
+  .lift:active,
+  .press:active {
+    transform: none;
+  }
 }
