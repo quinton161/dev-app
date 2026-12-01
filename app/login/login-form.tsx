@@ -117,11 +117,22 @@ export function LoginForm({ authError }: { authError?: string }) {
           </AuthAlert>
         )}
 
-        {authError && authError !== "CredentialsSignin" && (
+        {authError === "Configuration" && (
           <AuthAlert>
-            We could not complete sign-in. Please try again.
+            Sign-in is not available because the server is missing its
+            configuration. An administrator must set <code>AUTH_SECRET</code>{" "}
+            and <code>DATABASE_URL</code> in the hosting environment, then
+            redeploy.
           </AuthAlert>
         )}
+
+        {authError &&
+          authError !== "CredentialsSignin" &&
+          authError !== "Configuration" && (
+            <AuthAlert>
+              We could not complete sign-in. Please try again.
+            </AuthAlert>
+          )}
 
         {error ? <AuthAlert>{error}</AuthAlert> : null}
 

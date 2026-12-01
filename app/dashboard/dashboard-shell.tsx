@@ -20,6 +20,7 @@ import { formatLabel } from "@/src/components/uhms/primitives";
 import { AmbientBackground } from "@/src/components/uhms/ambient";
 import { FloatingPanel, PageTransition } from "@/src/components/uhms/motion";
 import { flattenNav, isNavActive, navForRole } from "./dashboard-nav";
+import AssistantPanel from "./assistant-panel";
 
 export default function DashboardShell({
   role,
@@ -525,6 +526,8 @@ export default function DashboardShell({
           <PageTransition routeKey={pathname}>{children}</PageTransition>
         </main>
       </div>
+
+      <AssistantPanel role={role} userName={userName} />
     </div>
   );
 }

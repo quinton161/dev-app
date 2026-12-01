@@ -20,6 +20,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   },
   pages: {
     signIn: "/login",
+    // Without this, any server-side auth error renders Auth.js's generic
+    // "There is a problem with the server configuration" page instead of
+    // returning the error code to our own login screen.
+    error: "/login",
   },
   providers: [
     Credentials({
