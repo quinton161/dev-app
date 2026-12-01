@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import type { UserRole } from "@/src/generated/prisma/enums";
+import type { UserRole } from "@/src/lib/enums";
 import { auth } from "../../auth";
 
 export async function requireRole(allowedRoles: UserRole[]) {

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Suspense } from "react";
-import type { UserRole as UserRoleType } from "@/src/generated/prisma/enums";
+import type { UserRole as UserRoleType } from "@/src/lib/enums";
 import { requireRole } from "@/src/lib/authorization";
 import {
   EmptyState,

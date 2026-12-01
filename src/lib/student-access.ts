@@ -1,4 +1,4 @@
-import { UserRole } from "@/src/generated/prisma/enums";
+import { UserRole } from "@/src/lib/enums";
 
 export const studentManagementRoles: UserRole[] = [
   UserRole.SUPER_ADMIN,

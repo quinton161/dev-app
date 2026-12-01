@@ -1,8 +1,11 @@
 import "dotenv/config";
 import bcrypt from "bcryptjs";
-import { PrismaPg } from "@prisma/adapter-pg";
-import { PrismaClient } from "../src/generated/prisma/client";
-import { UserRole } from "../src/generated/prisma/enums";
+import postgres from "@prisma/orm-postgres/runtime";
+import { contractFromJson } from "@prisma/orm-postgres/static";
+import type { Contract } from "../src/prisma/contract";
+import contractJson from "../src/prisma/contract.json" with { type: "json" };
+import type { PostgresClient } from "@prisma/orm-postgres/runtime";
+import { UserRole } from "../src/lib/enums";
 
 const testAccountDefinitions = [
   {
@@ -35,7 +38,9 @@ function readTestAccountSetting(key: string) {
   return value || undefined;
 }
 
-async function seedTestAccounts(prisma: PrismaClient) {
+type SeedClient = PostgresClient<Contract>;
+
+async function seedTestAccounts(db: SeedClient) {
   if (process.env.SEED_TEST_ACCOUNTS?.trim().toLowerCase() !== "true") {
     console.log("Test accounts skipped. Set SEED_TEST_ACCOUNTS=true to enable.");
     return;
@@ -77,15 +82,12 @@ async function seedTestAccounts(prisma: PrismaClient) {
   }
 
   for (const account of accounts) {
-    const existingUser = await prisma.user.findUnique({
-      where: { email: account.email },
-      select: {
-        role: true,
-        isActive: true,
-        student: { select: { id: true } },
-        instructor: { select: { id: true } },
-      },
-    });
+    const existingUser = await db.orm.public.User
+      .select("role", "isActive")
+      .include("student", (student) => student.select("id"))
+      .include("instructor", (instructor) => instructor.select("id"))
+      .where({ email: account.email })
+      .first();
 
     if (existingUser) {
       if (existingUser.role !== account.role || !existingUser.isActive) {
@@ -112,33 +114,29 @@ async function seedTestAccounts(prisma: PrismaClient) {
 
     const passwordHash = await bcrypt.hash(account.password, 12);
 
-    await prisma.user.create({
-      data: {
-        firstName: account.firstName,
-        lastName: account.lastName,
-        email: account.email,
-        passwordHash,
-        role: account.role,
-        isActive: true,
-        ...(account.role === UserRole.STUDENT
-          ? {
-              student: {
-                create: {
-                  studentCode: account.studentCode,
-                },
-              },
-            }
-          : {}),
-        ...(account.role === UserRole.INSTRUCTOR
-          ? {
-              instructor: {
-                create: {
-                  employeeCode: account.employeeCode,
-                },
-              },
-            }
-          : {}),
-      },
+    await db.orm.public.User.create({
+      firstName: account.firstName,
+      lastName: account.lastName,
+      email: account.email,
+      passwordHash,
+      role: account.role,
+      isActive: true,
+      ...(account.role === UserRole.STUDENT
+        ? {
+            student: (student) =>
+              student.create([
+                { studentCode: account.studentCode as string },
+              ]),
+          }
+        : {}),
+      ...(account.role === UserRole.INSTRUCTOR
+        ? {
+            instructor: (instructor) =>
+              instructor.create([
+                { employeeCode: account.employeeCode as string },
+              ]),
+          }
+        : {}),
     });
 
     console.log(`Test ${account.role} account is ready.`);
@@ -171,15 +169,16 @@ async function main() {
     throw new Error("DATABASE_URL is missing.");
   }
 
-  const prisma = new PrismaClient({
-    adapter: new PrismaPg({ connectionString }),
+  const db = postgres({
+    contract: contractFromJson<Contract>(contractJson),
+    url: connectionString,
   });
 
   try {
-    const existingUser = await prisma.user.findUnique({
-      where: { email },
-      select: { role: true, isActive: true },
-    });
+    const existingUser = await db.orm.public.User
+      .select("role", "isActive")
+      .where({ email })
+      .first();
 
     if (existingUser) {
       if (existingUser.role !== "SUPER_ADMIN" || !existingUser.isActive) {
@@ -192,23 +191,21 @@ async function main() {
     } else {
       const passwordHash = await bcrypt.hash(password, 12);
 
-      await prisma.user.create({
-        data: {
-          firstName: "System",
-          lastName: "Administrator",
-          email,
-          passwordHash,
-          role: UserRole.SUPER_ADMIN,
-          isActive: true,
-        },
+      await db.orm.public.User.create({
+        firstName: "System",
+        lastName: "Administrator",
+        email,
+        passwordHash,
+        role: UserRole.SUPER_ADMIN,
+        isActive: true,
       });
 
       console.log("The initial Super Admin account is ready.");
     }
 
-    await seedTestAccounts(prisma);
+    await seedTestAccounts(db);
   } finally {
-    await prisma.$disconnect();
+    process.exit(0);
   }
 }
 

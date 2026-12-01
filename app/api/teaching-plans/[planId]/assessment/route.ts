@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/src/lib/prisma";
+import { db } from "@/src/lib/prisma";
 import { requireCurriculumManager } from "@/src/lib/curriculum-access";
 
 export async function POST(

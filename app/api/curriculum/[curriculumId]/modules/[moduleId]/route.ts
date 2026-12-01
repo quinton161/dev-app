@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { Prisma } from "@/src/generated/prisma/client";
-import { CurriculumType } from "@/src/generated/prisma/enums";
+import { CurriculumType } from "@/src/lib/enums";
 import { z } from "zod";
-import { prisma } from "@/src/lib/prisma";
+import { db } from "@/src/lib/prisma";
 import { requireCurriculumManager } from "@/src/lib/curriculum-access";
 import { moduleDependencies } from "@/src/lib/curriculum-dependencies";
 import { recordAudit } from "@/src/lib/audit-log";

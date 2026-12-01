@@ -1,6 +1,7 @@
-import { UserRole } from "@/src/generated/prisma/enums";
-import type { Prisma } from "@/src/generated/prisma/client";
+import type { Condition, ModelAccessor } from "@prisma/orm-postgres/orm-client";
+import type { Contract } from "@/src/prisma/contract";
 import type { Session } from "next-auth";
+import { UserRole } from "@/src/lib/enums";
 
 export const cohortManagerRoles: UserRole[] = [
   UserRole.SUPER_ADMIN,
@@ -12,23 +13,26 @@ export function canManageCohorts(role: UserRole) {
   return cohortManagerRoles.includes(role);
 }
 
-export function visibleCohortWhere(
-  session: Session,
-): Prisma.CohortWhereInput {
+type CohortAccessor = ModelAccessor<Contract, "Cohort", "public">;
+
+/**
+ * The cohorts the signed-in user may see: an instructor their own cohorts,
+ * a student the cohorts they are enrolled in, academic staff everything.
+ */
+export function visibleCohortWhere(session: Session): (row: CohortAccessor) => Condition {
   if (
     session.user.role === UserRole.INSTRUCTOR &&
     session.user.id
   ) {
-    return { instructor: { userId: session.user.id } };
+    const userId = session.user.id;
+    return (cohort) => cohort.instructor.some((i) => i.userId.eq(userId));
   }
 
   if (session.user.role === UserRole.STUDENT && session.user.id) {
-    return {
-      enrollments: {
-        some: { student: { userId: session.user.id } },
-      },
-    };
+    const userId = session.user.id;
+    return (cohort) =>
+      cohort.enrollments.some((e) => e.student.some((s) => s.userId.eq(userId)));
   }
 
-  return {};
+  return (cohort) => cohort.id.isNotNull();
 }

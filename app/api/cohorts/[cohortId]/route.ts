@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "../../../../auth";
-import { CohortStatus, UserRole } from "@/src/generated/prisma/enums";
+import { CohortStatus, UserRole } from "@/src/lib/enums";
 import { Prisma } from "@/src/generated/prisma/client";
-import { prisma } from "@/src/lib/prisma";
+import { db } from "@/src/lib/prisma";
 import {
   canManageCohorts,
   visibleCohortWhere,

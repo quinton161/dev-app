@@ -1,4 +1,5 @@
-import { prisma } from "./prisma";
+import { and } from "@prisma/orm-postgres/orm-client";
+import { db } from "./prisma";
 import { loadStudentTrackingRows, type AcademicFlag } from "./academic-records";
 import { createNotification } from "./notifications";
 
@@ -74,18 +75,17 @@ export async function syncAcademicAlerts(options: {
       continue;
     }
 
-    const student = await prisma.student.findUnique({
-      where: { id: row.id },
-      select: {
-        userId: true,
-        enrollments: {
-          where: { status: "ACTIVE" },
-          select: {
-            cohort: { select: { instructor: { select: { userId: true } } } },
-          },
-        },
-      },
-    });
+    const student = await db.orm.public.Student
+      .include("enrollments", (enrollment) =>
+        enrollment
+          .where({ status: "ACTIVE" })
+          .include("cohort", (cohort) =>
+            cohort.include("instructor", (instructor) =>
+              instructor.select("userId"),
+            ),
+          ),
+      )
+      .first({ id: row.id });
 
     if (!student) {
       continue;
@@ -93,21 +93,23 @@ export async function syncAcademicAlerts(options: {
 
     const recipients = new Set<string>();
     for (const enrollment of student.enrollments) {
-      const instructorUserId = enrollment.cohort.instructor?.userId;
+      const instructorUserId = enrollment.cohort!.instructor?.userId;
       if (instructorUserId) {
         recipients.add(instructorUserId);
       }
     }
 
     if (options.alsoNotifyManagers) {
-      const managers = await prisma.user.findMany({
-        where: {
-          role: { in: ["SUPER_ADMIN", "ADMIN", "ACADEMIC_COORDINATOR"] },
-          isActive: true,
-          deletedAt: null,
-        },
-        select: { id: true },
-      });
+      const managers = await db.orm.public.User
+        .select("id")
+        .where((u) =>
+          and(
+            u.role.in(["SUPER_ADMIN", "ADMIN", "ACADEMIC_COORDINATOR"]),
+            u.isActive.eq(true),
+            u.deletedAt.isNull(),
+          ),
+        )
+        .all();
       for (const manager of managers) {
         recipients.add(manager.id);
       }

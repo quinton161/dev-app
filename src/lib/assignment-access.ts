@@ -1,5 +1,7 @@
-import type { Prisma } from "@/src/generated/prisma/client";
-import { UserRole } from "@/src/generated/prisma/enums";
+import type { Condition, ModelAccessor } from "@prisma/orm-postgres/orm-client";
+import { and } from "@prisma/orm-postgres/orm-client";
+import type { Contract } from "@/src/prisma/contract";
+import { UserRole } from "@/src/lib/enums";
 
 /** Roles that may create, publish and manage assessments. */
 export const assignmentManagerRoles: UserRole[] = [
@@ -26,6 +28,8 @@ export function canManageAssignments(role: UserRole) {
   return assignmentManagerRoles.includes(role);
 }
 
+type AssignmentAccessor = ModelAccessor<Contract, "Assignment", "public">;
+
 /**
  * Assignments visible to the signed-in user.
  * Instructors see their own cohorts, students only published work for
@@ -34,19 +38,28 @@ export function canManageAssignments(role: UserRole) {
 export function visibleAssignmentWhere(
   role: UserRole,
   userId: string,
-): Prisma.AssignmentWhereInput {
+): (row: AssignmentAccessor) => Condition {
   if (role === UserRole.INSTRUCTOR) {
-    return { cohort: { instructor: { userId } } };
+    return (assignment) =>
+      assignment.cohort.some((c) =>
+        c.instructor.some((i) => i.userId.eq(userId)),
+      );
   }
 
   if (role === UserRole.STUDENT) {
-    return {
-      status: "PUBLISHED",
-      cohort: {
-        enrollments: { some: { status: "ACTIVE", student: { userId } } },
-      },
-    };
+    return (assignment) =>
+      and(
+        assignment.status.eq("PUBLISHED"),
+        assignment.cohort.some((c) =>
+          c.enrollments.some((e) =>
+            and(
+              e.status.eq("ACTIVE"),
+              e.student.some((s) => s.userId.eq(userId)),
+            ),
+          ),
+        ),
+      );
   }
 
-  return {};
+  return (assignment) => assignment.id.isNotNull();
 }

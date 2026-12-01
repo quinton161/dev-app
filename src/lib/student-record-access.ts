@@ -1,6 +1,8 @@
-import { UserRole } from "@/src/generated/prisma/enums";
-import type { Prisma } from "@/src/generated/prisma/client";
-import { prisma } from "./prisma";
+import type { Condition, ModelAccessor } from "@prisma/orm-postgres/orm-client";
+import { and, or } from "@prisma/orm-postgres/orm-client";
+import type { Contract } from "@/src/prisma/contract";
+import { UserRole } from "@/src/lib/enums";
+import { db } from "./prisma";
 
 export type RecordActor = { id: string; role: UserRole };
 
@@ -17,6 +19,9 @@ export function hasAcademicWideStudentAccess(role: UserRole) {
   );
 }
 
+type StudentAccessor = ModelAccessor<Contract, "Student", "public">;
+type ProjectAssessmentAccessor = ModelAccessor<Contract, "ProjectAssessment", "public">;
+
 /**
  * Students an instructor is responsible for: those enrolled in a cohort they
  * teach, plus students not yet placed in any cohort. Unassigned students have
@@ -25,26 +30,32 @@ export function hasAcademicWideStudentAccess(role: UserRole) {
  */
 export function instructorStudentWhere(
   userId: string,
-): Prisma.StudentWhereInput {
-  return {
-    OR: [
-      { enrollments: { some: { cohort: { instructor: { userId } } } } },
-      { enrollments: { none: {} } },
-    ],
-  };
+): (row: StudentAccessor) => Condition {
+  return (student) =>
+    or(
+      student.enrollments.some((e) =>
+        e.cohort.some((c) => c.instructor.some((i) => i.userId.eq(userId))),
+      ),
+      student.enrollments.none(),
+    );
 }
 
 /** The same rule, expressed for GitHub project submissions. */
 export function instructorProjectAssessmentWhere(
   userId: string,
-): Prisma.ProjectAssessmentWhereInput {
-  return {
-    OR: [
-      { cohort: { instructor: { userId } } },
-      { student: { enrollments: { some: { cohort: { instructor: { userId } } } } } },
-      { student: { enrollments: { none: {} } } },
-    ],
-  };
+): (row: ProjectAssessmentAccessor) => Condition {
+  return (assessment) =>
+    or(
+      assessment.cohort.some((c) =>
+        c.instructor.some((i) => i.userId.eq(userId)),
+      ),
+      assessment.student.some((s) =>
+        s.enrollments.some((e) =>
+          e.cohort.some((c) => c.instructor.some((i) => i.userId.eq(userId))),
+        ),
+      ),
+      assessment.student.some((s) => s.enrollments.none()),
+    );
 }
 
 export function canWriteStudentRecord(role: UserRole) {
@@ -63,10 +74,10 @@ export function canWriteStudentRecord(role: UserRole) {
  */
 export async function canAccessStudentRecord(actor: RecordActor, studentId: string) {
   if (actor.role === UserRole.STUDENT) {
-    const own = await prisma.student.findFirst({
-      where: { id: studentId, userId: actor.id },
-      select: { id: true },
-    });
+    const own = await db.orm.public.Student
+      .select("id")
+      .where((s) => and(s.id.eq(studentId), s.userId.eq(actor.id)))
+      .first();
     return Boolean(own);
   }
 
@@ -78,10 +89,10 @@ export async function canAccessStudentRecord(actor: RecordActor, studentId: stri
     return false;
   }
 
-  const visible = await prisma.student.findFirst({
-    where: { id: studentId, ...instructorStudentWhere(actor.id) },
-    select: { id: true },
-  });
+  const visible = await db.orm.public.Student
+    .select("id")
+    .where((s) => and(s.id.eq(studentId), instructorStudentWhere(actor.id)(s)))
+    .first();
 
   return Boolean(visible);
 }

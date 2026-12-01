@@ -22,7 +22,7 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { UserRole } from "@/src/generated/prisma/enums";
+import { UserRole } from "@/src/lib/enums";
 import { cn } from "@/src/components/uhms/cn";
 import { formatLabel } from "@/src/components/uhms/primitives";
 import { AmbientBackground } from "@/src/components/uhms/ambient";

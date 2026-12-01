@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/src/lib/prisma";
-import { UserRole } from "@/src/generated/prisma/enums";
+import { db } from "@/src/lib/prisma";
+import { UserRole } from "@/src/lib/enums";
 import { requireCurriculumManager } from "@/src/lib/curriculum-access";
 import { instructorProjectAssessmentWhere } from "@/src/lib/student-record-access";
 

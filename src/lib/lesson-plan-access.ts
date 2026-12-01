@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { auth } from "../../auth";
 import type { Session } from "next-auth";
-import { UserRole } from "@/src/generated/prisma/enums";
+import { and } from "@prisma/orm-postgres/orm-client";
+import { UserRole } from "@/src/lib/enums";
 import { rejectPendingPasswordChange } from "./password-policy";
 import { isAcademicStaff } from "./instructor-access";
-import { prisma } from "./prisma";
+import { db } from "./prisma";
 
 /** Staff-only access to lesson-plan uploads and their generated drafts. */
 export async function requireLessonPlanStaff(): Promise<
@@ -53,32 +54,29 @@ export async function canManageLessonPlanCohort(
     return true;
   }
 
-  const cohort = await prisma.cohort.findFirst({
-    where: { id: cohortId, instructor: { userId: session.user.id } },
-    select: { id: true },
-  });
+  const cohort = await db.orm.public.Cohort
+    .select("id")
+    .where((c) =>
+      and(c.id.eq(cohortId), c.instructor.some((i) => i.userId.eq(session.user.id))),
+    )
+    .first();
 
   return Boolean(cohort);
 }
 
 export async function uploadForSession(uploadId: string, session: Session) {
-  const upload = await prisma.lessonPlanUpload.findUnique({
-    where: { id: uploadId },
-    include: {
-      cohort: {
-        select: {
-          id: true,
-          name: true,
-          code: true,
-          timeZone: true,
-          instructorId: true,
-        },
-      },
-      curriculum: { select: { id: true, name: true, code: true } },
-      instructor: { select: { id: true, userId: true } },
-      previousUpload: { select: { id: true, planId: true } },
-    },
-  });
+  const upload = await db.orm.public.LessonPlanUpload
+    .include("cohort", (cohort) =>
+      cohort.select("id", "name", "code", "timeZone", "instructorId"),
+    )
+    .include("curriculum", (curriculum) =>
+      curriculum.select("id", "name", "code"),
+    )
+    .include("instructor", (instructor) => instructor.select("id", "userId"))
+    .include("previousUpload", (previousUpload) =>
+      previousUpload.select("id", "planId"),
+    )
+    .first({ id: uploadId });
 
   if (!upload) {
     return null;

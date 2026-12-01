@@ -20,7 +20,7 @@ import {
   TrendingUp,
   Users,
 } from "lucide-react";
-import { UserRole } from "@/src/generated/prisma/enums";
+import { UserRole } from "@/src/lib/enums";
 import { dashboardRouteForRole } from "@/src/lib/dashboard-routes";
 
 export type NavItem = {

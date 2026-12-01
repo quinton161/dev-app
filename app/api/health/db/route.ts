@@ -1,5 +1,5 @@
 import { connection, NextResponse } from "next/server";
-import { prisma } from "@/src/lib/prisma";
+import { db } from "@/src/lib/prisma";
 
 export async function GET() {
   await connection();

@@ -1,6 +1,7 @@
-import { prisma } from "./prisma";
-import type { UserRole } from "@/src/generated/prisma/enums";
-import { UserRole as Role } from "@/src/generated/prisma/enums";
+import { and, or } from "@prisma/orm-postgres/orm-client";
+import { db } from "./prisma";
+import type { UserRole } from "@/src/lib/enums";
+import { UserRole as Role } from "@/src/lib/enums";
 
 export type PortalNotification = {
   id: string;
@@ -30,75 +31,94 @@ async function studentNotifications(userId: string): Promise<PortalNotification[
 
   const [dueAssignments, graded, achievements, lessons, projects] =
     await Promise.all([
-      prisma.assignment.findMany({
-        where: {
-          status: "PUBLISHED",
-          dueAt: { gte: today, lte: weekAhead },
-          cohort: {
-            enrollments: { some: { status: "ACTIVE", student: { userId } } },
-          },
-          submissions: { none: { student: { userId } } },
-        },
-        orderBy: { dueAt: "asc" },
-        take: 6,
-        select: { id: true, title: true, kind: true, dueAt: true },
-      }),
-      prisma.grade.findMany({
-        where: { submission: { student: { userId } } },
-        orderBy: { gradedAt: "desc" },
-        take: 5,
-        select: {
-          id: true,
-          score: true,
-          maxScore: true,
-          gradedAt: true,
-          submission: {
-            select: {
-              assignment: { select: { id: true, title: true } },
-            },
-          },
-        },
-      }),
-      prisma.achievement.findMany({
-        where: { student: { userId } },
-        orderBy: { awardedAt: "desc" },
-        take: 4,
-        select: {
-          id: true,
-          title: true,
-          description: true,
-          awardedAt: true,
-        },
-      }),
-      prisma.teachingPlanItem.findMany({
-        where: {
-          date: { gte: today, lte: weekAhead },
-          plan: {
-            status: "APPROVED",
-            cohort: {
-              enrollments: { some: { status: "ACTIVE", student: { userId } } },
-            },
-          },
-        },
-        orderBy: [{ date: "asc" }, { title: "asc" }],
-        take: 4,
-        select: {
-          id: true,
-          title: true,
-          date: true,
-          plan: { select: { cohort: { select: { name: true } } } },
-        },
-      }),
-      prisma.projectAssessment.findMany({
-        where: { student: { userId }, reviewedAt: { not: null } },
-        orderBy: { reviewedAt: "desc" },
-        take: 3,
-        select: {
-          id: true,
-          reviewedAt: true,
-          instructorScore: true,
-        },
-      }),
+      db.orm.public.Assignment
+        .where((assignment) =>
+          and(
+            assignment.status.eq("PUBLISHED"),
+            assignment.dueAt.gte(today),
+            assignment.dueAt.lte(weekAhead),
+            assignment.cohort.some((cohort) =>
+              cohort.enrollments.some((enrollment) =>
+                and(
+                  enrollment.status.eq("ACTIVE"),
+                  enrollment.student.some((student) =>
+                    student.userId.eq(userId),
+                  ),
+                ),
+              ),
+            ),
+            assignment.submissions.none((submission) =>
+              submission.student.some((student) => student.userId.eq(userId)),
+            ),
+          ),
+        )
+        .orderBy((assignment) => assignment.dueAt.asc())
+        .limit(6)
+        .select("id", "title", "kind", "dueAt")
+        .all(),
+      db.orm.public.Grade
+        .where((grade) =>
+          grade.submission.some((submission) =>
+            submission.student.some((student) => student.userId.eq(userId)),
+          ),
+        )
+        .orderBy((grade) => grade.gradedAt.desc())
+        .limit(5)
+        .select("id", "score", "maxScore", "gradedAt")
+        .include("submission", (submission) =>
+          submission.include("assignment", (assignment) =>
+            assignment.select("id", "title"),
+          ),
+        )
+        .all(),
+      db.orm.public.Achievement
+        .where((achievement) =>
+          achievement.student.some((student) => student.userId.eq(userId)),
+        )
+        .orderBy((achievement) => achievement.awardedAt.desc())
+        .limit(4)
+        .select("id", "title", "description", "awardedAt")
+        .all(),
+      db.orm.public.TeachingPlanItem
+        .where((item) =>
+          and(
+            item.date.gte(today),
+            item.date.lte(weekAhead),
+            item.plan.some((plan) =>
+              and(
+                plan.status.eq("APPROVED"),
+                plan.cohort.some((cohort) =>
+                  cohort.enrollments.some((enrollment) =>
+                    and(
+                      enrollment.status.eq("ACTIVE"),
+                      enrollment.student.some((student) =>
+                        student.userId.eq(userId),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        )
+        .orderBy([(item) => item.date.asc(), (item) => item.title.asc()])
+        .limit(4)
+        .select("id", "title", "date")
+        .include("plan", (plan) =>
+          plan.include("cohort", (cohort) => cohort.select("name")),
+        )
+        .all(),
+      db.orm.public.ProjectAssessment
+        .where((project) =>
+          and(
+            project.student.some((student) => student.userId.eq(userId)),
+            project.reviewedAt.isNotNull(),
+          ),
+        )
+        .orderBy((project) => project.reviewedAt.desc())
+        .limit(3)
+        .select("id", "reviewedAt", "instructorScore")
+        .all(),
     ]);
 
   const items: PortalNotification[] = [];
@@ -129,7 +149,7 @@ async function studentNotifications(userId: string): Promise<PortalNotification[
     const percent = Math.round((grade.score / Math.max(1, grade.maxScore)) * 100);
     items.push({
       id: `grade-${grade.id}`,
-      title: `Result published: ${grade.submission.assignment.title}`,
+      title: `Result published: ${grade.submission!.assignment!.title}`,
       detail: `You scored ${grade.score}/${grade.maxScore} (${percent}%). Feedback is available in your results.`,
       href: "/dashboard/student/results",
       tag: "result",
@@ -152,7 +172,7 @@ async function studentNotifications(userId: string): Promise<PortalNotification[
     items.push({
       id: `lesson-${lesson.id}`,
       title: `Upcoming lesson: ${lesson.title}`,
-      detail: `${shortDate(lesson.date)} · ${lesson.plan.cohort.name}`,
+      detail: `${shortDate(lesson.date)} · ${lesson.plan!.cohort!.name}`,
       href: "/dashboard/student",
       tag: "lesson",
       date: lesson.date.toISOString(),
@@ -185,62 +205,92 @@ async function staffNotifications(
 
   if (role === Role.INSTRUCTOR) {
     const [pendingMarking, unrecorded, projects, tests] = await Promise.all([
-      prisma.submission.count({
-        where: {
-          status: "SUBMITTED",
-          assignment: { cohort: { instructor: { userId } } },
-        },
-      }),
-      prisma.teachingPlanItem.count({
-        where: {
-          date: { lt: today },
-          plan: { cohort: { instructor: { userId } } },
-          record: { is: null },
-        },
-      }),
-      prisma.projectAssessment.count({
-        where: {
-          status: { not: "REVIEWED" },
-          student: {
-            enrollments: { some: { cohort: { instructor: { userId } } } },
-          },
-        },
-      }),
-      prisma.assignment.findMany({
-        where: {
-          kind: "WEEKLY_TEST",
-          status: "PUBLISHED",
-          dueAt: { gte: today },
-          cohort: { instructor: { userId } },
-        },
-        orderBy: { dueAt: "asc" },
-        take: 2,
-        select: { id: true, title: true, dueAt: true },
-      }),
+      db.orm.public.Submission
+        .where((submission) =>
+          and(
+            submission.status.eq("SUBMITTED"),
+            submission.assignment!.some((assignment) =>
+              assignment.cohort!.some((cohort) =>
+                cohort.instructor!.some((instructor) =>
+                  instructor.userId.eq(userId),
+                ),
+              ),
+            ),
+          ),
+        )
+        .aggregate((a) => ({ total: a.count() })),
+      db.orm.public.TeachingPlanItem
+        .where((item) =>
+          and(
+            item.date.lt(today),
+            item.plan.some((plan) =>
+              plan.cohort!.some((cohort) =>
+                cohort.instructor!.some((instructor) =>
+                  instructor.userId.eq(userId),
+                ),
+              ),
+            ),
+            item.record.none(),
+          ),
+        )
+        .aggregate((a) => ({ total: a.count() })),
+      db.orm.public.ProjectAssessment
+        .where((project) =>
+          and(
+            project.status.neq("REVIEWED"),
+            project.student!.some((student) =>
+              student.enrollments.some((enrollment) =>
+                enrollment.cohort!.some((cohort) =>
+                  cohort.instructor!.some((instructor) =>
+                    instructor.userId.eq(userId),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        )
+        .aggregate((a) => ({ total: a.count() })),
+      db.orm.public.Assignment
+        .where((assignment) =>
+          and(
+            assignment.kind.eq("WEEKLY_TEST"),
+            assignment.status.eq("PUBLISHED"),
+            assignment.dueAt.gte(today),
+            assignment.cohort!.some((cohort) =>
+              cohort.instructor!.some((instructor) =>
+                instructor.userId.eq(userId),
+              ),
+            ),
+          ),
+        )
+        .orderBy((assignment) => assignment.dueAt.asc())
+        .limit(2)
+        .select("id", "title", "dueAt")
+        .all(),
     ]);
 
-    if (pendingMarking > 0) {
+    if (pendingMarking.total > 0) {
       items.push({
         id: "instructor-marking",
-        title: `${pendingMarking} submission${pendingMarking === 1 ? "" : "s"} awaiting marking`,
+        title: `${pendingMarking.total} submission${pendingMarking.total === 1 ? "" : "s"} awaiting marking`,
         detail: "Students are waiting for scores and feedback.",
         href: "/dashboard/instructor/marking",
         tag: "review",
       });
     }
-    if (unrecorded > 0) {
+    if (unrecorded.total > 0) {
       items.push({
         id: "instructor-lessons",
-        title: `${unrecorded} past lesson${unrecorded === 1 ? "" : "s"} without a record`,
+        title: `${unrecorded.total} past lesson${unrecorded.total === 1 ? "" : "s"} without a record`,
         detail: "Record what was taught and who attended.",
         href: "/dashboard/instructor/lessons",
         tag: "lesson",
       });
     }
-    if (projects > 0) {
+    if (projects.total > 0) {
       items.push({
         id: "instructor-projects",
-        title: `${projects} project review${projects === 1 ? "" : "s"} pending`,
+        title: `${projects.total} project review${projects.total === 1 ? "" : "s"} pending`,
         detail: "Review the project and release a final score.",
         href: "/dashboard/instructor/marking",
         tag: "review",
@@ -259,45 +309,51 @@ async function staffNotifications(
   } else {
     const [pendingPlans, pendingMarking, projects, unrecorded] =
       await Promise.all([
-        prisma.teachingPlan.count({ where: { status: { not: "APPROVED" } } }),
-        prisma.submission.count({ where: { status: "SUBMITTED" } }),
-        prisma.projectAssessment.count({ where: { status: { not: "REVIEWED" } } }),
-        prisma.teachingPlanItem.count({
-          where: { date: { lt: today }, record: { is: null } },
-        }),
+        db.orm.public.TeachingPlan
+          .where((plan) => plan.status.neq("APPROVED"))
+          .aggregate((a) => ({ total: a.count() })),
+        db.orm.public.Submission
+          .where((submission) => submission.status.eq("SUBMITTED"))
+          .aggregate((a) => ({ total: a.count() })),
+        db.orm.public.ProjectAssessment
+          .where((project) => project.status.neq("REVIEWED"))
+          .aggregate((a) => ({ total: a.count() })),
+        db.orm.public.TeachingPlanItem
+          .where((item) => and(item.date.lt(today), item.record.none()))
+          .aggregate((a) => ({ total: a.count() })),
       ]);
 
-    if (pendingPlans > 0) {
+    if (pendingPlans.total > 0) {
       items.push({
         id: "plans",
-        title: `${pendingPlans} teaching plan${pendingPlans === 1 ? "" : "s"} awaiting approval`,
+        title: `${pendingPlans.total} teaching plan${pendingPlans.total === 1 ? "" : "s"} awaiting approval`,
         detail: "Review generated weekly plans and approve or withdraw them.",
         href: "/dashboard/teaching-plans",
         tag: "plan",
       });
     }
-    if (pendingMarking > 0) {
+    if (pendingMarking.total > 0) {
       items.push({
         id: "marking",
-        title: `${pendingMarking} submission${pendingMarking === 1 ? "" : "s"} awaiting marking`,
+        title: `${pendingMarking.total} submission${pendingMarking.total === 1 ? "" : "s"} awaiting marking`,
         detail: "Instructors have not graded this work yet.",
         href: "/dashboard/admin/grades",
         tag: "review",
       });
     }
-    if (projects > 0) {
+    if (projects.total > 0) {
       items.push({
         id: "projects",
-        title: `${projects} project review${projects === 1 ? "" : "s"} pending`,
+        title: `${projects.total} project review${projects.total === 1 ? "" : "s"} pending`,
         detail: "GitHub projects still need an instructor score.",
         href: "/dashboard/admin/grades#project-assessments",
         tag: "review",
       });
     }
-    if (unrecorded > 0) {
+    if (unrecorded.total > 0) {
       items.push({
         id: "lessons",
-        title: `${unrecorded} past lesson${unrecorded === 1 ? "" : "s"} not recorded`,
+        title: `${unrecorded.total} past lesson${unrecorded.total === 1 ? "" : "s"} not recorded`,
         detail: "Delivery records are missing for scheduled lessons.",
         href: "/dashboard/admin/analytics",
         tag: "lesson",

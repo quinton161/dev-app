@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "../../../auth";
-import { prisma } from "@/src/lib/prisma";
-import { UserRole } from "@/src/generated/prisma/enums";
+import { db } from "@/src/lib/prisma";
+import { UserRole } from "@/src/lib/enums";
 import { scopedCohortIds } from "@/src/lib/instructor-access";
 import { syncAcademicAlerts } from "@/src/lib/academic-alerts";
 import {

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "../../../../auth";
-import { prisma } from "@/src/lib/prisma";
+import { db } from "@/src/lib/prisma";
 import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
 import { canActOnCohort, isAcademicStaff } from "@/src/lib/instructor-access";
 import { notifyGradeReleased } from "@/src/lib/notifications";

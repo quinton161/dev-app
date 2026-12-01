@@ -10,7 +10,7 @@ import {
 import { AuthShell, type AuthStep } from "@/src/components/uhms/auth-shell";
 import { cn } from "@/src/components/uhms/cn";
 import { inputClass } from "@/src/components/uhms/primitives";
-import { prisma } from "@/src/lib/prisma";
+import { db } from "@/src/lib/prisma";
 import { maskEmail } from "@/src/lib/registration";
 
 export const metadata: Metadata = {

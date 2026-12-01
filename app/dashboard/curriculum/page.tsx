@@ -1,5 +1,5 @@
-import { CurriculumType, UserRole } from "@/src/generated/prisma/enums";
-import { prisma } from "@/src/lib/prisma";
+import { CurriculumType, UserRole } from "@/src/lib/enums";
+import { db } from "@/src/lib/prisma";
 import { canManageCurriculum } from "@/src/lib/curriculum-access";
 import { requireRole } from "@/src/lib/authorization";
 import CurriculumDocuments, {

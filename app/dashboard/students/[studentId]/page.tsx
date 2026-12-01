@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { UserRole } from "@/src/generated/prisma/enums";
+import { UserRole } from "@/src/lib/enums";
 import { requireRole } from "@/src/lib/authorization";
 import { canManageStudentAccounts } from "@/src/lib/student-access";
 import {

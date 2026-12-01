@@ -1,11 +1,11 @@
-import { UserRole } from "@/src/generated/prisma/enums";
+import { UserRole } from "@/src/lib/enums";
 import { requireRole } from "@/src/lib/authorization";
 import {
   instructorProfileFor,
   teachingRoles,
 } from "@/src/lib/instructor-access";
 import { parseStoredReview } from "@/src/lib/lesson-plan-draft";
-import { prisma } from "@/src/lib/prisma";
+import { db } from "@/src/lib/prisma";
 import {
   INSTITUTION_TIME_ZONE,
   TIME_ZONE_OPTIONS,

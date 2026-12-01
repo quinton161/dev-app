@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "../../../../auth";
-import { PasswordResetStatus, UserRole } from "@/src/generated/prisma/enums";
-import { prisma } from "@/src/lib/prisma";
+import { PasswordResetStatus, UserRole } from "@/src/lib/enums";
+import { db } from "@/src/lib/prisma";
 import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
 
 const resetRoles: UserRole[] = [UserRole.SUPER_ADMIN, UserRole.ADMIN];

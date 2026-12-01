@@ -1,6 +1,6 @@
 import { ClipboardCheck, FileCheck2, ListChecks, Percent } from "lucide-react";
-import { UserRole } from "@/src/generated/prisma/enums";
-import { prisma } from "@/src/lib/prisma";
+import { UserRole } from "@/src/lib/enums";
+import { db } from "@/src/lib/prisma";
 import { requireRole } from "@/src/lib/authorization";
 import {
   MetricCard,

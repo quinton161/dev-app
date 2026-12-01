@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { CohortStatus } from "@/src/generated/prisma/enums";
+import { CohortStatus } from "@/src/lib/enums";
 
 export type InstructorOption = {
   id: string;

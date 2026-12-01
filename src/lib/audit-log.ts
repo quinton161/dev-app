@@ -1,5 +1,4 @@
-import type { Prisma } from "@/src/generated/prisma/client";
-import { prisma } from "./prisma";
+import { db } from "./prisma";
 
 export type AuditActor = {
   id: string;
@@ -13,12 +12,19 @@ export function actorLabel(actor: AuditActor) {
   return name ? `${name} (${actor.role})` : `${actor.role} account`;
 }
 
+export type JsonPrimitive = string | number | boolean | null;
+
+export type JsonValue =
+  | JsonPrimitive
+  | { readonly [key: string]: JsonValue }
+  | readonly JsonValue[];
+
 export type AuditEntry = {
   action: string;
   entityType: string;
   entityId?: string | null;
   summary: string;
-  metadata?: Prisma.InputJsonValue;
+  metadata?: JsonValue;
 };
 
 /**
@@ -27,16 +33,14 @@ export type AuditEntry = {
  */
 export async function recordAudit(actor: AuditActor, entry: AuditEntry) {
   try {
-    await prisma.auditLog.create({
-      data: {
-        actorId: actor.id,
-        actorLabel: actorLabel(actor),
-        action: entry.action,
-        entityType: entry.entityType,
-        entityId: entry.entityId ?? null,
-        summary: entry.summary,
-        metadata: entry.metadata,
-      },
+    await db.orm.public.AuditLog.create({
+      actorId: actor.id,
+      actorLabel: actorLabel(actor),
+      action: entry.action,
+      entityType: entry.entityType,
+      entityId: entry.entityId ?? null,
+      summary: entry.summary,
+      metadata: entry.metadata ?? null,
     });
   } catch (error) {
     console.error("Audit log error:", error);

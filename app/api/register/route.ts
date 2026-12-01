@@ -3,9 +3,9 @@ import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { Prisma } from "@/src/generated/prisma/client";
-import { RegistrationStatus, UserRole } from "@/src/generated/prisma/enums";
+import { RegistrationStatus, UserRole } from "@/src/lib/enums";
 import { passwordSchema } from "@/src/lib/password-policy";
-import { prisma } from "@/src/lib/prisma";
+import { db } from "@/src/lib/prisma";
 import { clientIdentifier, consumeRateLimit } from "@/src/lib/rate-limit";
 import {
   generateCode,

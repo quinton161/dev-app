@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "../../../../../../auth";
-import { EnrollmentStatus } from "@/src/generated/prisma/enums";
-import { prisma } from "@/src/lib/prisma";
+import { EnrollmentStatus } from "@/src/lib/enums";
+import { db } from "@/src/lib/prisma";
 import { canManageCohorts } from "@/src/lib/cohort-access";
 import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
 
