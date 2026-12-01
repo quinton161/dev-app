@@ -95,8 +95,8 @@ export default function ProjectAssessmentPanel({
   }
 
   return (
-    <section className="mb-8 rounded-xl bg-white p-6 shadow-sm">
-      <h2 className="text-xl font-bold text-slate-950">Project reviews</h2>
+    <section className="glass-panel glass-sheen mb-8 rounded-3xl p-5 sm:p-6">
+      <h2 className="text-xl font-bold title-gradient">Project reviews</h2>
       <p className="mt-1 text-sm text-slate-600">
         The student submits a repository with the scope it should deliver. The AI
         reads the code and reports what it found for each requirement; the
@@ -106,8 +106,8 @@ export default function ProjectAssessmentPanel({
       {message && (
         <p
           role={isError ? "alert" : "status"}
-          className={`mt-3 rounded-lg p-3 text-sm ${
-            isError ? "bg-red-50 text-red-700" : "bg-green-50 text-green-700"
+          className={`mt-3 rounded-2xl p-3 text-sm backdrop-blur-md ${
+            isError ? "border border-rose-200/70 bg-rose-50/70 text-rose-700" : "border border-emerald-200/70 bg-emerald-50/70 text-emerald-700"
           }`}
         >
           {message}
@@ -115,7 +115,7 @@ export default function ProjectAssessmentPanel({
       )}
 
       {assessments.length === 0 ? (
-        <p className="mt-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
+        <p className="glass-tile mt-4 rounded-2xl px-4 py-3 text-sm text-slate-600">
           This student has not submitted a project yet.
         </p>
       ) : (
@@ -123,7 +123,7 @@ export default function ProjectAssessmentPanel({
           {assessments.map((assessment) => (
             <li
               key={assessment.id}
-              className="rounded-xl border border-slate-200 p-4"
+              className="glass-tile rounded-2xl p-4"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
@@ -154,7 +154,7 @@ export default function ProjectAssessmentPanel({
                       type="button"
                       onClick={() => handleAnalyse(assessment)}
                       disabled={analysingId === assessment.id}
-                      className="inline-flex min-h-8 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-700 ring-1 ring-inset ring-slate-200 hover:bg-slate-50 disabled:opacity-50"
+                      className="press rounded-2xl border border-white/80 bg-white/60 text-xs font-semibold text-slate-700 shadow-[0_10px_24px_-20px_rgba(15,23,42,0.6)] backdrop-blur-md transition hover:bg-white/85 disabled:cursor-not-allowed inline-flex min-h-8 items-center gap-1.5 px-3 py-1.5 disabled:opacity-50"
                     >
                       <RefreshCw
                         size={12}

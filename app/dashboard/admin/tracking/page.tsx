@@ -136,14 +136,14 @@ export default async function AcademicTrackingPage({
         actions={
           <Link
             href="/dashboard/notifications"
-            className="rounded-xl bg-uhms-blue px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800"
+            className="press sheen-hover rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] font-semibold text-white shadow-[0_18px_34px_-18px_rgba(29,78,216,0.95),inset_0_1px_0_rgba(255,255,255,0.45)] transition hover:brightness-[1.06] disabled:cursor-not-allowed px-4 py-2 text-sm"
           >
             Open notifications
           </Link>
         }
       />
 
-      <div className="mb-6 flex flex-wrap items-center gap-2 rounded-2xl border border-hairline bg-surface p-3 shadow-panel">
+      <div className="mb-6 flex flex-wrap items-center gap-2 glass-panel glass-sheen rounded-3xl p-3">
         <span className="text-xs font-semibold tracking-[0.12em] text-slate-500 uppercase">
           Filter
         </span>
@@ -152,7 +152,7 @@ export default async function AcademicTrackingPage({
           className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
             !selectedCohort && !selectedInstructor
               ? "bg-uhms-blue text-white"
-              : "bg-slate-100 text-slate-600 hover:text-slate-900"
+              : "bg-white/45 text-slate-600 hover:bg-white/80 hover:text-slate-900"
           }`}
         >
           Everything
@@ -164,7 +164,7 @@ export default async function AcademicTrackingPage({
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
               selectedCohort?.id === cohort.id
                 ? "bg-uhms-blue text-white"
-                : "bg-slate-100 text-slate-600 hover:text-slate-900"
+                : "bg-white/45 text-slate-600 hover:bg-white/80 hover:text-slate-900"
             }`}
           >
             {cohort.code}
@@ -178,7 +178,7 @@ export default async function AcademicTrackingPage({
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
               selectedInstructor?.id === instructor.id
                 ? "bg-uhms-blue text-white"
-                : "bg-slate-100 text-slate-600 hover:text-slate-900"
+                : "bg-white/45 text-slate-600 hover:bg-white/80 hover:text-slate-900"
             }`}
           >
             {instructor.user.firstName} {instructor.user.lastName}
@@ -261,7 +261,7 @@ export default async function AcademicTrackingPage({
               No administrative actions recorded yet.
             </p>
           ) : (
-            <ul className="divide-y divide-hairline">
+            <ul className="divide-y divide-white/50">
               {auditEntries.map((entry) => (
                 <li key={entry.id} className="py-3 first:pt-0 last:pb-0">
                   <p className="text-sm text-slate-800">{entry.summary}</p>

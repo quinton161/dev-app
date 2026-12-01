@@ -115,9 +115,9 @@ export default function CurriculumDocuments({
   }
 
   return (
-    <section className="mb-8 overflow-hidden rounded-xl bg-white shadow-sm">
-      <header className="border-b border-slate-200 p-6">
-        <h2 className="text-xl font-bold text-slate-950">
+    <section className="glass-panel glass-sheen mb-8 overflow-hidden rounded-3xl">
+      <header className="border-b border-white/55 px-5 py-4 sm:px-6">
+        <h2 className="text-xl font-bold title-gradient">
           Source curriculum documents
         </h2>
         <p className="mt-2 text-sm text-slate-600">
@@ -148,13 +148,13 @@ export default function CurriculumDocuments({
               type="file"
               accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
               required
-              className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 file:mr-3 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:font-semibold file:text-slate-700"
+              className="glass-field block w-full px-3 py-2 text-sm text-slate-700 file:mr-3 file:rounded-xl file:border-0 file:bg-white/70 file:px-3 file:py-2 file:font-semibold file:text-slate-700"
             />
           </div>
           <button
             type="submit"
             disabled={isUploading}
-            className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
+            className="press sheen-hover rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] font-semibold text-white shadow-[0_18px_34px_-18px_rgba(29,78,216,0.95),inset_0_1px_0_rgba(255,255,255,0.45)] transition hover:brightness-[1.06] disabled:cursor-not-allowed px-5 py-3 disabled:opacity-50"
           >
             {isUploading ? "Uploading..." : "Upload source"}
           </button>
@@ -163,8 +163,8 @@ export default function CurriculumDocuments({
         {message && (
           <p
             role={isError ? "alert" : "status"}
-            className={`rounded-lg p-3 text-sm ${
-              isError ? "bg-red-50 text-red-700" : "bg-green-50 text-green-700"
+            className={`rounded-2xl p-3 text-sm backdrop-blur-md ${
+              isError ? "border border-rose-200/70 bg-rose-50/70 text-rose-700" : "border border-emerald-200/70 bg-emerald-50/70 text-emerald-700"
             }`}
           >
             {message}
@@ -172,13 +172,13 @@ export default function CurriculumDocuments({
         )}
 
         {documents.length === 0 ? (
-          <p className="rounded-lg bg-slate-50 p-5 text-sm text-slate-600">
+          <p className="glass-tile rounded-2xl p-5 text-sm text-slate-600">
             No curriculum documents have been uploaded.
           </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 text-slate-600">
+              <thead className="text-slate-600">
                 <tr>
                   <th scope="col" className="px-4 py-3">
                     Document
@@ -211,7 +211,7 @@ export default function CurriculumDocuments({
                     className="border-t border-slate-100 text-slate-700"
                   >
                     <td className="px-4 py-3">
-                      <p className="font-medium text-slate-950">
+                      <p className="font-medium text-slate-900">
                         {document.originalName}
                       </p>
                       <p className="mt-1 text-xs text-slate-500">
@@ -373,7 +373,7 @@ function CurriculumDraftEditor({
           against the original source.
         </p>
         <CurriculumDraftPreview draftText={draftText} />
-        <details className="rounded-lg border border-slate-200 p-3">
+        <details className="glass-tile rounded-2xl p-3">
           <summary className="cursor-pointer text-sm font-semibold text-slate-800">
             Edit draft structure
           </summary>
@@ -389,14 +389,14 @@ function CurriculumDraftEditor({
             onChange={(event) => setDraftText(event.target.value)}
             rows={18}
             spellCheck={false}
-            className="w-full rounded-lg border border-slate-300 bg-slate-50 p-3 font-mono text-xs text-slate-900"
+            className="glass-inset w-full rounded-2xl p-3 font-mono text-xs text-slate-900"
           />
         </details>
         <button
           type="button"
           disabled={isSaving}
           onClick={() => void handleSave()}
-          className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50"
+          className="press sheen-hover rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] font-semibold text-white shadow-[0_18px_34px_-18px_rgba(29,78,216,0.95),inset_0_1px_0_rgba(255,255,255,0.45)] transition hover:brightness-[1.06] disabled:cursor-not-allowed px-4 py-2 text-sm disabled:opacity-50"
         >
           {isSaving ? "Saving..." : "Save draft"}
         </button>
@@ -427,9 +427,9 @@ function CurriculumDraftPreview({ draftText }: { draftText: string }) {
   }
 
   return (
-    <div className="space-y-4 rounded-lg border border-slate-200 bg-slate-50 p-4">
+    <div className="glass-tile space-y-4 rounded-2xl p-4">
       <div>
-        <h3 className="font-semibold text-slate-950">
+        <h3 className="font-semibold text-slate-900">
           {preview.courseName || "Curriculum outline"}
         </h3>
         <p className="mt-1 text-xs text-slate-600">
@@ -440,7 +440,7 @@ function CurriculumDraftPreview({ draftText }: { draftText: string }) {
       {preview.tracks.map((track, trackIndex) => (
         <section
           key={`${track.name}-${trackIndex}`}
-          className="rounded-lg border border-slate-200 bg-white p-3"
+          className="glass-inset rounded-2xl p-3"
         >
           <h4 className="font-semibold text-slate-900">{track.name}</h4>
           <p className="text-xs text-slate-600">
@@ -479,7 +479,7 @@ function CurriculumDraftPreview({ draftText }: { draftText: string }) {
                   {module.topics.map((topic, topicIndex) => (
                     <div
                       key={`${topic.number}-${topic.title}-${topicIndex}`}
-                      className="rounded-md bg-slate-50 p-2"
+                      className="glass-inset rounded-xl p-2"
                     >
                       <p className="text-xs font-semibold text-slate-800">
                         Topic {module.number}.{topic.number}: {topic.title}
@@ -555,7 +555,7 @@ function SourceExcerpt({ quote }: { quote: string }) {
   return (
     <details className="mt-1 text-[11px] text-slate-500">
       <summary className="cursor-pointer">Source excerpt</summary>
-      <p className="mt-1 border-l-2 border-slate-200 pl-2">{quote}</p>
+      <p className="mt-1 border-l-2 border-white/70 pl-2">{quote}</p>
     </details>
   );
 }

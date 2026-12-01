@@ -28,7 +28,7 @@ export function CopyValue({
   }
 
   return (
-    <div className="rounded-xl border border-hairline bg-slate-50 p-3.5">
+    <div className="glass-tile rounded-2xl p-3.5">
       <p className="text-[11px] font-semibold tracking-[0.12em] text-slate-500 uppercase">
         {label}
       </p>
@@ -45,7 +45,7 @@ export function CopyValue({
         <button
           type="button"
           onClick={copy}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 ring-1 ring-slate-200 ring-inset transition hover:bg-slate-50"
+          className="glass-chip press inline-flex shrink-0 items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:text-uhms-blue"
         >
           {copied ? (
             <Check size={13} aria-hidden="true" />

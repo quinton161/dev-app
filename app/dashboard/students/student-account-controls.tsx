@@ -147,7 +147,7 @@ export default function StudentAccountControls({
   }
 
   const inputClass =
-    "w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-950 outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100";
+    "glass-field px-4 py-3";
 
   return (
     <section className="space-y-8">
@@ -228,7 +228,7 @@ export default function StudentAccountControls({
                 pattern="[A-Za-z0-9-]+"
               />
             </div>
-            <div className="flex items-center gap-3 self-end rounded-lg border border-slate-200 p-4">
+            <div className="glass-tile flex items-center gap-3 self-end rounded-2xl p-4">
               <input
                 id="student-profile-active"
                 type="checkbox"
@@ -250,8 +250,8 @@ export default function StudentAccountControls({
         {message && (
           <p
             role={isError ? "alert" : "status"}
-            className={`rounded-lg p-3 text-sm md:col-span-2 ${
-              isError ? "bg-red-50 text-red-700" : "bg-green-50 text-green-700"
+            className={`rounded-2xl p-3 text-sm backdrop-blur-md md:col-span-2 ${
+              isError ? "border border-rose-200/70 bg-rose-50/70 text-rose-700" : "border border-emerald-200/70 bg-emerald-50/70 text-emerald-700"
             }`}
           >
             {message}
@@ -261,7 +261,7 @@ export default function StudentAccountControls({
           <button
             type="submit"
             disabled={isSaving}
-            className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
+            className="press sheen-hover rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] font-semibold text-white shadow-[0_18px_34px_-18px_rgba(29,78,216,0.95),inset_0_1px_0_rgba(255,255,255,0.45)] transition hover:brightness-[1.06] disabled:cursor-not-allowed px-5 py-3 disabled:opacity-50"
           >
             {isSaving ? "Saving..." : "Save profile"}
           </button>
@@ -269,8 +269,8 @@ export default function StudentAccountControls({
       </form>
 
       {canManage && (
-        <div className="border-t border-slate-200 pt-6">
-          <h3 className="font-semibold text-slate-950">Account access</h3>
+        <div className="border-t border-white/60 pt-6">
+          <h3 className="font-semibold text-slate-900">Account access</h3>
           <p className="mt-1 text-sm text-slate-600">
             Resetting the password immediately invalidates the current password
             and requires the student to choose a new one at next sign-in.
@@ -279,7 +279,7 @@ export default function StudentAccountControls({
             type="button"
             onClick={() => void resetPassword()}
             disabled={isResetting || !values.isActive}
-            className="mt-4 rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+            className="press rounded-2xl border border-white/80 bg-white/60 font-semibold text-slate-700 shadow-[0_10px_24px_-20px_rgba(15,23,42,0.6)] backdrop-blur-md transition hover:bg-white/85 disabled:cursor-not-allowed mt-4 px-4 py-2 text-sm text-slate-800 disabled:opacity-50"
           >
             {isResetting ? "Creating temporary password..." : "Reset password"}
           </button>
@@ -373,15 +373,15 @@ function ChangeOwnPassword() {
   }
 
   const inputClass =
-    "w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-950 outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100";
+    "glass-field px-4 py-3";
 
   return (
     <form
       onSubmit={changePassword}
-      className="grid gap-4 border-t border-slate-200 pt-6"
+      className="grid gap-4 border-t border-white/60 pt-6"
     >
       <div>
-        <h3 className="font-semibold text-slate-950">Change your password</h3>
+        <h3 className="font-semibold text-slate-900">Change your password</h3>
         <p className="mt-1 text-sm text-slate-600">
           Enter your current password and choose a new one.
         </p>
@@ -425,8 +425,8 @@ function ChangeOwnPassword() {
       {message && (
         <p
           role={isError ? "alert" : "status"}
-          className={`rounded-lg p-3 text-sm ${
-            isError ? "bg-red-50 text-red-700" : "bg-green-50 text-green-700"
+          className={`rounded-2xl p-3 text-sm backdrop-blur-md ${
+            isError ? "border border-rose-200/70 bg-rose-50/70 text-rose-700" : "border border-emerald-200/70 bg-emerald-50/70 text-emerald-700"
           }`}
         >
           {message}

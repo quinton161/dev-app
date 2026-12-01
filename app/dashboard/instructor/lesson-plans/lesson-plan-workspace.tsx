@@ -82,10 +82,6 @@ function parseMinutes(value: string) {
   return hours <= 23 && minutes <= 59 ? hours * 60 + minutes : null;
 }
 
-function timeLabel(minutes: number | null) {
-  return minutes === null ? "Time not stated" : timeValue(minutes);
-}
-
 function linesToList(value: string) {
   return value
     .split("\n")
@@ -490,7 +486,7 @@ export function LessonPlanWorkspace({
       {publishResult ? (
         <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5">
           <div className="flex items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-emerald-600 ring-1 ring-emerald-200">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/70 text-emerald-600 ring-1 ring-emerald-500/25 backdrop-blur-md">
               <CheckCircle2 size={20} aria-hidden="true" />
             </span>
             <div>
@@ -620,7 +616,7 @@ export function LessonPlanWorkspace({
                 "mt-1.5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-8 text-center transition",
                 file
                   ? "border-uhms-blue bg-uhms-blue-soft/40"
-                  : "border-slate-300 bg-slate-50/70 hover:border-uhms-blue hover:bg-blue-50/40",
+                  : "border-white/70 bg-white/40 hover:border-uhms-blue/60 hover:bg-blue-500/10",
               )}
             >
               <Upload
@@ -720,7 +716,7 @@ export function LessonPlanWorkspace({
                             : current,
                         );
                       }}
-                      className={cn(inputClass, "bg-white")}
+                      className={cn(inputClass, "bg-white/70")}
                     />
                   </Field>
                 ) : null}
@@ -740,7 +736,7 @@ export function LessonPlanWorkspace({
                             : current,
                         )
                       }
-                      className={cn(inputClass, "bg-white")}
+                      className={cn(inputClass, "bg-white/70")}
                     >
                       {timeZones.map((zone) => (
                         <option key={zone} value={zone}>
@@ -777,10 +773,10 @@ export function LessonPlanWorkspace({
             ].map((item) => (
               <div
                 key={item.label}
-                className="rounded-xl border border-hairline bg-slate-50/60 px-4 py-3"
+                className="glass-tile rounded-2xl px-4 py-3"
               >
                 <p className="text-xs font-medium text-slate-500">{item.label}</p>
-                <p className="mt-1 text-xl font-bold text-slate-950 tabular-nums">
+                <p className="mt-1 text-xl font-bold text-slate-900 tabular-nums">
                   {item.value}
                 </p>
                 {"detail" in item && item.detail ? (
@@ -802,7 +798,7 @@ export function LessonPlanWorkspace({
           ) : null}
 
           {review.notes.length > 0 ? (
-            <div className="rounded-xl border border-hairline bg-white p-4">
+            <div className="glass-tile rounded-2xl p-4">
               <p className="text-xs font-semibold tracking-[0.12em] text-slate-500 uppercase">
                 Notes from the document
               </p>
@@ -853,7 +849,7 @@ export function LessonPlanWorkspace({
             {lessons.map((lesson, index) => (
               <article
                 key={`${lesson.title}-${index}`}
-                className="rounded-xl border border-hairline bg-white p-4"
+                className="glass-tile rounded-2xl p-4"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="flex items-center gap-2">
@@ -998,7 +994,7 @@ export function LessonPlanWorkspace({
                   </label>
                 </div>
 
-                <details className="mt-3 rounded-lg border border-hairline bg-slate-50/60 p-3">
+                <details className="mt-3 glass-tile rounded-2xl p-3">
                   <summary className="cursor-pointer text-xs font-semibold text-slate-700">
                     Objectives, activities and resources
                   </summary>
@@ -1044,7 +1040,7 @@ export function LessonPlanWorkspace({
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/50 pt-4">
             <p className="flex items-center gap-1.5 text-xs text-slate-500">
               <Clock3 size={13} aria-hidden="true" />
               Draft schedule · nothing is visible to students until you approve it
@@ -1098,16 +1094,16 @@ export function LessonPlanWorkspace({
             description="Upload a teaching plan to generate your first proposed calendar."
           />
         ) : (
-          <ul className="divide-y divide-hairline">
+          <ul className="divide-y divide-white/50">
             {uploads.map((upload) => (
               <li
                 key={upload.id}
                 className="flex flex-wrap items-start justify-between gap-3 py-3 first:pt-0 last:pb-0"
               >
                 <div className="min-w-0">
-                  <p className="flex items-center gap-2 font-semibold text-slate-950">
+                  <p className="flex items-center gap-2 font-semibold text-slate-900">
                     <span className="truncate">{upload.originalName}</span>
-                    <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">
+                    <span className="glass-chip shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold text-slate-600">
                       v{upload.version}
                     </span>
                   </p>

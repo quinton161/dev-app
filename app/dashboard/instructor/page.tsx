@@ -229,11 +229,11 @@ export default async function InstructorDashboardPage() {
               description="Your next scheduled lesson appears in the upcoming panel."
             />
           ) : (
-            <ul className="divide-y divide-hairline">
+            <ul className="divide-y divide-white/50">
               {todayLessons.map((lesson) => (
                 <li key={lesson.id} className="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-slate-950">{lesson.title}</p>
+                    <p className="text-sm font-semibold text-slate-900">{lesson.title}</p>
                     <p className="mt-0.5 text-xs text-slate-500">
                       {lesson.plan.cohort.name} ({lesson.plan.cohort.code})
                     </p>
@@ -267,7 +267,7 @@ export default async function InstructorDashboardPage() {
               description="Generate a teaching plan to schedule the next lessons."
             />
           ) : (
-            <ul className="divide-y divide-hairline">
+            <ul className="divide-y divide-white/50">
               {upcoming.map((lesson) => (
                 <li key={lesson.id} className="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
                   <span className="flex w-12 shrink-0 flex-col items-center rounded-xl bg-uhms-blue-soft px-2 py-1.5 text-uhms-blue">
@@ -279,7 +279,7 @@ export default async function InstructorDashboardPage() {
                     </span>
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-slate-950">{lesson.title}</p>
+                    <p className="truncate text-sm font-semibold text-slate-900">{lesson.title}</p>
                     <p className="mt-0.5 truncate text-xs text-slate-500">
                       {lesson.plan.cohort.code}
                     </p>
@@ -300,11 +300,11 @@ export default async function InstructorDashboardPage() {
               description="Weekly tests created for your cohorts will be listed here."
             />
           ) : (
-            <ul className="divide-y divide-hairline">
+            <ul className="divide-y divide-white/50">
               {fridayTests.map((test) => (
                 <li key={test.id} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-slate-950">{test.title}</p>
+                    <p className="truncate text-sm font-semibold text-slate-900">{test.title}</p>
                     <p className="mt-0.5 text-xs text-slate-500">
                       {test.cohort.name} · due{" "}
                       {test.dueAt.toLocaleDateString("en-GB", {
@@ -344,7 +344,7 @@ export default async function InstructorDashboardPage() {
             />
           </div>
           {unrecorded.length > 0 ? (
-            <ul className="mt-4 divide-y divide-hairline border-t border-hairline pt-1">
+            <ul className="mt-4 divide-y divide-white/50 border-t border-white/50 pt-1">
               {unrecorded.map((lesson) => (
                 <li key={lesson.id} className="py-2.5">
                   <p className="text-sm font-medium text-slate-800">{lesson.title}</p>
@@ -385,7 +385,7 @@ export default async function InstructorDashboardPage() {
                 cell: (row) => (
                   <Link
                     href={`/dashboard/cohorts/${row.id}`}
-                    className="font-semibold text-slate-950 hover:text-uhms-blue"
+                    className="font-semibold text-slate-900 hover:text-uhms-blue"
                   >
                     {row.name}
                     <span className="mt-0.5 block text-xs font-normal text-slate-500">

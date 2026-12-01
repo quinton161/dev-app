@@ -213,15 +213,15 @@ export default function CurriculumWorkspace({
     (curriculum) => curriculum.type === "CRASH_COURSE",
   );
   const inputClass =
-    "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-950 outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100";
+    "glass-field px-3 py-2 text-sm";
 
   return (
     <div className="space-y-8">
       {message && (
         <p
           role={isError ? "alert" : "status"}
-          className={`rounded-lg p-3 text-sm ${
-            isError ? "bg-red-50 text-red-700" : "bg-green-50 text-green-700"
+          className={`rounded-2xl p-3 text-sm backdrop-blur-md ${
+            isError ? "border border-rose-200/70 bg-rose-50/70 text-rose-700" : "border border-emerald-200/70 bg-emerald-50/70 text-emerald-700"
           }`}
         >
           {message}
@@ -229,8 +229,8 @@ export default function CurriculumWorkspace({
       )}
 
       {canManage && (
-        <section className="rounded-xl bg-white p-6 shadow-sm">
-          <h2 className="text-xl font-bold text-slate-950">
+        <section className="glass-panel glass-sheen rounded-3xl p-5 sm:p-6">
+          <h2 className="text-xl font-bold title-gradient">
             Create a curriculum track
           </h2>
           <p className="mb-5 mt-2 text-sm text-slate-600">
@@ -305,7 +305,7 @@ export default function CurriculumWorkspace({
             <button
               type="submit"
               disabled={isSaving}
-              className="w-fit rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50"
+              className="press sheen-hover rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] font-semibold text-white shadow-[0_18px_34px_-18px_rgba(29,78,216,0.95),inset_0_1px_0_rgba(255,255,255,0.45)] transition hover:brightness-[1.06] disabled:cursor-not-allowed w-fit px-5 py-2.5 text-sm disabled:opacity-50"
             >
               Create track
             </button>
@@ -314,9 +314,9 @@ export default function CurriculumWorkspace({
       )}
 
       {canManage && students.length > 0 && (
-        <section className="overflow-hidden rounded-xl bg-white shadow-sm">
-          <header className="border-b border-slate-200 p-6">
-            <h2 className="text-xl font-bold text-slate-950">
+        <section className="glass-panel glass-sheen overflow-hidden rounded-3xl">
+          <header className="border-b border-white/55 px-5 py-4 sm:px-6">
+            <h2 className="text-xl font-bold title-gradient">
               Student specialisation choices
             </h2>
             <p className="mt-1 text-sm text-slate-600">
@@ -329,7 +329,7 @@ export default function CurriculumWorkspace({
               Create an active specialisation track before assigning students.
             </p>
           ) : (
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-white/50">
               {students.map((student) => (
                 <form
                   key={student.id}
@@ -352,7 +352,7 @@ export default function CurriculumWorkspace({
                   }}
                 >
                   <div className="flex-1">
-                    <p className="font-semibold text-slate-950">
+                    <p className="font-semibold text-slate-900">
                       {student.studentCode} - {student.firstName}{" "}
                       {student.lastName}
                     </p>
@@ -387,7 +387,7 @@ export default function CurriculumWorkspace({
       )}
 
       {curricula.length === 0 ? (
-        <section className="rounded-xl bg-white p-8 text-center text-slate-600 shadow-sm">
+        <section className="glass-tile rounded-3xl border-dashed p-8 text-center text-slate-600">
           {canManage
             ? "No curriculum tracks yet. Create the shared Crash Course first."
             : "No curriculum content is available yet."}
@@ -396,9 +396,9 @@ export default function CurriculumWorkspace({
         curricula.map((curriculum) => (
           <section
             key={curriculum.id}
-            className="overflow-hidden rounded-xl bg-white shadow-sm"
+            className="glass-panel glass-sheen overflow-hidden rounded-3xl"
           >
-            <header className="border-b border-slate-200 p-6">
+            <header className="border-b border-white/55 px-5 py-4 sm:px-6">
               {canManage ? (
                 <form
                   className="grid gap-3 md:grid-cols-[1fr_2fr_auto]"
@@ -460,7 +460,7 @@ export default function CurriculumWorkspace({
                       ? "Shared Crash Course"
                       : "Your Specialisation"}
                   </p>
-                  <h2 className="mt-1 text-2xl font-bold text-slate-950">
+                  <h2 className="mt-1 text-2xl font-bold title-gradient">
                     {curriculum.name}
                   </h2>
                   <p className="mt-1 text-sm text-slate-500">
@@ -494,7 +494,7 @@ export default function CurriculumWorkspace({
                   <button
                     type="submit"
                     disabled={isSaving}
-                    className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                    className="press rounded-2xl border border-white/80 bg-white/60 font-semibold text-slate-700 shadow-[0_10px_24px_-20px_rgba(15,23,42,0.6)] backdrop-blur-md transition hover:bg-white/85 disabled:cursor-not-allowed px-4 py-2 text-sm disabled:opacity-50"
                   >
                     {curriculum.isActive
                       ? "Deactivate specialisation"
@@ -513,9 +513,9 @@ export default function CurriculumWorkspace({
               {canManage ? (
                 <section
                   aria-label={`Structure controls for ${curriculum.name}`}
-                  className="rounded-lg border border-slate-200 bg-slate-50/60 p-5"
+                  className="glass-tile rounded-2xl p-5"
                 >
-                  <h3 className="text-sm font-bold text-slate-950">
+                  <h3 className="text-sm font-bold text-slate-900">
                     Structure controls
                   </h3>
                   <p className="mt-1 text-xs leading-5 text-slate-600">
@@ -528,13 +528,13 @@ export default function CurriculumWorkspace({
                     {curriculum.modules.map((module, moduleIndex) => (
                       <li
                         key={`structure-${module.id}`}
-                        className="rounded-md border border-slate-200 bg-white p-3"
+                        className="glass-inset rounded-2xl p-3"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <p className="text-sm font-semibold text-slate-900">
                             Module {module.number}: {module.title}
                             {module.archivedAt ? (
-                              <span className="ml-2 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600 uppercase">
+                              <span className="glass-chip ml-2 rounded-full px-2 py-0.5 text-[10px] font-semibold text-slate-600 uppercase">
                                 Archived
                               </span>
                             ) : null}
@@ -544,7 +544,7 @@ export default function CurriculumWorkspace({
                               type="button"
                               onClick={() => moveModule(curriculum, moduleIndex, -1)}
                               disabled={isSaving || moduleIndex === 0}
-                              className="rounded border border-slate-300 px-2 py-1 font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+                              className="press rounded-2xl border border-white/80 bg-white/60 font-semibold text-slate-700 shadow-[0_10px_24px_-20px_rgba(15,23,42,0.6)] backdrop-blur-md transition hover:bg-white/85 disabled:cursor-not-allowed rounded-xl px-2 py-1 disabled:opacity-40"
                               aria-label={`Move ${module.title} earlier`}
                             >
                               ↑
@@ -556,7 +556,7 @@ export default function CurriculumWorkspace({
                                 isSaving ||
                                 moduleIndex === curriculum.modules.length - 1
                               }
-                              className="rounded border border-slate-300 px-2 py-1 font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+                              className="press rounded-2xl border border-white/80 bg-white/60 font-semibold text-slate-700 shadow-[0_10px_24px_-20px_rgba(15,23,42,0.6)] backdrop-blur-md transition hover:bg-white/85 disabled:cursor-not-allowed rounded-xl px-2 py-1 disabled:opacity-40"
                               aria-label={`Move ${module.title} later`}
                             >
                               ↓
@@ -565,7 +565,7 @@ export default function CurriculumWorkspace({
                               type="button"
                               onClick={() => archiveModule(curriculum.id, module)}
                               disabled={isSaving}
-                              className="rounded border border-slate-300 px-2 py-1 font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+                              className="press rounded-2xl border border-white/80 bg-white/60 font-semibold text-slate-700 shadow-[0_10px_24px_-20px_rgba(15,23,42,0.6)] backdrop-blur-md transition hover:bg-white/85 disabled:cursor-not-allowed rounded-xl px-2 py-1 disabled:opacity-40"
                             >
                               {module.archivedAt ? "Restore" : "Archive"}
                             </button>
@@ -595,7 +595,7 @@ export default function CurriculumWorkspace({
                                 <span>
                                   {module.number}.{topic.number} {topic.title}
                                   {topic.archivedAt ? (
-                                    <span className="ml-2 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600 uppercase">
+                                    <span className="glass-chip ml-2 rounded-full px-2 py-0.5 text-[10px] font-semibold text-slate-600 uppercase">
                                       Archived
                                     </span>
                                   ) : null}
@@ -607,7 +607,7 @@ export default function CurriculumWorkspace({
                                       moveTopic(curriculum, module, topicIndex, -1)
                                     }
                                     disabled={isSaving || topicIndex === 0}
-                                    className="rounded border border-slate-300 px-1.5 py-0.5 font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+                                    className="press rounded-2xl border border-white/80 bg-white/60 font-semibold text-slate-700 shadow-[0_10px_24px_-20px_rgba(15,23,42,0.6)] backdrop-blur-md transition hover:bg-white/85 disabled:cursor-not-allowed rounded-lg px-1.5 py-0.5 disabled:opacity-40"
                                     aria-label={`Move ${topic.title} earlier`}
                                   >
                                     ↑
@@ -621,7 +621,7 @@ export default function CurriculumWorkspace({
                                       isSaving ||
                                       topicIndex === module.topics.length - 1
                                     }
-                                    className="rounded border border-slate-300 px-1.5 py-0.5 font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+                                    className="press rounded-2xl border border-white/80 bg-white/60 font-semibold text-slate-700 shadow-[0_10px_24px_-20px_rgba(15,23,42,0.6)] backdrop-blur-md transition hover:bg-white/85 disabled:cursor-not-allowed rounded-lg px-1.5 py-0.5 disabled:opacity-40"
                                     aria-label={`Move ${topic.title} later`}
                                   >
                                     ↓
@@ -632,7 +632,7 @@ export default function CurriculumWorkspace({
                                       archiveTopic(curriculum.id, module.id, topic)
                                     }
                                     disabled={isSaving}
-                                    className="rounded border border-slate-300 px-1.5 py-0.5 font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+                                    className="press rounded-2xl border border-white/80 bg-white/60 font-semibold text-slate-700 shadow-[0_10px_24px_-20px_rgba(15,23,42,0.6)] backdrop-blur-md transition hover:bg-white/85 disabled:cursor-not-allowed rounded-lg px-1.5 py-0.5 disabled:opacity-40"
                                   >
                                     {topic.archivedAt ? "Restore" : "Archive"}
                                   </button>
@@ -663,7 +663,7 @@ export default function CurriculumWorkspace({
               {curriculum.modules.map((module) => (
                 <article
                   key={module.id}
-                  className="rounded-lg border border-slate-200 p-5"
+                  className="glass-tile rounded-2xl p-5"
                 >
                   {canManage ? (
                     <form
@@ -736,7 +736,7 @@ export default function CurriculumWorkspace({
                     </form>
                   ) : (
                     <>
-                      <h3 className="font-bold text-slate-950">
+                      <h3 className="font-bold text-slate-900">
                         Module {module.number}: {module.title}
                       </h3>
                       {module.description && (
@@ -752,7 +752,7 @@ export default function CurriculumWorkspace({
                     {module.topics.map((topic) => (
                       <div
                         key={topic.id}
-                        className="rounded-md bg-slate-50 p-4"
+                        className="glass-inset rounded-xl p-4"
                       >
                         {canManage ? (
                           <form
@@ -799,7 +799,7 @@ export default function CurriculumWorkspace({
                             <button
                               type="submit"
                               disabled={isSaving}
-                              className="self-end rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-white disabled:opacity-50"
+                              className="press rounded-2xl border border-white/80 bg-white/60 font-semibold text-slate-700 shadow-[0_10px_24px_-20px_rgba(15,23,42,0.6)] backdrop-blur-md transition hover:bg-white/85 disabled:cursor-not-allowed self-end px-4 py-2 text-sm disabled:opacity-50"
                             >
                               Save
                             </button>
@@ -839,7 +839,7 @@ export default function CurriculumWorkspace({
                     ))}
                     {canManage && curriculum.isActive && (
                       <form
-                        className="grid gap-3 rounded-md border border-dashed border-slate-300 p-4 md:grid-cols-[100px_1fr_auto]"
+                        className="grid gap-3 rounded-2xl border border-dashed border-white/80 bg-white/25 p-4 backdrop-blur-sm md:grid-cols-[100px_1fr_auto]"
                         onSubmit={(event) => {
                           const form = event.currentTarget;
                           const data = new FormData(form);
@@ -951,7 +951,7 @@ export default function CurriculumWorkspace({
                   <button
                     type="submit"
                     disabled={isSaving}
-                    className="self-end rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50"
+                    className="press sheen-hover rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] font-semibold text-white shadow-[0_18px_34px_-18px_rgba(29,78,216,0.95),inset_0_1px_0_rgba(255,255,255,0.45)] transition hover:brightness-[1.06] disabled:cursor-not-allowed self-end px-4 py-2 text-sm disabled:opacity-50"
                   >
                     Add module
                   </button>

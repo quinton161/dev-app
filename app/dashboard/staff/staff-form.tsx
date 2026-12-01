@@ -85,12 +85,14 @@ export default function StaffForm({ allowedRoles }: StaffFormProps) {
     }
   }
 
-  const inputClass =
-    "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-uhms-blue focus:ring-2 focus:ring-blue-100";
+  const inputClass = "glass-field px-3.5 py-2.5 text-sm";
+  const labelClass = "mb-2 block text-sm font-medium text-slate-700";
 
   return (
-    <section className="rounded-2xl border border-hairline bg-surface p-6 shadow-panel">
-      <h2 className="text-xl font-bold text-slate-950">Create a staff account</h2>
+    <section className="glass-panel glass-sheen rounded-3xl p-5 sm:p-6">
+      <h2 className="text-xl font-bold tracking-tight text-slate-900">
+        Create a staff account
+      </h2>
       <p className="mb-6 mt-2 text-sm text-slate-600">
         Staff must change their temporary password when they first sign in.
       </p>
@@ -99,7 +101,7 @@ export default function StaffForm({ allowedRoles }: StaffFormProps) {
         <div>
           <label
             htmlFor="staff-first-name"
-            className="mb-2 block text-sm font-medium text-slate-700"
+            className={labelClass}
           >
             First name
           </label>
@@ -118,7 +120,7 @@ export default function StaffForm({ allowedRoles }: StaffFormProps) {
         <div>
           <label
             htmlFor="staff-last-name"
-            className="mb-2 block text-sm font-medium text-slate-700"
+            className={labelClass}
           >
             Last name
           </label>
@@ -137,7 +139,7 @@ export default function StaffForm({ allowedRoles }: StaffFormProps) {
         <div>
           <label
             htmlFor="staff-email"
-            className="mb-2 block text-sm font-medium text-slate-700"
+            className={labelClass}
           >
             Email address
           </label>
@@ -156,7 +158,7 @@ export default function StaffForm({ allowedRoles }: StaffFormProps) {
         <div>
           <label
             htmlFor="staff-role"
-            className="mb-2 block text-sm font-medium text-slate-700"
+            className={labelClass}
           >
             Account role
           </label>
@@ -180,7 +182,7 @@ export default function StaffForm({ allowedRoles }: StaffFormProps) {
           <div>
             <label
               htmlFor="staff-employee-code"
-              className="mb-2 block text-sm font-medium text-slate-700"
+              className={labelClass}
             >
               Employee number
             </label>
@@ -203,7 +205,7 @@ export default function StaffForm({ allowedRoles }: StaffFormProps) {
         <div className={isInstructor ? "" : "md:col-span-2"}>
           <label
             htmlFor="staff-password"
-            className="mb-2 block text-sm font-medium text-slate-700"
+            className={labelClass}
           >
             Temporary password
           </label>
@@ -227,8 +229,10 @@ export default function StaffForm({ allowedRoles }: StaffFormProps) {
         {message && (
           <p
             role={isError ? "alert" : "status"}
-            className={`rounded-lg p-3 text-sm md:col-span-2 ${
-              isError ? "bg-red-50 text-red-700" : "bg-green-50 text-green-700"
+            className={`rounded-2xl border p-3 text-sm backdrop-blur-md md:col-span-2 ${
+              isError
+                ? "border-rose-200/70 bg-rose-50/70 text-rose-700"
+                : "border-emerald-200/70 bg-emerald-50/70 text-emerald-700"
             }`}
           >
             {message}
@@ -239,7 +243,7 @@ export default function StaffForm({ allowedRoles }: StaffFormProps) {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="rounded-xl bg-uhms-blue px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60"
+            className="press sheen-hover rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] px-6 py-2.5 text-sm font-semibold text-white shadow-[0_20px_38px_-18px_rgba(29,78,216,0.95),inset_0_1px_0_rgba(255,255,255,0.45)] transition hover:brightness-[1.06] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting ? "Creating account..." : "Create staff account"}
           </button>

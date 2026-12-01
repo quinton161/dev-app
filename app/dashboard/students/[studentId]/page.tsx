@@ -63,7 +63,7 @@ export default async function StudentFolderPage({
         ← {isOwnProfile ? "Dashboard" : "Student management"}
       </Link>
 
-      <header className="mt-4 mb-6 rounded-2xl border border-hairline bg-surface p-6 shadow-panel">
+      <header className="mt-4 mb-6 glass-panel glass-sheen rounded-3xl p-6">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex items-start gap-4">
             <span
@@ -77,7 +77,7 @@ export default async function StudentFolderPage({
               <p className="text-xs font-semibold tracking-[0.16em] text-uhms-blue uppercase">
                 {record.student.studentCode} · Academic folder
               </p>
-              <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
+              <h1 className="mt-1 text-2xl font-bold tracking-tight title-gradient sm:text-3xl">
                 {record.student.firstName} {record.student.lastName}
               </h1>
               <p className="mt-1 text-sm text-slate-600">{record.student.email}</p>
@@ -113,7 +113,7 @@ export default async function StudentFolderPage({
           </div>
         </div>
 
-        <dl className="mt-6 grid gap-4 border-t border-hairline pt-5 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-6 grid gap-4 border-t border-white/50 pt-5 sm:grid-cols-2 lg:grid-cols-4">
           {[
             {
               label: "Average score",
@@ -140,14 +140,14 @@ export default async function StudentFolderPage({
           ].map((metric) => (
             <div key={metric.label}>
               <dt className="text-xs font-medium text-slate-500">{metric.label}</dt>
-              <dd className="mt-1 text-xl font-bold text-slate-950 tabular-nums">
+              <dd className="mt-1 text-xl font-bold text-slate-900 tabular-nums">
                 {metric.value}
               </dd>
             </div>
           ))}
         </dl>
 
-        <p className="mt-5 rounded-xl border border-hairline bg-slate-50 px-4 py-3 text-sm text-slate-700">
+        <p className="glass-tile mt-5 rounded-2xl px-4 py-3 text-sm text-slate-700">
           <span className="font-semibold text-slate-900">Next actions: </span>
           {record.nextActions.join(" ")}
         </p>
@@ -156,8 +156,8 @@ export default async function StudentFolderPage({
       <StudentFolder record={record} canWrite={canWrite} isOwnProfile={isOwnProfile} />
 
       {(canManage || isOwnProfile) ? (
-        <section className="mt-8 rounded-2xl border border-hairline bg-surface p-6 shadow-panel">
-          <h2 className="mb-1 text-lg font-semibold text-slate-950">
+        <section className="mt-8 glass-panel glass-sheen rounded-3xl p-6">
+          <h2 className="mb-1 text-lg font-semibold text-slate-900">
             {isOwnProfile ? "Your account" : "Manage student account"}
           </h2>
           <p className="mb-5 text-sm text-slate-600">

@@ -245,7 +245,7 @@ export default async function AdminDashboardPage() {
               description="Approve a teaching plan to populate the upcoming academic calendar."
             />
           ) : (
-            <ul className="divide-y divide-hairline">
+            <ul className="divide-y divide-white/50">
               {upcoming.map((item) => {
                 const isAssessmentDay = item.date.getUTCDay() === 5;
                 return (
@@ -265,7 +265,7 @@ export default async function AdminDashboardPage() {
                       </span>
                     </span>
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-slate-950">
+                      <p className="truncate text-sm font-semibold text-slate-900">
                         {item.title}
                       </p>
                       <p className="mt-0.5 truncate text-xs text-slate-500">
@@ -315,7 +315,7 @@ export default async function AdminDashboardPage() {
                   cell: (row) => (
                     <Link
                       href={`/dashboard/cohorts/${row.id}`}
-                      className="font-semibold text-slate-950 hover:text-uhms-blue"
+                      className="font-semibold text-slate-900 hover:text-uhms-blue"
                     >
                       {row.name}
                       <span className="mt-0.5 block text-xs font-normal text-slate-500">
@@ -392,9 +392,9 @@ export default async function AdminDashboardPage() {
           <Link
             key={link.href}
             href={link.href}
-            className="group rounded-2xl border border-hairline bg-surface p-5 shadow-panel transition hover:border-blue-200 hover:shadow-raised"
+            className="group glass-panel glass-sheen rounded-3xl p-5 transition hover:border-blue-200 hover:shadow-raised"
           >
-            <span className="flex items-center justify-between text-sm font-semibold text-slate-950">
+            <span className="flex items-center justify-between text-sm font-semibold text-slate-900">
               {link.label}
               <ArrowRight
                 size={15}

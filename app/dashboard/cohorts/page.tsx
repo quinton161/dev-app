@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import Link from "next/link";
 import { CohortStatus, UserRole } from "@/src/generated/prisma/enums";
 import { prisma } from "@/src/lib/prisma";
@@ -8,8 +7,10 @@ import {
 } from "@/src/lib/cohort-access";
 import { requireRole } from "@/src/lib/authorization";
 import CohortForm, { type InstructorOption } from "./cohort-form";
-import { DashboardLoadingState, DashboardPageHeader } from "../dashboard-foundations";
-import { PageFrame } from "@/src/components/uhms/primitives";
+import { DashboardPageHeader } from "../dashboard-foundations";
+import { EmptyState, PageFrame, StatusBadge } from "@/src/components/uhms/primitives";
+import { AnimatedContainer } from "@/src/components/uhms/motion";
+import { CalendarDays, Layers, Users } from "lucide-react";
 
 const allowedRoles: UserRole[] = [
   UserRole.SUPER_ADMIN,
@@ -68,116 +69,127 @@ async function CohortsContent() {
     }),
   );
 
+  const activeCount = cohorts.filter(
+    (cohort) => cohort.status === CohortStatus.ACTIVE,
+  ).length;
+  const studentCount = cohorts.reduce(
+    (total, cohort) => total + cohort._count.enrollments,
+    0,
+  );
+
   return (
     <PageFrame>
-        <DashboardPageHeader
-          title="Cohorts"
-          description={
-            canManage
-              ? "Create cohorts, assign instructors, and manage student enrollment."
-              : session.user.role === UserRole.INSTRUCTOR
-                ? "Cohorts assigned to you and their student rosters."
-                : "Your current cohort enrollments."
-          }
-        />
+      <DashboardPageHeader
+        eyebrow="Academic structure"
+        title="Cohorts"
+        description={
+          canManage
+            ? "Create cohorts, assign instructors, and manage student enrollment."
+            : session.user.role === UserRole.INSTRUCTOR
+              ? "Cohorts assigned to you and their student rosters."
+              : "Your current cohort enrollments."
+        }
+      />
 
-        {canManage && (
-          <section className="mb-8 rounded-xl bg-white p-6 shadow-sm">
-            <h2 className="mb-5 text-xl font-bold text-slate-950">
-              Create a cohort
-            </h2>
+      <div className="mb-6 grid gap-3 sm:grid-cols-3">
+        <SummaryTile icon={Layers} label="Cohorts" value={cohorts.length} />
+        <SummaryTile icon={CalendarDays} label="Active" value={activeCount} />
+        <SummaryTile icon={Users} label="Enrolled students" value={studentCount} />
+      </div>
+
+      {canManage ? (
+        <AnimatedContainer className="mb-6">
+          <section className="glass-panel glass-sheen rounded-3xl p-5 sm:p-6">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-500/12 text-uhms-blue ring-1 ring-blue-500/20 ring-inset">
+                <Layers size={18} aria-hidden="true" />
+              </span>
+              <div>
+                <h2 className="text-lg font-semibold tracking-tight text-slate-900">
+                  Create a cohort
+                </h2>
+                <p className="text-sm text-slate-600">
+                  Group learners under one instructor and timeline.
+                </p>
+              </div>
+            </div>
             <CohortForm instructors={instructors} />
           </section>
-        )}
+        </AnimatedContainer>
+      ) : null}
 
-        <section className="overflow-hidden rounded-xl bg-white shadow-sm">
-          <header className="border-b border-slate-200 p-6">
-            <h2 className="text-xl font-bold text-slate-950">
+      <AnimatedContainer>
+        <section className="glass-panel glass-sheen overflow-hidden rounded-3xl">
+          <header className="flex flex-col gap-2 border-b border-white/55 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <h2 className="text-lg font-semibold tracking-tight text-slate-900">
               {canManage ? "All cohorts" : "Your cohorts"}
             </h2>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="glass-chip inline-flex w-fit items-center rounded-full px-3 py-1 text-xs font-semibold text-slate-600">
               {cohorts.length} {cohorts.length === 1 ? "cohort" : "cohorts"}
             </p>
           </header>
 
           {cohorts.length === 0 ? (
-            <p className="p-10 text-center text-slate-600">
-              {canManage
-                ? "No cohorts yet. Create the first cohort above."
-                : "You do not have any cohort assignments yet."}
-            </p>
+            <div className="p-5 sm:p-6">
+              <EmptyState
+                icon={Layers}
+                title="No cohorts yet"
+                description={
+                  canManage
+                    ? "Create the first cohort above to start enrolling students."
+                    : "You do not have any cohort assignments yet."
+                }
+              />
+            </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead className="bg-slate-50 text-slate-600">
+            <div className="uhms-scroll overflow-x-auto">
+              <table className="uhms-table min-w-[44rem]">
+                <thead>
                   <tr>
-                    <th scope="col" className="px-5 py-4">
-                      Cohort
-                    </th>
-                    <th scope="col" className="px-5 py-4">
-                      Dates
-                    </th>
-                    <th scope="col" className="px-5 py-4">
-                      Instructor
-                    </th>
-                    <th scope="col" className="px-5 py-4">
-                      Students
-                    </th>
-                    <th scope="col" className="px-5 py-4">
-                      Status
-                    </th>
+                    <th scope="col">Cohort</th>
+                    <th scope="col">Dates</th>
+                    <th scope="col">Instructor</th>
+                    <th scope="col">Students</th>
+                    <th scope="col">Status</th>
                   </tr>
                 </thead>
                 <tbody>
                   {cohorts.map((cohort) => (
-                    <tr
-                      key={cohort.id}
-                      className="border-t border-slate-100 text-slate-700"
-                    >
-                      <td className="px-5 py-4">
+                    <tr key={cohort.id}>
+                      <td>
                         <Link
                           href={`/dashboard/cohorts/${cohort.id}`}
-                          className="font-semibold text-blue-700 hover:text-blue-900"
+                          className="font-semibold text-uhms-blue underline-offset-4 hover:underline"
                         >
                           {cohort.name}
                         </Link>
-                        <p className="mt-1 text-xs text-slate-500">
+                        <p className="mt-1 font-mono text-xs text-slate-500">
                           {cohort.code}
                         </p>
                       </td>
-                      <td className="px-5 py-4">
+                      <td className="whitespace-nowrap">
                         <time dateTime={cohort.startDate.toISOString()}>
                           {cohort.startDate.toLocaleDateString()}
                         </time>
                         {cohort.endDate && (
                           <>
-                            {" - "}
+                            <span className="text-slate-400"> — </span>
                             <time dateTime={cohort.endDate.toISOString()}>
                               {cohort.endDate.toLocaleDateString()}
                             </time>
                           </>
                         )}
                       </td>
-                      <td className="px-5 py-4">
+                      <td>
                         {cohort.instructor
                           ? `${cohort.instructor.user.firstName} ${cohort.instructor.user.lastName}`
                           : "Unassigned"}
                       </td>
-                      <td className="px-5 py-4">
+                      <td className="tabular-nums">
                         {cohort._count.enrollments}
                       </td>
-                      <td className="px-5 py-4">
-                        <span
-                          className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                            cohort.status === CohortStatus.ACTIVE
-                              ? "bg-green-100 text-green-800"
-                              : cohort.status === CohortStatus.CANCELLED
-                                ? "bg-red-100 text-red-800"
-                                : "bg-slate-100 text-slate-700"
-                          }`}
-                        >
-                          {cohort.status.toLowerCase()}
-                        </span>
+                      <td>
+                        <StatusBadge status={cohort.status} />
                       </td>
                     </tr>
                   ))}
@@ -186,6 +198,33 @@ async function CohortsContent() {
             </div>
           )}
         </section>
+      </AnimatedContainer>
     </PageFrame>
+  );
+}
+
+function SummaryTile({
+  icon: Icon,
+  label,
+  value,
+}: {
+  icon: typeof Layers;
+  label: string;
+  value: number;
+}) {
+  return (
+    <div className="glass-tile flex items-center gap-3 rounded-2xl px-4 py-3">
+      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/70 text-uhms-blue ring-1 ring-white/70 ring-inset">
+        <Icon size={16} aria-hidden="true" />
+      </span>
+      <span>
+        <span className="block text-[10px] font-semibold tracking-[0.14em] text-slate-500 uppercase">
+          {label}
+        </span>
+        <span className="block text-lg font-semibold text-slate-900 tabular-nums">
+          {value}
+        </span>
+      </span>
+    </div>
   );
 }

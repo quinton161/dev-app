@@ -140,7 +140,7 @@ export function LoginForm({ authError }: { authError?: string }) {
         </Link>
       </AuthFooterLinks>
 
-      <p className="mt-6 rounded-xl border border-hairline bg-slate-50 px-3.5 py-3 text-xs leading-5 text-slate-500">
+      <p className="glass-tile mt-6 rounded-2xl px-3.5 py-3 text-xs leading-5 text-slate-500">
         Your account type is assigned by the institution. Administrators cannot
         be created through public registration.
       </p>

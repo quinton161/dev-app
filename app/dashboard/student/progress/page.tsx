@@ -247,7 +247,7 @@ export default async function StudentProgressPage() {
               {moduleProgress.map((module) => (
                 <li key={module.id}>
                   <div className="flex items-baseline justify-between gap-3">
-                    <p className="text-sm font-semibold text-slate-950">
+                    <p className="text-sm font-semibold text-slate-900">
                       Module {module.number}: {module.title}
                     </p>
                     <span className="shrink-0 text-xs font-semibold text-slate-600 tabular-nums">
@@ -286,7 +286,7 @@ export default async function StudentProgressPage() {
             <>
               <div className="mb-2 flex items-baseline justify-between">
                 <p className="text-sm text-slate-600">Overall attendance</p>
-                <p className="text-lg font-bold text-slate-950 tabular-nums">
+                <p className="text-lg font-bold text-slate-900 tabular-nums">
                   {attendanceRate}%
                 </p>
               </div>
@@ -310,7 +310,7 @@ export default async function StudentProgressPage() {
                 ).map(([label, value, tone]) => (
                   <div
                     key={label}
-                    className="rounded-xl border border-hairline bg-slate-50/70 px-3 py-2.5"
+                    className="glass-tile rounded-2xl px-3 py-2.5"
                   >
                     <dt className="text-xs font-medium text-slate-500">{label}</dt>
                     <dd
@@ -348,7 +348,7 @@ export default async function StudentProgressPage() {
               description="Keep attending, submitting work and completing projects — instructors record milestones as you progress."
             />
           ) : (
-            <ol className="relative space-y-4 border-l border-hairline pl-5">
+            <ol className="relative space-y-4 border-l border-white/55 pl-5">
               {achievements.map((achievement) => (
                 <li key={achievement.id} className="relative">
                   <span
@@ -357,7 +357,7 @@ export default async function StudentProgressPage() {
                   >
                     <Award size={11} />
                   </span>
-                  <p className="text-sm font-semibold text-slate-950">
+                  <p className="text-sm font-semibold text-slate-900">
                     {achievement.title}
                   </p>
                   <p className="mt-0.5 text-xs text-slate-500">
@@ -395,7 +395,7 @@ export default async function StudentProgressPage() {
               description="Submit a GitHub repository from your projects page for review."
             />
           ) : (
-            <ul className="divide-y divide-hairline">
+            <ul className="divide-y divide-white/50">
               {projects.map((project) => (
                 <li
                   key={project.id}
@@ -411,7 +411,7 @@ export default async function StudentProgressPage() {
                         : "Awaiting instructor review"}
                     </p>
                   </div>
-                  <span className="ml-auto shrink-0 text-sm font-semibold text-slate-950 tabular-nums">
+                  <span className="ml-auto shrink-0 text-sm font-semibold text-slate-900 tabular-nums">
                     {project.instructorScore !== null
                       ? `${project.instructorScore}/100`
                       : "—"}
@@ -421,7 +421,7 @@ export default async function StudentProgressPage() {
             </ul>
           )}
           {reviewedProjects.length > 0 ? (
-            <p className="mt-4 border-t border-hairline pt-3 text-xs text-slate-500">
+            <p className="mt-4 border-t border-white/50 pt-3 text-xs text-slate-500">
               {reviewedProjects.length} project
               {reviewedProjects.length === 1 ? "" : "s"} reviewed with final
               instructor feedback.

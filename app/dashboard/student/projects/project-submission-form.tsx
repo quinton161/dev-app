@@ -174,7 +174,7 @@ export default function ProjectSubmissionForm({
             />
           </Field>
 
-          <p className="rounded-xl bg-slate-50 px-3 py-2 text-xs leading-5 text-slate-600">
+          <p className="glass-tile rounded-2xl px-3 py-2 text-xs leading-5 text-slate-600">
             The AI reads your README, file tree and key source files, then reports
             what it found for each requirement with the file it found it in. It
             cannot see anything outside the repository. Nothing is graded until

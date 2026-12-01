@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import Link from "next/link";
 import { UserRole } from "@/src/generated/prisma/enums";
 import { prisma } from "@/src/lib/prisma";
@@ -16,8 +15,7 @@ import EnrollmentManager, {
   type CohortEnrollmentRow,
   type CohortStudentOption,
 } from "../enrollment-manager";
-import { DashboardLoadingState } from "../../dashboard-foundations";
-import { PageFrame } from "@/src/components/uhms/primitives";
+import { PageFrame, StatusBadge } from "@/src/components/uhms/primitives";
 
 const allowedRoles: UserRole[] = [
   UserRole.SUPER_ADMIN,
@@ -176,123 +174,127 @@ async function CohortDetailContent({
 
   return (
     <PageFrame maxWidth="6xl">
-        <Link
-          href="/dashboard/cohorts"
-          className="mb-4 inline-flex text-sm font-semibold text-blue-700 hover:text-blue-900"
-        >
-          ← Cohorts
-        </Link>
+      <Link
+        href="/dashboard/cohorts"
+        className="glass-chip press-soft mb-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-uhms-blue transition hover:text-blue-900"
+      >
+        ← Cohorts
+      </Link>
 
-        <header className="mb-8 mt-5 rounded-xl bg-white p-6 shadow-sm">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-blue-700">
-                {cohort.code}
-              </p>
-              <h1 className="mt-2 text-3xl font-bold text-slate-950">
-                {cohort.name}
-              </h1>
-              <p className="mt-3 text-slate-600">
+      <header className="glass-panel glass-sheen enter relative mb-6 mt-3 overflow-hidden rounded-3xl p-5 sm:p-6">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-16 -right-10 h-40 w-40 rounded-full bg-blue-400/20 blur-3xl"
+        />
+        <div className="relative flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0">
+            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-uhms-blue uppercase">
+              {cohort.code}
+            </p>
+            <h1 className="title-gradient mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+              {cohort.name}
+            </h1>
+            <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-slate-600">
+              <span>
                 {cohort.startDate.toLocaleDateString()}
-                {cohort.endDate &&
-                  ` - ${cohort.endDate.toLocaleDateString()}`}
-                {" · "}
-                {cohort.status.toLowerCase()}
-              </p>
-            </div>
-            <p className="text-sm text-slate-600">
-              Instructor:{" "}
-              <span className="font-semibold text-slate-900">
-                {cohort.instructor
-                  ? `${cohort.instructor.user.firstName} ${cohort.instructor.user.lastName}`
-                  : "Unassigned"}
+                {cohort.endDate && ` – ${cohort.endDate.toLocaleDateString()}`}
               </span>
+              <StatusBadge status={cohort.status} />
             </p>
           </div>
+          <p className="glass-tile shrink-0 rounded-2xl px-3.5 py-2.5 text-sm text-slate-600">
+            Instructor:{" "}
+            <span className="font-semibold text-slate-900">
+              {cohort.instructor
+                ? `${cohort.instructor.user.firstName} ${cohort.instructor.user.lastName}`
+                : "Unassigned"}
+            </span>
+          </p>
+        </div>
+      </header>
+
+      {canManage && (
+        <section className="glass-panel glass-sheen mb-6 rounded-3xl p-5 sm:p-6">
+          <h2 className="mb-5 text-xl font-bold tracking-tight text-slate-900">
+            Edit cohort
+          </h2>
+          <CohortForm
+            cohortId={cohort.id}
+            instructors={instructors}
+            initialValues={initialValues}
+          />
+        </section>
+      )}
+
+      <section className="glass-panel glass-sheen rounded-3xl p-5 sm:p-6">
+        <header className="mb-6">
+          <h2 className="text-xl font-bold tracking-tight text-slate-900">
+            {session.user.role === UserRole.STUDENT
+              ? "Your enrollment"
+              : "Cohort roster"}
+          </h2>
+          {session.user.role !== UserRole.STUDENT && (
+            <p className="mt-1 text-sm text-slate-600">
+              {activeEnrollments.length} active{" "}
+              {activeEnrollments.length === 1 ? "student" : "students"}
+            </p>
+          )}
         </header>
 
-        {canManage && (
-          <section className="mb-8 rounded-xl bg-white p-6 shadow-sm">
-            <h2 className="mb-5 text-xl font-bold text-slate-950">
-              Edit cohort
-            </h2>
-            <CohortForm
-              cohortId={cohort.id}
-              instructors={instructors}
-              initialValues={initialValues}
-            />
-          </section>
+        {session.user.role === UserRole.STUDENT ? (
+          <div className="glass-tile rounded-2xl p-5 text-sm text-slate-700">
+            {studentEnrollment ? (
+              <>
+                Your enrollment is{" "}
+                <span className="font-semibold">
+                  {studentEnrollment.status.toLowerCase()}
+                </span>{" "}
+                (since {studentEnrollment.enrolledAt.toLocaleDateString()}).
+              </>
+            ) : (
+              "Your enrollment record is unavailable."
+            )}
+          </div>
+        ) : (
+          <EnrollmentManager
+            cohortId={cohort.id}
+            students={studentOptions}
+            enrollments={enrollmentRows}
+            canManage={canManage}
+          />
         )}
 
-        <section className="rounded-xl bg-white p-6 shadow-sm">
-          <header className="mb-6">
-            <h2 className="text-xl font-bold text-slate-950">
-              {session.user.role === UserRole.STUDENT
-                ? "Your enrollment"
-                : "Cohort roster"}
-            </h2>
-            {session.user.role !== UserRole.STUDENT && (
-              <p className="mt-1 text-sm text-slate-600">
-                {activeEnrollments.length} active{" "}
-                {activeEnrollments.length === 1 ? "student" : "students"}
-              </p>
-            )}
-          </header>
-
-          {session.user.role === UserRole.STUDENT ? (
-            <div className="rounded-lg bg-slate-50 p-5 text-sm text-slate-700">
-              {studentEnrollment ? (
-                <>
-                  Your enrollment is{" "}
-                  <span className="font-semibold">
-                    {studentEnrollment.status.toLowerCase()}
-                  </span>{" "}
-                  (since {studentEnrollment.enrolledAt.toLocaleDateString()}).
-                </>
-              ) : (
-                "Your enrollment record is unavailable."
-              )}
-            </div>
-          ) : (
-            <EnrollmentManager
-              cohortId={cohort.id}
-              students={studentOptions}
-              enrollments={enrollmentRows}
-              canManage={canManage}
-            />
-          )}
-
-          {canManage && (
-            <details className="mt-8">
-              <summary className="cursor-pointer text-sm font-semibold text-slate-700">
-                Enrollment history
-              </summary>
-              <ul className="mt-4 space-y-2 text-sm text-slate-600">
-                {cohort.enrollments
-                  .filter((enrollment) => enrollment.status !== "ACTIVE")
-                  .map((enrollment) => (
-                    <li
-                      key={enrollment.studentId}
-                      className="flex flex-wrap justify-between gap-2 border-t border-slate-100 pt-3"
-                    >
-                      <span>
-                        {enrollment.student.studentCode} -{" "}
-                        {enrollment.student.user.firstName}{" "}
-                        {enrollment.student.user.lastName}
-                      </span>
-                      <span>
-                        {enrollment.status.toLowerCase()} ·{" "}
-                        {enrollment.enrolledAt.toLocaleDateString()}
-                      </span>
-                    </li>
-                  ))}
-                {cohort.enrollments.every(
-                  (enrollment) => enrollment.status === "ACTIVE",
-                ) && <li>No previous withdrawals or completions.</li>}
-              </ul>
-            </details>
-          )}
-        </section>
+        {canManage && (
+          <details className="group mt-8">
+            <summary className="glass-chip inline-flex cursor-pointer list-none items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:text-slate-900">
+              Enrollment history
+            </summary>
+            <ul className="mt-4 space-y-2 text-sm text-slate-600">
+              {cohort.enrollments
+                .filter((enrollment) => enrollment.status !== "ACTIVE")
+                .map((enrollment) => (
+                  <li
+                    key={enrollment.studentId}
+                    className="flex flex-wrap justify-between gap-2 border-t border-white/55 pt-3"
+                  >
+                    <span>
+                      {enrollment.student.studentCode} -{" "}
+                      {enrollment.student.user.firstName}{" "}
+                      {enrollment.student.user.lastName}
+                    </span>
+                    <span>
+                      {enrollment.status.toLowerCase()} ·{" "}
+                      {enrollment.enrolledAt.toLocaleDateString()}
+                    </span>
+                  </li>
+                ))}
+              {cohort.enrollments.every(
+                (enrollment) => enrollment.status === "ACTIVE",
+              ) && <li>No previous withdrawals or completions.</li>}
+            </ul>
+          </details>
+        )}
+      </section>
     </PageFrame>
   );
 }

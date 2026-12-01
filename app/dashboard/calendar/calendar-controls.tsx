@@ -67,13 +67,13 @@ export default function CalendarControls({
   ];
 
   return (
-    <div className="mb-5 flex flex-col gap-3 rounded-2xl border border-hairline bg-surface p-3 shadow-panel sm:p-4 lg:flex-row lg:items-center lg:justify-between">
+    <div className="mb-5 flex flex-col gap-3 glass-panel glass-sheen rounded-3xl p-3 sm:p-4 lg:flex-row lg:items-center lg:justify-between">
       <div className="flex items-center gap-2">
         <button
           type="button"
           onClick={() => shift(-1)}
           aria-label={`Previous ${view}`}
-          className="rounded-xl border border-slate-200 p-2 text-slate-600 transition hover:bg-slate-50"
+          className="press-soft rounded-xl border border-white/70 bg-white/45 p-2 text-slate-600 backdrop-blur-md transition hover:bg-white/75"
         >
           <ChevronLeft size={16} />
         </button>
@@ -88,12 +88,12 @@ export default function CalendarControls({
           type="button"
           onClick={() => shift(1)}
           aria-label={`Next ${view}`}
-          className="rounded-xl border border-slate-200 p-2 text-slate-600 transition hover:bg-slate-50"
+          className="press-soft rounded-xl border border-white/70 bg-white/45 p-2 text-slate-600 backdrop-blur-md transition hover:bg-white/75"
         >
           <ChevronRight size={16} />
         </button>
 
-        <div className="ml-2 flex rounded-xl bg-slate-100 p-1" role="tablist" aria-label="Calendar view">
+        <div className="glass-inset ml-2 flex rounded-xl p-1" role="tablist" aria-label="Calendar view">
           {views.map((option) => (
             <button
               key={option.key}
@@ -104,7 +104,7 @@ export default function CalendarControls({
               className={cn(
                 "rounded-lg px-3 py-1.5 text-xs font-semibold transition",
                 view === option.key
-                  ? "bg-white text-uhms-navy shadow-sm"
+                  ? "glass-strong text-uhms-navy"
                   : "text-slate-600 hover:text-slate-900",
               )}
             >

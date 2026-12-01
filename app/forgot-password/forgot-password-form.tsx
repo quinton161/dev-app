@@ -74,20 +74,20 @@ export function ForgotPasswordForm() {
     >
       {message ? (
         <div>
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200">
+          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/12 text-emerald-600 ring-1 ring-emerald-500/25">
             <CheckCircle2 size={26} aria-hidden="true" />
           </span>
-          <h2 className="mt-5 text-2xl font-bold tracking-tight text-slate-950">
+          <h2 className="title-gradient mt-5 text-2xl font-bold tracking-tight">
             Request received
           </h2>
           <p className="mt-2 text-sm leading-6 text-slate-600">{message}</p>
-          <p className="mt-4 rounded-xl border border-hairline bg-slate-50 px-3.5 py-3 text-xs leading-5 text-slate-500">
+          <p className="glass-tile mt-4 rounded-2xl px-3.5 py-3 text-xs leading-5 text-slate-500">
             UHMS does not send email automatically. Share your account email with
             the academic office so they can match your request.
           </p>
           <Link
             href="/login"
-            className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-uhms-blue px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-800"
+            className="press sheen-hover mt-6 inline-flex w-full items-center justify-center rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] px-4 py-3 text-sm font-semibold text-white shadow-[0_20px_38px_-18px_rgba(29,78,216,0.95)] transition hover:brightness-[1.06]"
           >
             Back to sign in
           </Link>

@@ -49,7 +49,7 @@ export default function MonitoringList({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-hairline bg-surface p-3 shadow-panel">
+      <div className="flex flex-wrap items-center gap-2 glass-panel glass-sheen rounded-3xl p-3">
         <div className="flex flex-wrap gap-1">
           {filters.map((item) => (
             <button
@@ -60,7 +60,7 @@ export default function MonitoringList({
                 "rounded-lg px-3 py-1.5 text-xs font-semibold transition",
                 filter === item.id
                   ? "bg-uhms-blue text-white"
-                  : "bg-slate-100 text-slate-600 hover:text-slate-900",
+                  : "bg-white/45 text-slate-600 hover:bg-white/80 hover:text-slate-900",
               )}
             >
               {item.label}
@@ -74,13 +74,13 @@ export default function MonitoringList({
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search name or number"
             aria-label="Search students"
-            className="w-44 rounded-lg border border-slate-200 px-3 py-1.5 text-xs outline-none focus:border-uhms-blue focus:ring-2 focus:ring-blue-100"
+            className="glass-field w-44 px-3 py-1.5 text-xs"
           />
           <select
             value={cohort}
             onChange={(event) => setCohort(event.target.value)}
             aria-label="Filter by cohort"
-            className="rounded-lg border border-slate-200 px-2 py-1.5 text-xs text-slate-700"
+            className="glass-field rounded-xl px-2 py-1.5 text-xs text-slate-700"
           >
             <option value="ALL">All cohorts</option>
             {cohorts.map((code) => (
@@ -93,15 +93,15 @@ export default function MonitoringList({
       </div>
 
       {visible.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 px-6 py-10 text-center text-sm text-slate-600">
+        <p className="glass-tile rounded-2xl border-dashed px-6 py-10 text-center text-sm text-slate-600">
           No students match this filter.
         </p>
       ) : (
-        <div className="uhms-scroll overflow-x-auto rounded-2xl border border-hairline bg-surface shadow-panel">
+        <div className="uhms-scroll overflow-x-auto glass-panel glass-sheen rounded-3xl">
           <table className="w-full min-w-[60rem] text-left text-sm">
             <caption className="sr-only">Student monitoring</caption>
             <thead>
-              <tr className="border-b border-hairline bg-slate-50/80 text-[11px] tracking-[0.12em] text-slate-500 uppercase">
+              <tr className="border-b bg-white/35 backdrop-blur-md text-[11px] tracking-[0.12em] text-slate-500 uppercase">
                 <th className="px-5 py-3">Student</th>
                 <th className="px-5 py-3">Current module</th>
                 <th className="px-5 py-3">Progress</th>
@@ -112,7 +112,7 @@ export default function MonitoringList({
                 <th className="px-5 py-3">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-hairline">
+            <tbody className="divide-y divide-white/50">
               {visible.map((row) => (
                 <tr key={row.id} className="align-middle">
                   <td className="px-5 py-3">
@@ -127,7 +127,7 @@ export default function MonitoringList({
                         {row.initials}
                       </span>
                       <span className="min-w-0">
-                        <span className="block font-semibold text-slate-950 hover:text-uhms-blue">
+                        <span className="block font-semibold text-slate-900 hover:text-uhms-blue">
                           {row.name}
                         </span>
                         <span className="block text-xs text-slate-500">
@@ -171,7 +171,7 @@ export default function MonitoringList({
                   <td className="px-5 py-3">
                     {row.latestResult ? (
                       <>
-                        <span className="font-semibold text-slate-950 tabular-nums">
+                        <span className="font-semibold text-slate-900 tabular-nums">
                           {row.latestResult.score}/{row.latestResult.maxScore}
                         </span>
                         <span className="block text-xs text-slate-500">

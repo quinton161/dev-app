@@ -225,7 +225,7 @@ export default async function StaffPage() {
                 key: "name",
                 header: "Name",
                 cell: (person) => (
-                  <span className="font-medium text-slate-950">
+                  <span className="font-medium text-slate-900">
                     {person.firstName} {person.lastName}
                   </span>
                 ),

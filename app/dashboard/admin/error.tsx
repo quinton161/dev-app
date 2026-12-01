@@ -9,12 +9,13 @@ export default function AdminDashboardError({
   return (
     <section
       role="alert"
-      className="mx-auto max-w-3xl rounded-xl border border-rose-200 bg-white p-6 shadow-sm sm:p-8"
+      className="glass-panel glass-sheen enter mx-auto max-w-3xl rounded-3xl border-rose-300/50 p-6 sm:p-8"
     >
-      <p className="text-sm font-semibold uppercase tracking-[0.16em] text-rose-700">
+      <p className="inline-flex items-center gap-2 rounded-full bg-rose-500/12 px-3 py-1 text-[10px] font-semibold tracking-[0.16em] text-rose-700 uppercase ring-1 ring-rose-500/20 ring-inset">
+        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-rose-500" />
         Dashboard unavailable
       </p>
-      <h1 className="mt-2 text-2xl font-bold text-slate-950">
+      <h1 className="title-gradient mt-3 text-2xl font-bold tracking-tight">
         We couldn’t load the administrator overview.
       </h1>
       <p className="mt-2 text-sm leading-6 text-slate-600">
@@ -24,7 +25,7 @@ export default function AdminDashboardError({
       <button
         type="button"
         onClick={() => reset()}
-        className="mt-5 inline-flex min-h-10 items-center justify-center rounded-lg bg-blue-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
+        className="press sheen-hover mt-5 inline-flex min-h-10 items-center justify-center rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] px-4 py-2 text-sm font-semibold text-white shadow-[0_18px_34px_-18px_rgba(29,78,216,0.95)] transition hover:brightness-[1.06]"
       >
         Try again
       </button>

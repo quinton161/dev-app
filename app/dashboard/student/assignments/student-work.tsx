@@ -182,9 +182,9 @@ export default function StudentWork({
         </p>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-hairline bg-surface p-3 shadow-panel">
+      <div className="flex flex-wrap items-center justify-between gap-3 glass-panel glass-sheen rounded-3xl p-3">
         <div
-          className="flex flex-wrap rounded-xl bg-slate-100 p-1"
+          className="glass-inset flex flex-wrap rounded-xl p-1"
           role="tablist"
           aria-label="Filter your work"
         >
@@ -198,7 +198,7 @@ export default function StudentWork({
               className={cn(
                 "rounded-lg px-3 py-1.5 text-xs font-semibold transition",
                 filter === item.key
-                  ? "bg-white text-uhms-navy shadow-sm"
+                  ? "glass-strong text-uhms-navy"
                   : "text-slate-600 hover:text-slate-900",
               )}
             >
@@ -239,12 +239,12 @@ export default function StudentWork({
             return (
               <li
                 key={assignment.id}
-                className="rounded-2xl border border-hairline bg-surface p-5 shadow-panel"
+                className="glass-panel glass-sheen rounded-3xl p-5"
               >
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-base font-semibold text-slate-950">
+                      <h2 className="text-base font-semibold text-slate-900">
                         {assignment.title}
                       </h2>
                       <span className="rounded-full bg-uhms-blue-soft px-2.5 py-1 text-[11px] font-semibold text-uhms-blue">
@@ -267,7 +267,7 @@ export default function StudentWork({
                     ) : null}
 
                     {submission ? (
-                      <div className="mt-3 rounded-xl bg-slate-50 p-3 text-sm text-slate-700">
+                      <div className="glass-tile mt-3 rounded-2xl p-3 text-sm text-slate-700">
                         <p className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
                           <Clock size={13} aria-hidden="true" />
                           Handed in{" "}

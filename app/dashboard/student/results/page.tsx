@@ -221,7 +221,7 @@ export default async function StudentResultsPage() {
               header: "Assessment",
               cell: (mark) => (
                 <div className="min-w-0">
-                  <p className="font-semibold text-slate-950">
+                  <p className="font-semibold text-slate-900">
                     {mark.submission.assignment.title}
                   </p>
                   <p className="mt-0.5 text-xs text-slate-500">
@@ -249,7 +249,7 @@ export default async function StudentResultsPage() {
               header: "Score",
               align: "right",
               cell: (mark) => (
-                <span className="font-semibold text-slate-950 tabular-nums">
+                <span className="font-semibold text-slate-900 tabular-nums">
                   {mark.score}/{mark.maxScore}
                 </span>
               ),
@@ -296,13 +296,13 @@ export default async function StudentResultsPage() {
               description="Your instructor has not added comments to your marked work yet."
             />
           ) : (
-            <ul className="divide-y divide-hairline">
+            <ul className="divide-y divide-white/50">
               {[...marks]
                 .reverse()
                 .filter((mark) => mark.feedback)
                 .map((mark) => (
                   <li key={mark.id} className="py-3 first:pt-0 last:pb-0">
-                    <p className="text-sm font-semibold text-slate-950">
+                    <p className="text-sm font-semibold text-slate-900">
                       {mark.submission.assignment.title}
                     </p>
                     <p className="mt-0.5 text-xs text-slate-500">
@@ -327,14 +327,14 @@ export default async function StudentResultsPage() {
               description="Every submission you have made has been graded."
             />
           ) : (
-            <ul className="divide-y divide-hairline">
+            <ul className="divide-y divide-white/50">
               {awaiting.map((submission) => (
                 <li
                   key={submission.id}
                   className="flex items-start justify-between gap-3 py-3 first:pt-0 last:pb-0"
                 >
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-slate-950">
+                    <p className="text-sm font-semibold text-slate-900">
                       {submission.assignment.title}
                     </p>
                     <p className="mt-0.5 text-xs text-slate-500">

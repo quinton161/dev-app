@@ -11,7 +11,6 @@ import CurriculumWorkspace, {
 } from "./curriculum-workspace";
 import {
   DashboardPageHeader,
-  DashboardLoadingState,
 } from "../dashboard-foundations";
 import { PageFrame } from "@/src/components/uhms/primitives";
 

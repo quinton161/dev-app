@@ -116,13 +116,13 @@ export function ResetPasswordForm({ token = "" }: { token?: string }) {
         <div className="mt-5 grid gap-2 sm:grid-cols-2">
           <Link
             href="/forgot-password"
-            className="inline-flex items-center justify-center rounded-xl bg-uhms-blue px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-800"
+            className="press inline-flex items-center justify-center rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_18px_34px_-18px_rgba(29,78,216,0.95)] transition hover:brightness-[1.06]"
           >
             Request a reset link
           </Link>
           <Link
             href="/login"
-            className="inline-flex items-center justify-center rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 ring-inset transition hover:bg-slate-50"
+            className="press inline-flex items-center justify-center rounded-2xl border border-white/80 bg-white/60 px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm backdrop-blur-md transition hover:bg-white/85"
           >
             Back to sign in
           </Link>
@@ -139,10 +139,10 @@ export function ResetPasswordForm({ token = "" }: { token?: string }) {
     >
       {done ? (
         <div>
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200">
+          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/12 text-emerald-600 ring-1 ring-emerald-500/25">
             <CheckCircle2 size={26} aria-hidden="true" />
           </span>
-          <h2 className="mt-5 text-2xl font-bold tracking-tight text-slate-950">
+          <h2 className="title-gradient mt-5 text-2xl font-bold tracking-tight">
             Password updated
           </h2>
           <p className="mt-2 text-sm leading-6 text-slate-600">
@@ -151,7 +151,7 @@ export function ResetPasswordForm({ token = "" }: { token?: string }) {
           </p>
           <Link
             href="/login"
-            className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-uhms-blue px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-800"
+            className="press sheen-hover mt-6 inline-flex w-full items-center justify-center rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] px-4 py-3 text-sm font-semibold text-white shadow-[0_20px_38px_-18px_rgba(29,78,216,0.95)] transition hover:brightness-[1.06]"
           >
             Sign in
           </Link>

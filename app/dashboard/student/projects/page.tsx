@@ -69,21 +69,21 @@ export default async function StudentProjectsPage() {
       />
 
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
-        <article className="rounded-2xl border border-hairline bg-surface p-5 shadow-panel">
+        <article className="glass-panel glass-sheen rounded-3xl p-5">
           <p className="text-sm font-medium text-slate-600">Projects submitted</p>
-          <p className="mt-2 text-3xl font-bold text-slate-950 tabular-nums">
+          <p className="mt-2 text-3xl font-bold text-slate-900 tabular-nums">
             {projects.length}
           </p>
         </article>
-        <article className="rounded-2xl border border-hairline bg-surface p-5 shadow-panel">
+        <article className="glass-panel glass-sheen rounded-3xl p-5">
           <p className="text-sm font-medium text-slate-600">Awaiting review</p>
-          <p className="mt-2 text-3xl font-bold text-slate-950 tabular-nums">
+          <p className="mt-2 text-3xl font-bold text-slate-900 tabular-nums">
             {pending.length}
           </p>
         </article>
-        <article className="rounded-2xl border border-hairline bg-surface p-5 shadow-panel">
+        <article className="glass-panel glass-sheen rounded-3xl p-5">
           <p className="text-sm font-medium text-slate-600">Average final score</p>
-          <p className="mt-2 text-3xl font-bold text-slate-950 tabular-nums">
+          <p className="mt-2 text-3xl font-bold text-slate-900 tabular-nums">
             {averageProject === null ? "—" : `${averageProject}/100`}
           </p>
         </article>
@@ -103,7 +103,7 @@ export default async function StudentProjectsPage() {
             return (
               <li
                 key={project.id}
-                className="rounded-2xl border border-hairline bg-surface p-5 shadow-panel sm:p-6"
+                className="glass-panel glass-sheen rounded-3xl p-5 sm:p-6"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
