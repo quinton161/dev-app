@@ -2,8 +2,8 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { NextResponse } from "next/server";
 import { Prisma } from "@/src/generated/prisma/client";
-import { LessonPlanStatus } from "@/src/generated/prisma/enums";
-import { prisma } from "@/src/lib/prisma";
+import { LessonPlanStatus } from "@/src/lib/enums";
+import { db } from "@/src/lib/prisma";
 import {
   requireLessonPlanStaff,
   uploadForSession,

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { auth } from "../../../../../auth";
-import { prisma } from "@/src/lib/prisma";
+import { db } from "@/src/lib/prisma";
 import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
 import {
   canAccessStudentRecord,

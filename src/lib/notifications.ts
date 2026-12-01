@@ -1,4 +1,5 @@
-import { prisma } from "./prisma";
+import { and, type Condition } from "@prisma/orm-postgres/orm-client";
+import { db } from "./prisma";
 
 /** Notification categories shared by the engine, the API and the UI. */
 export const notificationCategories = [
@@ -40,22 +41,26 @@ export type NotificationInput = {
  */
 export async function createNotification(input: NotificationInput) {
   try {
-    await prisma.notification.upsert({
-      where: {
-        userId_dedupeKey: { userId: input.userId, dedupeKey: input.dedupeKey },
-      },
-      create: {
-        userId: input.userId,
-        category: input.category,
-        title: input.title,
-        detail: input.detail,
-        href: input.href ?? null,
-        dedupeKey: input.dedupeKey,
-        studentId: input.studentId ?? null,
-        cohortId: input.cohortId ?? null,
-      },
-      update: {},
-    });
+    await db.orm.public.Notification
+      .where((notification) =>
+        and(
+          notification.userId.eq(input.userId),
+          notification.dedupeKey.eq(input.dedupeKey),
+        ),
+      )
+      .upsert({
+        create: {
+          userId: input.userId,
+          category: input.category,
+          title: input.title,
+          detail: input.detail,
+          href: input.href ?? null,
+          dedupeKey: input.dedupeKey,
+          studentId: input.studentId ?? null,
+          cohortId: input.cohortId ?? null,
+        },
+        update: {},
+      });
   } catch (error) {
     console.error("Notification write error:", error);
   }
@@ -69,19 +74,15 @@ export async function notifyUsers(inputs: NotificationInput[]) {
 
 /** Active student user ids for a cohort, plus the assigned instructor. */
 export async function cohortAudience(cohortId: string) {
-  const cohort = await prisma.cohort.findUnique({
-    where: { id: cohortId },
-    select: {
-      id: true,
-      name: true,
-      code: true,
-      instructor: { select: { userId: true } },
-      enrollments: {
-        where: { status: "ACTIVE" },
-        select: { student: { select: { id: true, userId: true } } },
-      },
-    },
-  });
+  const cohort = await db.orm.public.Cohort
+    .select("id", "name", "code")
+    .include("instructor", (instructor) => instructor.select("userId"))
+    .include("enrollments", (enrollments) =>
+      enrollments
+        .where({ status: "ACTIVE" })
+        .include("student", (student) => student.select("id", "userId")),
+    )
+    .first({ id: cohortId });
 
   if (!cohort) {
     return null;
@@ -89,20 +90,22 @@ export async function cohortAudience(cohortId: string) {
 
   return {
     cohort,
-    students: cohort.enrollments.map((enrollment) => enrollment.student),
+    students: cohort.enrollments.map((enrollment) => enrollment.student!),
     instructorUserId: cohort.instructor?.userId ?? null,
   };
 }
 
 export async function academicManagerUserIds() {
-  const managers = await prisma.user.findMany({
-    where: {
-      role: { in: ["SUPER_ADMIN", "ADMIN", "ACADEMIC_COORDINATOR"] },
-      isActive: true,
-      deletedAt: null,
-    },
-    select: { id: true },
-  });
+  const managers = await db.orm.public.User
+    .select("id")
+    .where((u) =>
+      and(
+        u.role.in(["SUPER_ADMIN", "ADMIN", "ACADEMIC_COORDINATOR"]),
+        u.isActive.eq(true),
+        u.deletedAt.isNull(),
+      ),
+    )
+    .all();
 
   return managers.map((manager) => manager.id);
 }
@@ -112,17 +115,9 @@ export async function academicManagerUserIds() {
 /* -------------------------------------------------------------------------- */
 
 export async function notifyAssignmentPublished(assignmentId: string) {
-  const assignment = await prisma.assignment.findUnique({
-    where: { id: assignmentId },
-    select: {
-      id: true,
-      title: true,
-      kind: true,
-      dueAt: true,
-      status: true,
-      cohortId: true,
-    },
-  });
+  const assignment = await db.orm.public.Assignment
+    .select("id", "title", "kind", "dueAt", "status", "cohortId")
+    .first({ id: assignmentId });
 
   if (!assignment || assignment.status !== "PUBLISHED") {
     return;
@@ -169,103 +164,102 @@ export async function notifyAssignmentPublished(assignmentId: string) {
 }
 
 export async function notifySubmissionReceived(submissionId: string) {
-  const submission = await prisma.submission.findUnique({
-    where: { id: submissionId },
-    select: {
-      id: true,
-      student: {
-        select: {
-          id: true,
-          user: { select: { firstName: true, lastName: true } },
-        },
-      },
-      assignment: {
-        select: {
-          id: true,
-          title: true,
-          cohortId: true,
-          cohort: { select: { code: true, instructor: { select: { userId: true } } } },
-        },
-      },
-    },
-  });
+  const submission = await db.orm.public.Submission
+    .select("id")
+    .include("student", (student) =>
+      student
+        .select("id")
+        .include("user", (user) => user.select("firstName", "lastName")),
+    )
+    .include("assignment", (assignment) =>
+      assignment
+        .select("id", "title", "cohortId")
+        .include("cohort", (cohort) =>
+          cohort
+            .select("code")
+            .include("instructor", (instructor) =>
+              instructor.select("userId"),
+            ),
+        ),
+    )
+    .first({ id: submissionId });
 
   if (!submission) {
     return;
   }
 
-  const instructorUserId = submission.assignment.cohort.instructor?.userId;
+  const instructorUserId = submission.assignment!.cohort!.instructor?.userId;
   if (!instructorUserId) {
     return;
   }
 
-  const name = `${submission.student.user.firstName} ${submission.student.user.lastName}`.trim();
+  const name = `${submission.student!.user!.firstName} ${submission.student!.user!.lastName}`.trim();
 
   await createNotification({
     userId: instructorUserId,
     category: "ASSESSMENT",
-    title: `New submission: ${submission.assignment.title}`,
-    detail: `${name} submitted work for ${submission.assignment.cohort.code}. It is awaiting marking.`,
+    title: `New submission: ${submission.assignment!.title}`,
+    detail: `${name} submitted work for ${submission.assignment!.cohort!.code}. It is awaiting marking.`,
     href: "/dashboard/instructor/marking",
     dedupeKey: `submission-${submission.id}`,
-    studentId: submission.student.id,
-    cohortId: submission.assignment.cohortId,
+    studentId: submission.student!.id,
+    cohortId: submission.assignment!.cohortId,
   });
 }
 
 export async function notifyGradeReleased(submissionId: string) {
-  const submission = await prisma.submission.findUnique({
-    where: { id: submissionId },
-    select: {
-      student: { select: { id: true, userId: true } },
-      assignment: { select: { title: true, cohortId: true } },
-      grade: { select: { score: true, maxScore: true } },
-    },
-  });
+  const submission = await db.orm.public.Submission
+    .include("student", (student) => student.select("id", "userId"))
+    .include("assignment", (assignment) =>
+      assignment.select("title", "cohortId"),
+    )
+    .include("grade", (grade) => grade.select("score", "maxScore"))
+    .first({ id: submissionId });
 
   if (!submission?.grade) {
     return;
   }
 
   await createNotification({
-    userId: submission.student.userId,
+    userId: submission.student!.userId,
     category: "ASSESSMENT",
-    title: `Result published: ${submission.assignment.title}`,
+    title: `Result published: ${submission.assignment!.title}`,
     detail: `You scored ${submission.grade.score}/${submission.grade.maxScore}. Feedback is in your results.`,
     href: "/dashboard/student/results",
     dedupeKey: `grade-${submissionId}-${submission.grade.score}`,
-    studentId: submission.student.id,
-    cohortId: submission.assignment.cohortId,
+    studentId: submission.student!.id,
+    cohortId: submission.assignment!.cohortId,
   });
 }
 
 export async function notifyProjectSubmitted(assessmentId: string) {
-  const project = await prisma.projectAssessment.findUnique({
-    where: { id: assessmentId },
-    select: {
-      id: true,
-      repoUrl: true,
-      cohortId: true,
-      student: {
-        select: {
-          id: true,
-          user: { select: { firstName: true, lastName: true } },
-          enrollments: {
-            where: { status: "ACTIVE" },
-            select: { cohort: { select: { instructor: { select: { userId: true } } } } },
-          },
-        },
-      },
-    },
-  });
+  const project = await db.orm.public.ProjectAssessment
+    .select("id", "repoUrl", "cohortId")
+    .include("student", (student) =>
+      student
+        .select("id")
+        .include("user", (user) => user.select("firstName", "lastName"))
+        .include("enrollments", (enrollments) =>
+          enrollments
+            .where({ status: "ACTIVE" })
+            .include("cohort", (cohort) =>
+              cohort
+                .select("id")
+                .include("instructor", (instructor) =>
+                  instructor.select("userId"),
+                ),
+            ),
+        ),
+    )
+    .first({ id: assessmentId });
 
   if (!project) {
     return;
   }
 
-  const name = `${project.student.user.firstName} ${project.student.user.lastName}`.trim();
-  const instructorIds = project.student.enrollments
-    .map((enrollment) => enrollment.cohort.instructor?.userId)
+  const name = `${project.student!.user!.firstName} ${project.student!.user!.lastName}`.trim();
+  const instructorIds = project.student!.enrollments
+    .map((enrollment) => enrollment.cohort!.instructor?.userId)
     .filter((id): id is string => Boolean(id));
 
   await notifyUsers(
@@ -276,30 +270,24 @@ export async function notifyProjectSubmitted(assessmentId: string) {
       detail: `A project was submitted for code review. Run the AI review, then approve the score.`,
       href: "/dashboard/instructor/marking",
       dedupeKey: `project-submitted-${project.id}`,
-      studentId: project.student.id,
+      studentId: project.student!.id,
       cohortId: project.cohortId,
     })),
   );
 }
 
 export async function notifyProjectReviewed(assessmentId: string) {
-  const project = await prisma.projectAssessment.findUnique({
-    where: { id: assessmentId },
-    select: {
-      id: true,
-      instructorScore: true,
-      reviewedAt: true,
-      student: { select: { id: true, userId: true } },
-      cohortId: true,
-    },
-  });
+  const project = await db.orm.public.ProjectAssessment
+    .select("id", "instructorScore", "reviewedAt", "cohortId")
+    .include("student", (student) => student.select("id", "userId"))
+    .first({ id: assessmentId });
 
   if (!project?.reviewedAt) {
     return;
   }
 
   await createNotification({
-    userId: project.student.userId,
+    userId: project.student!.userId,
     category: "PROJECT",
     title: "Project review released",
     detail:
@@ -308,22 +296,18 @@ export async function notifyProjectReviewed(assessmentId: string) {
         : "Your instructor has reviewed your project.",
     href: "/dashboard/student/projects",
     dedupeKey: `project-reviewed-${project.id}-${project.reviewedAt.toISOString()}`,
-    studentId: project.student.id,
+    studentId: project.student!.id,
     cohortId: project.cohortId,
   });
 }
 
 export async function notifyPlanPublished(planId: string) {
-  const plan = await prisma.teachingPlan.findUnique({
-    where: { id: planId },
-    select: {
-      id: true,
-      title: true,
-      cohortId: true,
-      status: true,
-      items: { select: { date: true }, orderBy: { date: "asc" }, take: 1 },
-    },
-  });
+  const plan = await db.orm.public.TeachingPlan
+    .select("id", "title", "cohortId", "status")
+    .include("items", (items) =>
+      items.orderBy((item) => item.date.asc()).select("date").limit(1),
+    )
+    .first({ id: planId });
 
   if (!plan || plan.status !== "APPROVED") {
     return;
@@ -379,24 +363,25 @@ export async function notifyCurriculumUpdated(
   curriculumId: string,
   summary: string,
 ) {
-  const curriculum = await prisma.curriculum.findUnique({
-    where: { id: curriculumId },
-    select: { id: true, name: true, code: true },
-  });
+  const curriculum = await db.orm.public.Curriculum
+    .select("id", "name", "code")
+    .first({ id: curriculumId });
 
   if (!curriculum) {
     return;
   }
 
   const [instructors, managers] = await Promise.all([
-    prisma.instructor.findMany({
-      where: {
-        cohorts: {
-          some: { teachingPlans: { some: { curriculumId } } },
-        },
-      },
-      select: { userId: true },
-    }),
+    db.orm.public.Instructor
+      .select("userId")
+      .where((instructor) =>
+        instructor.cohorts.some((cohort) =>
+          cohort.teachingPlans.some((plan) =>
+            plan.curriculumId.eq(curriculumId),
+          ),
+        ),
+      )
+      .all(),
     academicManagerUserIds(),
   ]);
 
@@ -436,37 +421,52 @@ export async function notificationsForUser(
   userId: string,
   options: { limit?: number } = {},
 ) {
-  const preference = await prisma.notificationPreference.findUnique({
-    where: { userId },
-    select: { mutedCategories: true },
-  });
+  const preference = await db.orm.public.NotificationPreference
+    .select("mutedCategories")
+    .where({ userId })
+    .first();
   const muted = preference?.mutedCategories ?? [];
 
   const [rows, unread, unreadByCategory] = await Promise.all([
-    prisma.notification.findMany({
-      where: {
-        userId,
-        ...(muted.length > 0 ? { category: { notIn: muted } } : {}),
-      },
-      orderBy: { createdAt: "desc" },
-      take: options.limit ?? 100,
-      select: {
-        id: true,
-        category: true,
-        title: true,
-        detail: true,
-        href: true,
-        readAt: true,
-        createdAt: true,
-        studentId: true,
-      },
-    }),
-    prisma.notification.count({ where: { userId, readAt: null } }),
-    prisma.notification.groupBy({
-      by: ["category"],
-      where: { userId, readAt: null },
-      _count: { _all: true },
-    }),
+    db.orm.public.Notification
+      .select(
+        "id",
+        "category",
+        "title",
+        "detail",
+        "href",
+        "readAt",
+        "createdAt",
+        "studentId",
+      )
+      .where((notification) =>
+        and(
+          notification.userId.eq(userId),
+          ...(muted.length > 0
+            ? [notification.category.notIn(muted.filter((c): c is string => Boolean(c)).map((c) => c)) as Condition]
+            : []),
+        ),
+      )
+      .orderBy((notification) => notification.createdAt.desc())
+      .limit(options.limit ?? 100)
+      .all(),
+    db.orm.public.Notification
+      .where((notification) =>
+        and(
+          notification.userId.eq(userId),
+          notification.readAt.isNull(),
+        ),
+      )
+      .aggregate((a) => ({ total: a.count() })),
+    db.orm.public.Notification
+      .where((notification) =>
+        and(
+          notification.userId.eq(userId),
+          notification.readAt.isNull(),
+        ),
+      )
+      .groupBy("category")
+      .aggregate((a) => ({ total: a.count() })),
   ]);
 
   const notifications: NotificationRow[] = rows.map((row) => ({
@@ -482,37 +482,48 @@ export async function notificationsForUser(
 
   return {
     notifications,
-    unread,
+    unread: unread.total,
     mutedCategories: muted,
     unreadByCategory: Object.fromEntries(
-      unreadByCategory.map((group) => [group.category, group._count._all]),
+      unreadByCategory.map((group) => [group.category, group.total]),
     ) as Record<string, number>,
   };
 }
 
 export async function unreadNotificationCount(userId: string) {
-  return prisma.notification.count({ where: { userId, readAt: null } });
+  const result = await db.orm.public.Notification
+    .where((notification) =>
+      and(notification.userId.eq(userId), notification.readAt.isNull()),
+    )
+    .aggregate((a) => ({ total: a.count() }));
+  return result.total;
 }
 
 export async function markNotificationRead(userId: string, notificationId: string) {
-  const result = await prisma.notification.updateMany({
-    where: { id: notificationId, userId },
-    data: { readAt: new Date() },
-  });
+  const result = await db.orm.public.Notification
+    .where((notification) =>
+      and(notification.id.eq(notificationId), notification.userId.eq(userId)),
+    )
+    .updateAll({ readAt: new Date() });
 
-  return result.count > 0;
+  return result.length > 0;
 }
 
 export async function markAllNotificationsRead(
   userId: string,
   category?: string,
 ) {
-  const result = await prisma.notification.updateMany({
-    where: { userId, readAt: null, ...(category ? { category } : {}) },
-    data: { readAt: new Date() },
-  });
+  const result = await db.orm.public.Notification
+    .where((notification) =>
+      and(
+        notification.userId.eq(userId),
+        notification.readAt.isNull(),
+        ...(category ? [notification.category.eq(category) as Condition] : []),
+      ),
+    )
+    .updateAll({ readAt: new Date() });
 
-  return result.count;
+  return result.length;
 }
 
 export async function updateNotificationPreference(
@@ -520,9 +531,10 @@ export async function updateNotificationPreference(
   mutedCategories: string[],
   emailEnabled: boolean,
 ) {
-  return prisma.notificationPreference.upsert({
-    where: { userId },
-    create: { userId, mutedCategories, emailEnabled },
-    update: { mutedCategories, emailEnabled },
-  });
+  return db.orm.public.NotificationPreference
+    .where({ userId })
+    .upsert({
+      create: { userId, mutedCategories, emailEnabled },
+      update: { mutedCategories, emailEnabled },
+    });
 }

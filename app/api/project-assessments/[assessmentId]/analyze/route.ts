@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "../../../../../auth";
-import { prisma } from "@/src/lib/prisma";
-import { UserRole } from "@/src/generated/prisma/enums";
+import { db } from "@/src/lib/prisma";
+import { UserRole } from "@/src/lib/enums";
 import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
 import { isAcademicStaff } from "@/src/lib/instructor-access";
 import { instructorProjectAssessmentWhere } from "@/src/lib/student-record-access";

@@ -1,4 +1,5 @@
-import { prisma } from "@/src/lib/prisma";
+import { and, or } from "@prisma/orm-postgres/orm-client";
+import { db } from "@/src/lib/prisma";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -21,23 +22,31 @@ export async function consumeRateLimit({
   const windowStart = new Date(now - windowMs);
 
   try {
-    await prisma.authAttempt.deleteMany({
-      where: {
-        scope,
-        identifier,
-        createdAt: { lt: new Date(now - DAY_MS) },
-      },
-    });
+    await db.orm.public.AuthAttempt
+      .where((a) =>
+        and(
+          a.scope.eq(scope),
+          a.identifier.eq(identifier),
+          a.createdAt.lt(new Date(now - DAY_MS)),
+        ),
+      )
+      .deleteAll();
 
-    const attempts = await prisma.authAttempt.count({
-      where: { scope, identifier, createdAt: { gte: windowStart } },
-    });
+    const attempts = await db.orm.public.AuthAttempt
+      .where((a) =>
+        and(
+          a.scope.eq(scope),
+          a.identifier.eq(identifier),
+          a.createdAt.gte(windowStart),
+        ),
+      )
+      .aggregate((a) => ({ total: a.count() }));
 
-    if (attempts >= limit) {
+    if (attempts.total >= limit) {
       return false;
     }
 
-    await prisma.authAttempt.create({ data: { scope, identifier } });
+    await db.orm.public.AuthAttempt.create({ scope, identifier });
     return true;
   } catch (error) {
     // Never lock a member out because the limiter itself failed.

@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { UserRole } from "@/src/generated/prisma/enums";
+import { UserRole } from "@/src/lib/enums";
 
 type StaffRole = "ADMIN" | "ACADEMIC_COORDINATOR" | "INSTRUCTOR";
 

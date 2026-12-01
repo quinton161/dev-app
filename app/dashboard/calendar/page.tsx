@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Prisma } from "@/src/generated/prisma/client";
-import { UserRole } from "@/src/generated/prisma/enums";
-import { prisma } from "@/src/lib/prisma";
+import { UserRole } from "@/src/lib/enums";
+import { db } from "@/src/lib/prisma";
 import { requireRole } from "@/src/lib/authorization";
 import {
   DashboardLoadingState,

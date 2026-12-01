@@ -2,8 +2,8 @@ import { createHash } from "node:crypto";
 import { unlink } from "node:fs/promises";
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { LessonPlanStatus, UserRole } from "@/src/generated/prisma/enums";
-import { prisma } from "@/src/lib/prisma";
+import { LessonPlanStatus, UserRole } from "@/src/lib/enums";
+import { db } from "@/src/lib/prisma";
 import {
   canManageLessonPlanCohort,
   requireLessonPlanStaff,

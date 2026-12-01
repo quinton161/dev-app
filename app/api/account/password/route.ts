@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { auth } from "../../../../auth";
-import { prisma } from "@/src/lib/prisma";
+import { db } from "@/src/lib/prisma";
 
 const passwordSchema = z
   .object({
@@ -48,10 +48,9 @@ export async function PATCH(request: Request) {
   }
 
   try {
-    const user = await prisma.user.findUnique({
-      where: { id: session.user.id },
-      select: { passwordHash: true, isActive: true },
-    });
+    const user = await db.orm.public.User
+      .select("passwordHash", "isActive")
+      .first({ id: session.user.id });
 
     if (!user?.isActive) {
       return NextResponse.json(
@@ -78,9 +77,9 @@ export async function PATCH(request: Request) {
 
     const passwordHash = await bcrypt.hash(validation.data.newPassword, 12);
 
-    await prisma.user.update({
-      where: { id: session.user.id },
-      data: { passwordHash, mustChangePassword: false },
+    await db.orm.public.User.where({ id: session.user.id }).update({
+      passwordHash,
+      mustChangePassword: false,
     });
 
     return NextResponse.json({ message: "Password changed successfully." });

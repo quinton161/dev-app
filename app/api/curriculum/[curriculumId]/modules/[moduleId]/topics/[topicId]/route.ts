@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { Prisma } from "@/src/generated/prisma/client";
 import { z } from "zod";
-import { prisma } from "@/src/lib/prisma";
+import { db } from "@/src/lib/prisma";
 import { requireCurriculumManager } from "@/src/lib/curriculum-access";
 import { topicDependencies } from "@/src/lib/curriculum-dependencies";
 import { recordAudit } from "@/src/lib/audit-log";

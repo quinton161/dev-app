@@ -1,4 +1,4 @@
-import { UserRole } from "@/src/generated/prisma/enums";
+import { UserRole } from "@/src/lib/enums";
 import { requireRole } from "@/src/lib/authorization";
 import { scopedCohortIds } from "@/src/lib/instructor-access";
 import { syncAcademicAlerts } from "@/src/lib/academic-alerts";

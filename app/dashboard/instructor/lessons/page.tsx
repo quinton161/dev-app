@@ -1,5 +1,5 @@
-import { UserRole } from "@/src/generated/prisma/enums";
-import { prisma } from "@/src/lib/prisma";
+import { UserRole } from "@/src/lib/enums";
+import { db } from "@/src/lib/prisma";
 import { requireRole } from "@/src/lib/authorization";
 import { EmptyState, PageFrame, PageHeader } from "@/src/components/uhms/primitives";
 import LessonWorkspace, { type LessonItem } from "./lesson-workspace";

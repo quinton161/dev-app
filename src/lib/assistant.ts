@@ -1,4 +1,4 @@
-import { UserRole } from "@/src/generated/prisma/enums";
+import { UserRole } from "@/src/lib/enums";
 
 /** Bounds for one assistant conversation sent to Gemini. */
 export const ASSISTANT_MAX_TURNS = 12;

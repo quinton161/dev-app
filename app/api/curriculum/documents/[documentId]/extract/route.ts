@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { NextResponse } from "next/server";
 import { CurriculumDocumentStatus, Prisma } from "@/src/generated/prisma/client";
-import { prisma } from "@/src/lib/prisma";
+import { db } from "@/src/lib/prisma";
 import { requireCurriculumManager } from "@/src/lib/curriculum-access";
 import { getCurriculumUploadDirectory } from "@/src/lib/curriculum-document-storage";
 import {

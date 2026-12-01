@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "../../../../auth";
-import { UserRole } from "@/src/generated/prisma/enums";
-import { prisma } from "@/src/lib/prisma";
+import { UserRole } from "@/src/lib/enums";
+import { db } from "@/src/lib/prisma";
 import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
 
 export const registrationReviewRoles: UserRole[] = [

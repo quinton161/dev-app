@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { auth } from "../../../../../auth";
-import { prisma } from "@/src/lib/prisma";
+import { db } from "@/src/lib/prisma";
 import { canManageStudentAccounts } from "@/src/lib/student-access";
 import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
 

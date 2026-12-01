@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "../../../auth";
-import { prisma } from "@/src/lib/prisma";
-import { UserRole } from "@/src/generated/prisma/enums";
+import { db } from "@/src/lib/prisma";
+import { UserRole } from "@/src/lib/enums";
+import { and } from "@prisma/orm-postgres/orm-client";
 import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
 import { isAcademicStaff } from "@/src/lib/instructor-access";
 
@@ -21,34 +22,38 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   const studentId = url.searchParams.get("studentId");
 
-  const where =
-    session.user.role === UserRole.STUDENT
-      ? { student: { userId: session.user.id } }
-      : session.user.role === UserRole.INSTRUCTOR
-        ? {
-            student: {
-              enrollments: {
-                some: { cohort: { instructor: { userId: session.user.id } } },
-              },
-            },
-          }
-        : {};
-
   try {
-    const achievements = await prisma.achievement.findMany({
-      where: { ...where, ...(studentId ? { studentId } : {}) },
-      orderBy: { awardedAt: "desc" },
-      include: {
-        student: {
-          select: {
-            id: true,
-            studentCode: true,
-            user: { select: { firstName: true, lastName: true } },
-          },
-        },
-        awardedBy: { select: { firstName: true, lastName: true } },
-      },
-    });
+    const achievements = await db.orm.public.Achievement
+      .where((achievement) =>
+        and(
+          session.user.role === UserRole.STUDENT
+            ? achievement.student.some((student) =>
+                student.userId.eq(session.user!.id),
+              )
+            : session.user.role === UserRole.INSTRUCTOR
+              ? achievement.student.some((student) =>
+                  student.enrollments.some((enrollment) =>
+                    enrollment.cohort!.some((cohort) =>
+                      cohort.instructor!.some((instructor) =>
+                        instructor.userId.eq(session.user!.id),
+                      ),
+                    ),
+                  ),
+                )
+              : achievement.id.isNotNull(),
+          ...(studentId ? [achievement.studentId.eq(studentId)] : []),
+        ),
+      )
+      .orderBy((achievement) => achievement.awardedAt.desc())
+      .include("student", (student) =>
+        student
+          .select("id", "studentCode")
+          .include("user", (user) => user.select("firstName", "lastName")),
+      )
+      .include("awardedBy", (awardedBy) =>
+        awardedBy.select("firstName", "lastName"),
+      )
+      .all();
 
     return NextResponse.json(achievements);
   } catch (error) {
@@ -99,10 +104,9 @@ export async function POST(request: Request) {
   const { studentId, title, description } = validation.data;
 
   try {
-    const student = await prisma.student.findUnique({
-      where: { id: studentId },
-      select: { id: true },
-    });
+    const student = await db.orm.public.Student
+      .select("id")
+      .first({ id: studentId });
     if (!student) {
       return NextResponse.json(
         { message: "Student not found." },
@@ -111,13 +115,19 @@ export async function POST(request: Request) {
     }
 
     if (session.user.role === UserRole.INSTRUCTOR) {
-      const teaches = await prisma.enrollment.findFirst({
-        where: {
-          studentId,
-          cohort: { instructor: { userId: session.user.id } },
-        },
-        select: { id: true },
-      });
+      const teaches = await db.orm.public.Enrollment
+        .select("id")
+        .where((enrollment) =>
+          and(
+            enrollment.studentId.eq(studentId),
+            enrollment.cohort!.some((cohort) =>
+              cohort.instructor!.some((instructor) =>
+                instructor.userId.eq(session.user!.id),
+              ),
+            ),
+          ),
+        )
+        .first();
       if (!teaches) {
         return NextResponse.json(
           { message: "This student is not in one of your cohorts." },
@@ -126,15 +136,14 @@ export async function POST(request: Request) {
       }
     }
 
-    const achievement = await prisma.achievement.create({
-      data: {
+    const achievement = await db.orm.public.Achievement
+      .select("id", "title", "awardedAt")
+      .create({
         studentId,
         title,
         description: description ?? null,
         awardedById: session.user.id,
-      },
-      select: { id: true, title: true, awardedAt: true },
-    });
+      });
 
     return NextResponse.json(
       { message: "Achievement recorded.", achievement },

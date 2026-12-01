@@ -7,7 +7,7 @@ import {
   Target,
   TrendingUp,
 } from "lucide-react";
-import { prisma } from "@/src/lib/prisma";
+import { db } from "@/src/lib/prisma";
 import { requireRole } from "@/src/lib/authorization";
 import { institutionReportingRoles } from "@/src/lib/assignment-access";
 import {

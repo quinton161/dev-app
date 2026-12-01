@@ -1,4 +1,4 @@
-import { UserRole, type UserRole as UserRoleType } from "@/src/generated/prisma/enums";
+import { UserRole, type UserRole as UserRoleType } from "@/src/lib/enums";
 
 export const DASHBOARD_ROUTE_BY_ROLE: Record<UserRoleType, string> = {
   [UserRole.SUPER_ADMIN]: "/dashboard/admin",

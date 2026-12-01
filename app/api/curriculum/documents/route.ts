@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import { unlink } from "node:fs/promises";
 import { NextResponse } from "next/server";
-import { CurriculumDocumentStatus } from "@/src/generated/prisma/enums";
-import { prisma } from "@/src/lib/prisma";
+import { CurriculumDocumentStatus } from "@/src/lib/enums";
+import { db } from "@/src/lib/prisma";
 import {
   inspectCurriculumDocument,
   MAX_CURRICULUM_DOCUMENT_BYTES,

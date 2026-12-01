@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { prisma } from "./prisma";
+import { db } from "./prisma";
 import {
   requirementStatuses,
   type ProjectRequirement,
@@ -448,16 +448,9 @@ export async function analyzeProjectAssessment(assessmentId: string): Promise<Pr
     );
   }
 
-  const assessment = await prisma.projectAssessment.findUnique({
-    where: { id: assessmentId },
-    select: {
-      id: true,
-      repoUrl: true,
-      scope: true,
-      scopeRequirements: true,
-      status: true,
-    },
-  });
+  const assessment = await db.orm.public.ProjectAssessment
+    .select("id", "repoUrl", "scope", "scopeRequirements", "status")
+    .first({ id: assessmentId });
 
   if (!assessment) {
     throw new ProjectReviewError("Project submission not found.", 404);
@@ -478,7 +471,7 @@ export async function analyzeProjectAssessment(assessmentId: string): Promise<Pr
       configuration.model,
       source,
       scope,
-      assessment.scopeRequirements,
+      (assessment.scopeRequirements ?? []) as string[],
     );
 
     const complete: ProjectReview = {
@@ -490,16 +483,13 @@ export async function analyzeProjectAssessment(assessmentId: string): Promise<Pr
       generatedAt: new Date().toISOString(),
     };
 
-    await prisma.projectAssessment.update({
-      where: { id: assessment.id },
-      data: {
-        assessmentJson: complete as never,
-        analyzedAt: new Date(),
-        analysisError: null,
-        // A project already released to the student stays approved; a fresh
-        // report only reopens the queue when it has not been reviewed yet.
-        status: assessment.status === "REVIEWED" ? "REVIEWED" : "ANALYSED",
-      },
+    await db.orm.public.ProjectAssessment.where({ id: assessment.id }).update({
+      assessmentJson: complete as never,
+      analyzedAt: new Date(),
+      analysisError: null,
+      // A project already released to the student stays approved; a fresh
+      // report only reopens the queue when it has not been reviewed yet.
+      status: assessment.status === "REVIEWED" ? "REVIEWED" : "ANALYSED",
     });
 
     return complete;
@@ -516,15 +506,13 @@ export async function analyzeProjectAssessment(assessmentId: string): Promise<Pr
       console.error("Project analysis error:", error);
     }
 
-    await prisma.projectAssessment
+    await db.orm.public.ProjectAssessment
+      .where({ id: assessment.id })
       .update({
-        where: { id: assessment.id },
-        data: {
-          analysisError: failure.message,
-          status: assessment.status === "REVIEWED" ? "REVIEWED" : "PENDING",
-        },
+        analysisError: failure.message,
+        status: assessment.status === "REVIEWED" ? "REVIEWED" : "PENDING",
       })
-      .catch((updateError) => {
+      .catch((updateError: unknown) => {
         console.error("Unable to record project analysis failure:", updateError);
       });
 

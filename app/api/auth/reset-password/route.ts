@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
-import { PasswordResetStatus } from "@/src/generated/prisma/enums";
+import { PasswordResetStatus } from "@/src/lib/enums";
 import { passwordSchema } from "@/src/lib/password-policy";
-import { prisma } from "@/src/lib/prisma";
+import { db } from "@/src/lib/prisma";
 import { clientIdentifier, consumeRateLimit } from "@/src/lib/rate-limit";
 import { hashToken } from "@/src/lib/registration";
 

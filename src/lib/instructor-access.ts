@@ -1,5 +1,5 @@
-import { UserRole } from "@/src/generated/prisma/enums";
-import { prisma } from "./prisma";
+import { UserRole } from "@/src/lib/enums";
+import { db } from "./prisma";
 
 /** Roles allowed to record teaching activity and mark work. */
 export const teachingRoles: UserRole[] = [
@@ -14,10 +14,10 @@ export function isAcademicStaff(role: UserRole) {
 }
 
 export async function instructorProfileFor(userId: string) {
-  return prisma.instructor.findUnique({
-    where: { userId },
-    select: { id: true, employeeCode: true },
-  });
+  return db.orm.public.Instructor
+    .select("id", "employeeCode")
+    .where({ userId })
+    .first();
 }
 
 /**
@@ -40,10 +40,10 @@ export async function canActOnCohort(
     return false;
   }
 
-  const cohort = await prisma.cohort.findFirst({
-    where: { id: cohortId, instructorId: instructor.id },
-    select: { id: true },
-  });
+  const cohort = await db.orm.public.Cohort
+    .select("id")
+    .where({ id: cohortId, instructorId: instructor.id })
+    .first();
 
   return Boolean(cohort);
 }
@@ -62,10 +62,10 @@ export async function scopedCohortIds(
     return [];
   }
 
-  const cohorts = await prisma.cohort.findMany({
-    where: { instructorId: instructor.id },
-    select: { id: true },
-  });
+  const cohorts = await db.orm.public.Cohort
+    .select("id")
+    .where({ instructorId: instructor.id })
+    .all();
 
   return cohorts.map((cohort) => cohort.id);
 }

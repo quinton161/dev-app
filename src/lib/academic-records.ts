@@ -1,4 +1,5 @@
-import { prisma } from "./prisma";
+import { and, or } from "@prisma/orm-postgres/orm-client";
+import { db } from "./prisma";
 import type { ProjectReview } from "./project-review-types";
 
 /**
@@ -194,51 +195,42 @@ function personName(user: { firstName: string; lastName: string }) {
 export async function loadStudentAcademicRecord(
   studentId: string,
 ): Promise<StudentAcademicRecord | null> {
-  const student = await prisma.student.findUnique({
-    where: { id: studentId },
-    select: {
-      id: true,
-      studentCode: true,
-      createdAt: true,
-      specialisation: { select: { id: true, name: true, code: true } },
-      user: {
-        select: {
-          firstName: true,
-          lastName: true,
-          email: true,
-          phone: true,
-          isActive: true,
-          deletedAt: true,
-        },
-      },
-      enrollments: {
-        orderBy: { enrolledAt: "desc" },
-        select: {
-          status: true,
-          enrolledAt: true,
-          cohort: {
-            select: {
-              id: true,
-              name: true,
-              code: true,
-              status: true,
-              startDate: true,
-              endDate: true,
-              instructor: {
-                select: { user: { select: { firstName: true, lastName: true } } },
-              },
-            },
-          },
-        },
-      },
-    },
-  });
+  const student = await db.orm.public.Student
+    .select("id", "studentCode", "createdAt")
+    .include("specialisation", (specialisation) =>
+      specialisation.select("id", "name", "code"),
+    )
+    .include("user", (user) =>
+      user.select(
+        "firstName",
+        "lastName",
+        "email",
+        "phone",
+        "isActive",
+        "deletedAt",
+      ),
+    )
+    .include("enrollments", (enrollments) =>
+      enrollments
+        .orderBy((enrollment) => enrollment.enrolledAt.desc())
+        .select("status", "enrolledAt")
+        .include("cohort", (cohort) =>
+          cohort
+            .select("id", "name", "code", "status", "startDate", "endDate")
+            .include("instructor", (instructor) =>
+              instructor.include("user", (user) =>
+                user.select("firstName", "lastName"),
+              ),
+            ),
+        ),
+    )
+    .first({ id: studentId });
 
   if (!student) {
     return null;
   }
 
-  const cohortIds = student.enrollments.map((enrollment) => enrollment.cohort.id);
+  const cohortIds = student.enrollments.map((enrollment) => enrollment.cohort!.id);
   const today = new Date();
   const todayStart = new Date(
     Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()),
@@ -259,171 +251,159 @@ export async function loadStudentAcademicRecord(
   ] = await Promise.all([
     cohortIds.length === 0
       ? Promise.resolve([])
-      : prisma.assignment.findMany({
-          where: { cohortId: { in: cohortIds }, status: "PUBLISHED" },
-          orderBy: { dueAt: "desc" },
-          select: {
-            id: true,
-            title: true,
-            kind: true,
-            dueAt: true,
-            maxScore: true,
-            submissions: {
-              where: { studentId },
-              select: {
-                id: true,
-                submittedAt: true,
-                repoUrl: true,
-                grade: { select: { score: true, feedback: true, maxScore: true } },
-              },
-            },
-          },
-        }),
-    prisma.projectAssessment.findMany({
-      where: { studentId },
-      orderBy: { createdAt: "desc" },
-      select: {
-        id: true,
-        repoUrl: true,
-        scope: true,
-        scopeRequirements: true,
-        status: true,
-        createdAt: true,
-        analyzedAt: true,
-        analysisError: true,
-        assessmentJson: true,
-        instructorScore: true,
-        instructorFeedback: true,
-        reviewedAt: true,
-      },
-    }),
+      : db.orm.public.Assignment
+          .where((assignment) =>
+            and(
+              assignment.cohortId.in(cohortIds),
+              assignment.status.eq("PUBLISHED"),
+            ),
+          )
+          .orderBy((assignment) => assignment.dueAt.desc())
+          .select("id", "title", "kind", "dueAt", "maxScore")
+          .include("submissions", (submissions) =>
+            submissions
+              .where({ studentId })
+              .select("id", "submittedAt", "repoUrl")
+              .include("grade", (grade) =>
+                grade.select("score", "feedback", "maxScore"),
+              ),
+          )
+          .all(),
+    db.orm.public.ProjectAssessment
+      .where({ studentId })
+      .orderBy((project) => project.createdAt.desc())
+      .select(
+        "id",
+        "repoUrl",
+        "scope",
+        "scopeRequirements",
+        "status",
+        "createdAt",
+        "analyzedAt",
+        "analysisError",
+        "assessmentJson",
+        "instructorScore",
+        "instructorFeedback",
+        "reviewedAt",
+      )
+      .all(),
     cohortIds.length === 0
       ? Promise.resolve([])
-      : prisma.teachingPlanItem.findMany({
-          where: {
-            plan: { cohortId: { in: cohortIds }, status: "APPROVED" },
-            date: { gte: historyFloor, lte: todayStart },
-          },
-          orderBy: { date: "desc" },
-          select: {
-            id: true,
-            title: true,
-            date: true,
-            moduleId: true,
-            topicId: true,
-            plan: { select: { cohort: { select: { code: true } } } },
-            record: {
-              select: {
-                status: true,
-                understanding: true,
-                challenges: true,
-                outstanding: true,
-                attendance: {
-                  where: { studentId },
-                  select: { status: true },
-                },
-              },
-            },
-          },
-        }),
+      : db.orm.public.TeachingPlanItem
+          .where((item) =>
+            and(
+              item.plan.some((plan) =>
+                and(
+                  plan.cohortId.in(cohortIds),
+                  plan.status.eq("APPROVED"),
+                ),
+              ),
+              item.date.gte(historyFloor),
+              item.date.lte(todayStart),
+            ),
+          )
+          .orderBy((item) => item.date.desc())
+          .select("id", "title", "date", "moduleId", "topicId")
+          .include("plan", (plan) =>
+            plan.include("cohort", (cohort) => cohort.select("code")),
+          )
+          .include("record", (record) =>
+            record
+              .select("status", "understanding", "challenges", "outstanding")
+              .include("attendance", (attendance) =>
+                attendance.where({ studentId }).select("status"),
+              ),
+          )
+          .all(),
     cohortIds.length === 0
       ? Promise.resolve([])
-      : prisma.teachingPlanItem.findMany({
-          where: {
-            plan: { cohortId: { in: cohortIds }, status: "APPROVED" },
-            date: { gte: todayStart, lte: horizon },
-          },
-          orderBy: { date: "asc" },
-          take: 10,
-          select: {
-            id: true,
-            title: true,
-            date: true,
-            isAssessment: true,
-            plan: { select: { cohort: { select: { code: true } } } },
-          },
-        }),
-    prisma.achievement.findMany({
-      where: { studentId },
-      orderBy: { awardedAt: "desc" },
-      select: {
-        id: true,
-        title: true,
-        description: true,
-        awardedAt: true,
-        awardedBy: { select: { firstName: true, lastName: true } },
-      },
-    }),
-    prisma.instructorFeedback.findMany({
-      where: { studentId },
-      orderBy: { createdAt: "desc" },
-      select: {
-        id: true,
-        kind: true,
-        area: true,
-        body: true,
-        createdAt: true,
-        author: { select: { firstName: true, lastName: true } },
-      },
-    }),
-    prisma.studentDocument.findMany({
-      where: { studentId },
-      orderBy: { createdAt: "desc" },
-      select: {
-        id: true,
-        title: true,
-        category: true,
-        fileName: true,
-        mimeType: true,
-        sizeBytes: true,
-        createdAt: true,
-      },
-    }),
-    prisma.academicIntervention.findMany({
-      where: { studentId },
-      orderBy: { createdAt: "desc" },
-      select: {
-        id: true,
-        reason: true,
-        action: true,
-        status: true,
-        outcome: true,
-        createdAt: true,
-        resolvedAt: true,
-        openedBy: { select: { firstName: true, lastName: true } },
-      },
-    }),
-    prisma.curriculum.findMany({
-      where: {
-        archivedAt: null,
-        OR: [
-          { type: "CRASH_COURSE" },
-          ...(student.specialisation
-            ? [{ type: "SPECIALISATION" as const, code: student.specialisation.code }]
-            : []),
-        ],
-      },
-      orderBy: [{ type: "asc" }, { name: "asc" }],
-      select: {
-        id: true,
-        name: true,
-        type: true,
-        modules: {
-          where: { archivedAt: null },
-          orderBy: { number: "asc" },
-          select: {
-            id: true,
-            number: true,
-            title: true,
-            topics: {
-              where: { archivedAt: null },
-              orderBy: { number: "asc" },
-              select: { id: true, title: true },
-            },
-          },
-        },
-      },
-    }),
+      : db.orm.public.TeachingPlanItem
+          .where((item) =>
+            and(
+              item.plan.some((plan) =>
+                and(
+                  plan.cohortId.in(cohortIds),
+                  plan.status.eq("APPROVED"),
+                ),
+              ),
+              item.date.gte(todayStart),
+              item.date.lte(horizon),
+            ),
+          )
+          .orderBy((item) => item.date.asc())
+          .limit(10)
+          .select("id", "title", "date", "isAssessment")
+          .include("plan", (plan) =>
+            plan.include("cohort", (cohort) => cohort.select("code")),
+          )
+          .all(),
+    db.orm.public.Achievement
+      .where({ studentId })
+      .orderBy((achievement) => achievement.awardedAt.desc())
+      .select("id", "title", "description", "awardedAt")
+      .include("awardedBy", (awardedBy) =>
+        awardedBy.select("firstName", "lastName"),
+      )
+      .all(),
+    db.orm.public.InstructorFeedback
+      .where({ studentId })
+      .orderBy((entry) => entry.createdAt.desc())
+      .select("id", "kind", "area", "body", "createdAt")
+      .include("author", (author) => author.select("firstName", "lastName"))
+      .all(),
+    db.orm.public.StudentDocument
+      .where({ studentId })
+      .orderBy((document) => document.createdAt.desc())
+      .select(
+        "id",
+        "title",
+        "category",
+        "fileName",
+        "mimeType",
+        "sizeBytes",
+        "createdAt",
+      )
+      .all(),
+    db.orm.public.AcademicIntervention
+      .where({ studentId })
+      .orderBy((intervention) => intervention.createdAt.desc())
+      .select("id", "reason", "action", "status", "outcome", "createdAt", "resolvedAt")
+      .include("openedBy", (openedBy) =>
+        openedBy.select("firstName", "lastName"),
+      )
+      .all(),
+    db.orm.public.Curriculum
+      .where((curriculum) =>
+        and(
+          curriculum.archivedAt.isNull(),
+          or(
+            curriculum.type.eq("CRASH_COURSE"),
+            ...(student.specialisation
+              ? [
+                  and(
+                    curriculum.type.eq("SPECIALISATION"),
+                    curriculum.code.eq(student.specialisation.code),
+                  ),
+                ]
+              : []),
+          ),
+        ),
+      )
+      .orderBy([(curriculum) => curriculum.type.asc(), (curriculum) => curriculum.name.asc()])
+      .select("id", "name", "type")
+      .include("modules", (modules) =>
+        modules
+          .where({ archivedAt: null })
+          .orderBy((module) => module.number.asc())
+          .select("id", "number", "title")
+          .include("topics", (topics) =>
+            topics
+              .where({ archivedAt: null })
+              .orderBy((topic) => topic.number.asc())
+              .select("id", "title"),
+          ),
+      )
+      .all(),
   ]);
 
   const assignmentRecords: AssignmentRecord[] = assignments.map((assignment) => {
@@ -453,7 +433,7 @@ export async function loadStudentAcademicRecord(
     id: item.id,
     title: item.title,
     date: dayOnly(item.date),
-    cohortCode: item.plan.cohort.code,
+    cohortCode: item.plan!.cohort!.code,
     delivered: item.record?.status === "COMPLETED",
     lessonStatus: item.record?.status ?? null,
     attendance: item.record?.attendance[0]?.status ?? null,
@@ -607,11 +587,11 @@ export async function loadStudentAcademicRecord(
 
   const instructors = student.enrollments
     .map((enrollment) => ({
-      name: enrollment.cohort.instructor
-        ? personName(enrollment.cohort.instructor.user)
+      name: enrollment.cohort!.instructor
+        ? personName(enrollment.cohort!.instructor!.user!)
         : null,
-      cohortCode: enrollment.cohort.code,
-      cohortId: enrollment.cohort.id,
+      cohortCode: enrollment.cohort!.code,
+      cohortId: enrollment.cohort!.id,
     }))
     .filter(
       (entry): entry is { name: string; cohortCode: string; cohortId: string } =>
@@ -622,25 +602,25 @@ export async function loadStudentAcademicRecord(
     student: {
       id: student.id,
       studentCode: student.studentCode,
-      firstName: student.user.firstName,
-      lastName: student.user.lastName,
-      email: student.user.email,
-      phone: student.user.phone,
-      isActive: student.user.isActive && !student.user.deletedAt,
+      firstName: student.user!.firstName,
+      lastName: student.user!.lastName,
+      email: student.user!.email,
+      phone: student.user!.phone,
+      isActive: student.user!.isActive && !student.user!.deletedAt,
       enrolledAt: isoDate(student.createdAt),
       specialisation: student.specialisation,
       cohorts: student.enrollments.map((enrollment) => ({
-        id: enrollment.cohort.id,
-        name: enrollment.cohort.name,
-        code: enrollment.cohort.code,
-        status: enrollment.cohort.status,
-        startDate: isoDate(enrollment.cohort.startDate),
-        endDate: enrollment.cohort.endDate
-          ? isoDate(enrollment.cohort.endDate)
+        id: enrollment.cohort!.id,
+        name: enrollment.cohort!.name,
+        code: enrollment.cohort!.code,
+        status: enrollment.cohort!.status,
+        startDate: isoDate(enrollment.cohort!.startDate),
+        endDate: enrollment.cohort!.endDate
+          ? isoDate(enrollment.cohort!.endDate)
           : null,
         enrollmentStatus: enrollment.status,
-        instructorName: enrollment.cohort.instructor
-          ? personName(enrollment.cohort.instructor.user)
+        instructorName: enrollment.cohort!.instructor
+          ? personName(enrollment.cohort!.instructor!.user!)
           : null,
       })),
       instructors,
@@ -666,7 +646,7 @@ export async function loadStudentAcademicRecord(
       id: project.id,
       repoUrl: project.repoUrl,
       scope: project.scope,
-      scopeRequirements: project.scopeRequirements,
+      scopeRequirements: (project.scopeRequirements ?? []) as string[],
       status: project.status,
       createdAt: isoDate(project.createdAt),
       analyzedAt: project.analyzedAt ? isoDate(project.analyzedAt) : null,
@@ -681,7 +661,7 @@ export async function loadStudentAcademicRecord(
       id: item.id,
       title: item.title,
       date: dayOnly(item.date),
-      cohortCode: item.plan.cohort.code,
+      cohortCode: item.plan!.cohort!.code,
       delivered: false,
       lessonStatus: item.isAssessment ? "FRIDAY_TEST" : "PLANNED",
       attendance: null,
@@ -697,7 +677,7 @@ export async function loadStudentAcademicRecord(
       kind: entry.kind,
       area: entry.area,
       body: entry.body,
-      authorName: personName(entry.author),
+      authorName: personName(entry.author!),
       createdAt: isoDate(entry.createdAt),
     })),
     documents: documents.map((document) => ({
@@ -715,7 +695,7 @@ export async function loadStudentAcademicRecord(
       action: intervention.action,
       status: intervention.status,
       outcome: intervention.outcome,
-      openedByName: personName(intervention.openedBy),
+      openedByName: personName(intervention.openedBy!),
       createdAt: isoDate(intervention.createdAt),
       resolvedAt: intervention.resolvedAt
         ? isoDate(intervention.resolvedAt)
@@ -726,7 +706,7 @@ export async function loadStudentAcademicRecord(
       title: achievement.title,
       description: achievement.description,
       awardedAt: isoDate(achievement.awardedAt),
-      awardedByName: personName(achievement.awardedBy),
+      awardedByName: personName(achievement.awardedBy!),
     })),
     nextActions,
   };
@@ -758,22 +738,25 @@ export type StudentTrackingRow = {
 export async function loadStudentTrackingRows(
   cohortIds: string[] | null,
 ): Promise<StudentTrackingRow[]> {
-  const students = await prisma.student.findMany({
-    where:
-      cohortIds === null
-        ? { user: { deletedAt: null } }
-        : {
-            user: { deletedAt: null },
-            // Unassigned students are shared: no cohort teacher exists to
-            // own their record, so every instructor can see and assess them.
-            OR: [
-              { enrollments: { some: { cohortId: { in: cohortIds } } } },
-              { enrollments: { none: {} } },
-            ],
-          },
-    orderBy: [{ user: { lastName: "asc" } }, { studentCode: "asc" }],
-    select: { id: true },
-  });
+  const students = await db.orm.public.Student
+    .select("id")
+    .where((student) =>
+      and(
+        student.user!.some((user) => user.deletedAt.isNull()),
+        ...(cohortIds === null
+          ? []
+          : [
+              or(
+                student.enrollments.some((enrollment) =>
+                  enrollment.cohortId.in(cohortIds),
+                ),
+                student.enrollments.none(),
+              ),
+            ]),
+      ),
+    )
+    .orderBy([(student) => student.user!.lastName.asc(), (student) => student.studentCode.asc()])
+    .all();
 
   const rows: StudentTrackingRow[] = [];
 

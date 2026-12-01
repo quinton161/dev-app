@@ -1,4 +1,4 @@
-import { prisma } from "./prisma";
+import { db } from "./prisma";
 import {
   diffAgainstExisting,
   detectScheduleConflicts,
@@ -45,19 +45,16 @@ export async function assembleReview({
   notes: string[];
 }): Promise<StoredLessonPlanReview> {
   const topics = curriculumId
-    ? await prisma.curriculumModule.findMany({
-        where: { curriculumId },
-        orderBy: { number: "asc" },
-        select: {
-          id: true,
-          number: true,
-          title: true,
-          topics: {
-            orderBy: { number: "asc" },
-            select: { id: true, number: true, title: true },
-          },
-        },
-      })
+    ? await db.orm.public.CurriculumModule
+        .where({ curriculumId })
+        .orderBy((module) => module.number.asc())
+        .select("id", "number", "title")
+        .include("topics", (topics) =>
+          topics
+            .orderBy((topic) => topic.number.asc())
+            .select("id", "number", "title"),
+        )
+        .all()
     : [];
 
   const topicOptions = topics.flatMap((module) =>
@@ -111,25 +108,21 @@ export async function assembleReview({
   let diff: RevisionDiff | null = null;
 
   if (previousPlanId) {
-    const previousItems = await prisma.teachingPlanItem.findMany({
-      where: { planId: previousPlanId },
-      select: {
-        id: true,
-        title: true,
-        date: true,
-        startMinutes: true,
-        endMinutes: true,
-        plan: { select: { cohortId: true, instructorId: true, status: true, id: true } },
-        record: { select: { id: true } },
-      },
-    });
+    const previousItems = await db.orm.public.TeachingPlanItem
+      .where({ planId: previousPlanId })
+      .select("id", "title", "date", "startMinutes", "endMinutes")
+      .include("plan", (plan) =>
+        plan.select("id", "cohortId", "instructorId", "status"),
+      )
+      .include("record", (record) => record.select("id"))
+      .all();
 
     const mapped: ExistingScheduledItem[] = previousItems.map((item) => ({
       id: item.id,
-      planId: item.plan.id,
-      planStatus: item.plan.status,
-      cohortId: item.plan.cohortId,
-      instructorId: item.plan.instructorId,
+      planId: item.plan!.id,
+      planStatus: item.plan!.status,
+      cohortId: item.plan!.cohortId,
+      instructorId: item.plan!.instructorId,
       date: item.date.toISOString().slice(0, 10),
       title: item.title,
       startMinutes: item.startMinutes,

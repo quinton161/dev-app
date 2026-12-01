@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { Prisma } from "@/src/generated/prisma/client";
-import { UserRole } from "@/src/generated/prisma/enums";
+import { UserRole } from "@/src/lib/enums";
 import { z } from "zod";
 import { auth } from "../../../../auth";
-import { prisma } from "@/src/lib/prisma";
+import { db } from "@/src/lib/prisma";
 import { canManageStudentAccounts } from "@/src/lib/student-access";
 import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
 

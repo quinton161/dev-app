@@ -1,4 +1,5 @@
-import { prisma } from "./prisma";
+import { and } from "@prisma/orm-postgres/orm-client";
+import { db } from "./prisma";
 
 export type DependencyCounts = {
   lessons: number;
@@ -34,21 +35,39 @@ function describe(counts: DependencyCounts): string[] {
   return blockers;
 }
 
+async function count(query: Promise<{ total: number }>) {
+  return (await query).total;
+}
+
 /**
  * Deleting curriculum content never silently removes academic history. This
  * reports what still points at a record so the caller can archive instead.
  */
 export async function moduleDependencies(moduleId: string): Promise<DependencyReport> {
   const [lessons, assignments, plans, moduleRecord] = await Promise.all([
-    prisma.teachingPlanItem.count({ where: { moduleId } }),
-    prisma.assignment.count({ where: { moduleId } }),
-    prisma.teachingPlanItem.count({
-      where: { moduleId, plan: { status: "APPROVED" } },
-    }),
-    prisma.curriculumModule.findUnique({
-      where: { id: moduleId },
-      select: { curriculumId: true },
-    }),
+    count(
+      db.orm.public.TeachingPlanItem
+        .where((item) => item.moduleId.eq(moduleId))
+        .aggregate((a) => ({ total: a.count() })),
+    ),
+    count(
+      db.orm.public.Assignment
+        .where((a) => a.moduleId.eq(moduleId))
+        .aggregate((a) => ({ total: a.count() })),
+    ),
+    count(
+      db.orm.public.TeachingPlanItem
+        .where((item) =>
+          and(
+            item.moduleId.eq(moduleId),
+            item.plan.some((plan) => plan.status.eq("APPROVED")),
+          ),
+        )
+        .aggregate((a) => ({ total: a.count() })),
+    ),
+    db.orm.public.CurriculumModule
+      .select("curriculumId")
+      .first({ id: moduleId }),
   ]);
 
   const counts: DependencyCounts = {
@@ -56,9 +75,11 @@ export async function moduleDependencies(moduleId: string): Promise<DependencyRe
     assignments,
     plans,
     students: moduleRecord
-      ? await prisma.student.count({
-          where: { specialisationId: moduleRecord.curriculumId },
-        })
+      ? await count(
+          db.orm.public.Student
+            .where((s) => s.specialisationId.eq(moduleRecord.curriculumId))
+            .aggregate((a) => ({ total: a.count() })),
+        )
       : 0,
     documents: 0,
   };
@@ -69,8 +90,16 @@ export async function moduleDependencies(moduleId: string): Promise<DependencyRe
 
 export async function topicDependencies(topicId: string): Promise<DependencyReport> {
   const [lessons, assignments] = await Promise.all([
-    prisma.teachingPlanItem.count({ where: { topicId } }),
-    prisma.assignment.count({ where: { topicId } }),
+    count(
+      db.orm.public.TeachingPlanItem
+        .where((item) => item.topicId.eq(topicId))
+        .aggregate((a) => ({ total: a.count() })),
+    ),
+    count(
+      db.orm.public.Assignment
+        .where((a) => a.topicId.eq(topicId))
+        .aggregate((a) => ({ total: a.count() })),
+    ),
   ]);
 
   const counts: DependencyCounts = {
@@ -89,13 +118,33 @@ export async function curriculumDependencies(
   curriculumId: string,
 ): Promise<DependencyReport> {
   const [lessons, assignments, students, plans, documents] = await Promise.all([
-    prisma.teachingPlanItem.count({
-      where: { plan: { curriculumId } },
-    }),
-    prisma.assignment.count({ where: { curriculumId } }),
-    prisma.student.count({ where: { specialisationId: curriculumId } }),
-    prisma.teachingPlan.count({ where: { curriculumId } }),
-    prisma.curriculumDocument.count({ where: { curriculumId } }),
+    count(
+      db.orm.public.TeachingPlanItem
+        .where((item) =>
+          item.plan.some((plan) => plan.curriculumId.eq(curriculumId)),
+        )
+        .aggregate((a) => ({ total: a.count() })),
+    ),
+    count(
+      db.orm.public.Assignment
+        .where((a) => a.curriculumId.eq(curriculumId))
+        .aggregate((a) => ({ total: a.count() })),
+    ),
+    count(
+      db.orm.public.Student
+        .where((s) => s.specialisationId.eq(curriculumId))
+        .aggregate((a) => ({ total: a.count() })),
+    ),
+    count(
+      db.orm.public.TeachingPlan
+        .where((plan) => plan.curriculumId.eq(curriculumId))
+        .aggregate((a) => ({ total: a.count() })),
+    ),
+    count(
+      db.orm.public.CurriculumDocument
+        .where((document) => document.curriculumId.eq(curriculumId))
+        .aggregate((a) => ({ total: a.count() })),
+    ),
   ]);
 
   const counts: DependencyCounts = {

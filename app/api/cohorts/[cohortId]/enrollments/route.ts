@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "../../../../../auth";
-import { prisma } from "@/src/lib/prisma";
+import { db } from "@/src/lib/prisma";
 import { canManageCohorts } from "@/src/lib/cohort-access";
 import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
 

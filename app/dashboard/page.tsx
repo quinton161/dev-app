@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { UserRole } from "@/src/generated/prisma/enums";
+import { UserRole } from "@/src/lib/enums";
 import { requireRole } from "@/src/lib/authorization";
 import { dashboardRouteForRole } from "@/src/lib/dashboard-routes";
 

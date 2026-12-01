@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { CohortStatus, UserRole } from "@/src/generated/prisma/enums";
-import { prisma } from "@/src/lib/prisma";
+import { CohortStatus, UserRole } from "@/src/lib/enums";
+import { db } from "@/src/lib/prisma";
 import {
   canManageCohorts,
   visibleCohortWhere,

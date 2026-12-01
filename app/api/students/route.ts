@@ -3,8 +3,8 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { auth } from "../../../auth";
 import { Prisma } from "@/src/generated/prisma/client";
-import { UserRole } from "@/src/generated/prisma/enums";
-import { prisma } from "@/src/lib/prisma";
+import { UserRole } from "@/src/lib/enums";
+import { db } from "@/src/lib/prisma";
 import {
   canManageStudentAccounts,
   studentRegistrationRoles,

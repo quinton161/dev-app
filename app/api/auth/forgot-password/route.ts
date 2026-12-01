@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { prisma } from "@/src/lib/prisma";
+import { db } from "@/src/lib/prisma";
 import { clientIdentifier, consumeRateLimit } from "@/src/lib/rate-limit";
-import { PasswordResetStatus } from "@/src/generated/prisma/enums";
+import { PasswordResetStatus } from "@/src/lib/enums";
 
 const requestSchema = z
   .object({

@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { NextResponse } from "next/server";
 import { auth } from "../../../../../auth";
-import { prisma } from "@/src/lib/prisma";
+import { db } from "@/src/lib/prisma";
 import { isAcademicStaff, canActOnCohort } from "@/src/lib/instructor-access";
 import { getSubmissionUploadDirectory } from "@/src/lib/submission-storage";
 
