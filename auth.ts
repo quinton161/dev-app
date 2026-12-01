@@ -12,7 +12,22 @@ function isUserRole(value: unknown): value is UserRole {
   );
 }
 
+/**
+ * Reads the signing secret, tolerating the two things that break a pasted
+ * dashboard value: a trailing newline and surrounding quotes from .env syntax.
+ */
+function authSecret() {
+  const raw = process.env.AUTH_SECRET ?? process.env.NEXTAUTH_SECRET;
+  if (!raw) {
+    return undefined;
+  }
+
+  const cleaned = raw.trim().replace(/^["']|["']$/g, "").trim();
+  return cleaned || undefined;
+}
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  secret: authSecret(),
   trustHost: true,
   session: {
     strategy: "jwt",

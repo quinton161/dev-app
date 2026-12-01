@@ -5,8 +5,31 @@ const globalForPrisma = globalThis as typeof globalThis & {
   prisma?: PrismaClient;
 };
 
+/**
+ * Hosting integrations create the connection string under several names. Use
+ * DATABASE_URL first, then the aliases a Neon/Vercel Postgres integration
+ * stores, so a deployment is not broken by which name it happened to pick.
+ */
+const CONNECTION_STRING_VARIABLES = [
+  "DATABASE_URL",
+  "DATABASE_URL_POOLED",
+  "POSTGRES_URL",
+  "PRISMA_DATABASE_URL",
+] as const;
+
+function databaseUrl() {
+  for (const name of CONNECTION_STRING_VARIABLES) {
+    const value = process.env[name]?.trim().replace(/^["']|["']$/g, "").trim();
+    if (value) {
+      return value;
+    }
+  }
+
+  return undefined;
+}
+
 function createPrismaClient() {
-  const connectionString = process.env.DATABASE_URL;
+  const connectionString = databaseUrl();
 
   if (!connectionString) {
     throw new Error("DATABASE_URL is not defined");
