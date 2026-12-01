@@ -29,6 +29,7 @@ import { AmbientBackground } from "@/src/components/uhms/ambient";
 import { FloatingPanel, PageTransition } from "@/src/components/uhms/motion";
 import { GlassTooltip } from "@/src/components/uhms/tooltip";
 import { flattenNav, isNavActive, navForRole } from "./dashboard-nav";
+import AssistantPanel from "./assistant-panel";
 
 export default function DashboardShell({
   role,
@@ -650,6 +651,7 @@ export default function DashboardShell({
           <Menu size={19} />
         </button>
       </nav>
+      <AssistantPanel role={role} userName={userName} />
     </div>
   );
 }

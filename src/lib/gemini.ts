@@ -6,13 +6,18 @@ export type GeminiConfiguration =
   | { configured: true; apiKey: string; model: string }
   | { configured: false; reason: "missing-key" | "invalid-model" };
 
+/** Drops the quotes and newline a value picks up when pasted from a .env file. */
+function clean(value: string | undefined) {
+  return value?.trim().replace(/^["']|["']$/g, "").trim();
+}
+
 export function getGeminiConfiguration(): GeminiConfiguration {
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  const apiKey = clean(process.env.GEMINI_API_KEY);
   if (!apiKey) {
     return { configured: false, reason: "missing-key" };
   }
 
-  const model = process.env.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL;
+  const model = clean(process.env.GEMINI_MODEL) || DEFAULT_GEMINI_MODEL;
   if (!/^[A-Za-z0-9._-]{1,100}$/.test(model)) {
     return { configured: false, reason: "invalid-model" };
   }
