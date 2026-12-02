@@ -5,6 +5,7 @@ import { prisma } from "@/src/lib/prisma";
 import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
 import { canActOnCohort, isAcademicStaff } from "@/src/lib/instructor-access";
 import { notifyGradeReleased } from "@/src/lib/notifications";
+import { activeHubId } from "@/src/lib/hub-access";
 
 const gradeSchema = z.object({
   score: z.coerce.number().min(0).max(1000),
@@ -74,6 +75,7 @@ export async function PATCH(
       session.user.role,
       session.user.id,
       submission.assignment.cohortId,
+      await activeHubId(session),
     );
     if (!allowed) {
       return NextResponse.json(

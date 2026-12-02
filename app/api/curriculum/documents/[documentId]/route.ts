@@ -5,6 +5,7 @@ import { Prisma } from "@/src/generated/prisma/client";
 import { prisma } from "@/src/lib/prisma";
 import { requireCurriculumManager } from "@/src/lib/curriculum-access";
 import { getCurriculumUploadDirectory } from "@/src/lib/curriculum-document-storage";
+import { activeHubFilter } from "@/src/lib/hub-access";
 
 export async function DELETE(
   _request: Request,
@@ -17,8 +18,11 @@ export async function DELETE(
 
   const { documentId } = await params;
   try {
-    const document = await prisma.curriculumDocument.findUnique({
-      where: { id: documentId },
+    const document = await prisma.curriculumDocument.findFirst({
+      where: {
+        id: documentId,
+        uploadedBy: await activeHubFilter(authorization.session),
+      },
       select: { id: true, storageKey: true },
     });
 

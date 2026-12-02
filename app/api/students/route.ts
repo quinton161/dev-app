@@ -10,6 +10,7 @@ import {
   studentRegistrationRoles,
 } from "@/src/lib/student-access";
 import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
+import { activeHubFilter, activeHubId } from "@/src/lib/hub-access";
 
 const studentSchema = z.object({
   firstName: z.string().trim().min(2).max(50),
@@ -57,6 +58,7 @@ export async function GET() {
 
   try {
     const students = await prisma.student.findMany({
+      where: { user: await activeHubFilter(session) },
       orderBy: { createdAt: "desc" },
       select: {
         id: true,
@@ -130,12 +132,21 @@ export async function POST(request: Request) {
     validation.data;
 
   try {
+    const hubId = await activeHubId(session);
+    if (!hubId) {
+      return NextResponse.json(
+        { message: "Choose a hub before registering a student." },
+        { status: 400 },
+      );
+    }
+
     const passwordHash = await bcrypt.hash(password, 12);
     const student = await prisma.student.create({
       data: {
         studentCode,
         user: {
           create: {
+            hubId,
             firstName,
             lastName,
             email,

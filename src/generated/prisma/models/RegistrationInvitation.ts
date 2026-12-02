@@ -26,6 +26,7 @@ export type AggregateRegistrationInvitation = {
 
 export type RegistrationInvitationMinAggregateOutputType = {
   id: string | null
+  hubId: string | null
   email: string | null
   role: $Enums.UserRole | null
   employeeCode: string | null
@@ -41,6 +42,7 @@ export type RegistrationInvitationMinAggregateOutputType = {
 
 export type RegistrationInvitationMaxAggregateOutputType = {
   id: string | null
+  hubId: string | null
   email: string | null
   role: $Enums.UserRole | null
   employeeCode: string | null
@@ -56,6 +58,7 @@ export type RegistrationInvitationMaxAggregateOutputType = {
 
 export type RegistrationInvitationCountAggregateOutputType = {
   id: number
+  hubId: number
   email: number
   role: number
   employeeCode: number
@@ -73,6 +76,7 @@ export type RegistrationInvitationCountAggregateOutputType = {
 
 export type RegistrationInvitationMinAggregateInputType = {
   id?: true
+  hubId?: true
   email?: true
   role?: true
   employeeCode?: true
@@ -88,6 +92,7 @@ export type RegistrationInvitationMinAggregateInputType = {
 
 export type RegistrationInvitationMaxAggregateInputType = {
   id?: true
+  hubId?: true
   email?: true
   role?: true
   employeeCode?: true
@@ -103,6 +108,7 @@ export type RegistrationInvitationMaxAggregateInputType = {
 
 export type RegistrationInvitationCountAggregateInputType = {
   id?: true
+  hubId?: true
   email?: true
   role?: true
   employeeCode?: true
@@ -191,6 +197,7 @@ export type RegistrationInvitationGroupByArgs<ExtArgs extends runtime.Types.Exte
 
 export type RegistrationInvitationGroupByOutputType = {
   id: string
+  hubId: string
   email: string | null
   role: $Enums.UserRole
   employeeCode: string | null
@@ -227,6 +234,7 @@ export type RegistrationInvitationWhereInput = {
   OR?: Prisma.RegistrationInvitationWhereInput[]
   NOT?: Prisma.RegistrationInvitationWhereInput | Prisma.RegistrationInvitationWhereInput[]
   id?: Prisma.StringFilter<"RegistrationInvitation"> | string
+  hubId?: Prisma.StringFilter<"RegistrationInvitation"> | string
   email?: Prisma.StringNullableFilter<"RegistrationInvitation"> | string | null
   role?: Prisma.EnumUserRoleFilter<"RegistrationInvitation"> | $Enums.UserRole
   employeeCode?: Prisma.StringNullableFilter<"RegistrationInvitation"> | string | null
@@ -238,12 +246,14 @@ export type RegistrationInvitationWhereInput = {
   createdById?: Prisma.StringFilter<"RegistrationInvitation"> | string
   createdAt?: Prisma.DateTimeFilter<"RegistrationInvitation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RegistrationInvitation"> | Date | string
+  hub?: Prisma.XOR<Prisma.HubScalarRelationFilter, Prisma.HubWhereInput>
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   acceptedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
 export type RegistrationInvitationOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  hubId?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrder
   employeeCode?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -255,6 +265,7 @@ export type RegistrationInvitationOrderByWithRelationInput = {
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  hub?: Prisma.HubOrderByWithRelationInput
   createdBy?: Prisma.UserOrderByWithRelationInput
   acceptedBy?: Prisma.UserOrderByWithRelationInput
 }
@@ -265,6 +276,7 @@ export type RegistrationInvitationWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.RegistrationInvitationWhereInput | Prisma.RegistrationInvitationWhereInput[]
   OR?: Prisma.RegistrationInvitationWhereInput[]
   NOT?: Prisma.RegistrationInvitationWhereInput | Prisma.RegistrationInvitationWhereInput[]
+  hubId?: Prisma.StringFilter<"RegistrationInvitation"> | string
   email?: Prisma.StringNullableFilter<"RegistrationInvitation"> | string | null
   role?: Prisma.EnumUserRoleFilter<"RegistrationInvitation"> | $Enums.UserRole
   employeeCode?: Prisma.StringNullableFilter<"RegistrationInvitation"> | string | null
@@ -275,12 +287,14 @@ export type RegistrationInvitationWhereUniqueInput = Prisma.AtLeast<{
   createdById?: Prisma.StringFilter<"RegistrationInvitation"> | string
   createdAt?: Prisma.DateTimeFilter<"RegistrationInvitation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RegistrationInvitation"> | Date | string
+  hub?: Prisma.XOR<Prisma.HubScalarRelationFilter, Prisma.HubWhereInput>
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   acceptedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id" | "tokenHash">
 
 export type RegistrationInvitationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  hubId?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrder
   employeeCode?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -302,6 +316,7 @@ export type RegistrationInvitationScalarWhereWithAggregatesInput = {
   OR?: Prisma.RegistrationInvitationScalarWhereWithAggregatesInput[]
   NOT?: Prisma.RegistrationInvitationScalarWhereWithAggregatesInput | Prisma.RegistrationInvitationScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"RegistrationInvitation"> | string
+  hubId?: Prisma.StringWithAggregatesFilter<"RegistrationInvitation"> | string
   email?: Prisma.StringNullableWithAggregatesFilter<"RegistrationInvitation"> | string | null
   role?: Prisma.EnumUserRoleWithAggregatesFilter<"RegistrationInvitation"> | $Enums.UserRole
   employeeCode?: Prisma.StringNullableWithAggregatesFilter<"RegistrationInvitation"> | string | null
@@ -326,12 +341,14 @@ export type RegistrationInvitationCreateInput = {
   acceptedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutInvitationsInput
   createdBy: Prisma.UserCreateNestedOneWithoutInvitationsIssuedInput
   acceptedBy?: Prisma.UserCreateNestedOneWithoutInvitationsAcceptedInput
 }
 
 export type RegistrationInvitationUncheckedCreateInput = {
   id?: string
+  hubId: string
   email?: string | null
   role: $Enums.UserRole
   employeeCode?: string | null
@@ -356,12 +373,14 @@ export type RegistrationInvitationUpdateInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutInvitationsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutInvitationsIssuedNestedInput
   acceptedBy?: Prisma.UserUpdateOneWithoutInvitationsAcceptedNestedInput
 }
 
 export type RegistrationInvitationUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -377,6 +396,7 @@ export type RegistrationInvitationUncheckedUpdateInput = {
 
 export type RegistrationInvitationCreateManyInput = {
   id?: string
+  hubId: string
   email?: string | null
   role: $Enums.UserRole
   employeeCode?: string | null
@@ -405,6 +425,7 @@ export type RegistrationInvitationUpdateManyMutationInput = {
 
 export type RegistrationInvitationUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -430,6 +451,7 @@ export type RegistrationInvitationOrderByRelationAggregateInput = {
 
 export type RegistrationInvitationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  hubId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   role?: Prisma.SortOrder
   employeeCode?: Prisma.SortOrder
@@ -445,6 +467,7 @@ export type RegistrationInvitationCountOrderByAggregateInput = {
 
 export type RegistrationInvitationMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  hubId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   role?: Prisma.SortOrder
   employeeCode?: Prisma.SortOrder
@@ -460,6 +483,7 @@ export type RegistrationInvitationMaxOrderByAggregateInput = {
 
 export type RegistrationInvitationMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  hubId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   role?: Prisma.SortOrder
   employeeCode?: Prisma.SortOrder
@@ -471,6 +495,48 @@ export type RegistrationInvitationMinOrderByAggregateInput = {
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type RegistrationInvitationCreateNestedManyWithoutHubInput = {
+  create?: Prisma.XOR<Prisma.RegistrationInvitationCreateWithoutHubInput, Prisma.RegistrationInvitationUncheckedCreateWithoutHubInput> | Prisma.RegistrationInvitationCreateWithoutHubInput[] | Prisma.RegistrationInvitationUncheckedCreateWithoutHubInput[]
+  connectOrCreate?: Prisma.RegistrationInvitationCreateOrConnectWithoutHubInput | Prisma.RegistrationInvitationCreateOrConnectWithoutHubInput[]
+  createMany?: Prisma.RegistrationInvitationCreateManyHubInputEnvelope
+  connect?: Prisma.RegistrationInvitationWhereUniqueInput | Prisma.RegistrationInvitationWhereUniqueInput[]
+}
+
+export type RegistrationInvitationUncheckedCreateNestedManyWithoutHubInput = {
+  create?: Prisma.XOR<Prisma.RegistrationInvitationCreateWithoutHubInput, Prisma.RegistrationInvitationUncheckedCreateWithoutHubInput> | Prisma.RegistrationInvitationCreateWithoutHubInput[] | Prisma.RegistrationInvitationUncheckedCreateWithoutHubInput[]
+  connectOrCreate?: Prisma.RegistrationInvitationCreateOrConnectWithoutHubInput | Prisma.RegistrationInvitationCreateOrConnectWithoutHubInput[]
+  createMany?: Prisma.RegistrationInvitationCreateManyHubInputEnvelope
+  connect?: Prisma.RegistrationInvitationWhereUniqueInput | Prisma.RegistrationInvitationWhereUniqueInput[]
+}
+
+export type RegistrationInvitationUpdateManyWithoutHubNestedInput = {
+  create?: Prisma.XOR<Prisma.RegistrationInvitationCreateWithoutHubInput, Prisma.RegistrationInvitationUncheckedCreateWithoutHubInput> | Prisma.RegistrationInvitationCreateWithoutHubInput[] | Prisma.RegistrationInvitationUncheckedCreateWithoutHubInput[]
+  connectOrCreate?: Prisma.RegistrationInvitationCreateOrConnectWithoutHubInput | Prisma.RegistrationInvitationCreateOrConnectWithoutHubInput[]
+  upsert?: Prisma.RegistrationInvitationUpsertWithWhereUniqueWithoutHubInput | Prisma.RegistrationInvitationUpsertWithWhereUniqueWithoutHubInput[]
+  createMany?: Prisma.RegistrationInvitationCreateManyHubInputEnvelope
+  set?: Prisma.RegistrationInvitationWhereUniqueInput | Prisma.RegistrationInvitationWhereUniqueInput[]
+  disconnect?: Prisma.RegistrationInvitationWhereUniqueInput | Prisma.RegistrationInvitationWhereUniqueInput[]
+  delete?: Prisma.RegistrationInvitationWhereUniqueInput | Prisma.RegistrationInvitationWhereUniqueInput[]
+  connect?: Prisma.RegistrationInvitationWhereUniqueInput | Prisma.RegistrationInvitationWhereUniqueInput[]
+  update?: Prisma.RegistrationInvitationUpdateWithWhereUniqueWithoutHubInput | Prisma.RegistrationInvitationUpdateWithWhereUniqueWithoutHubInput[]
+  updateMany?: Prisma.RegistrationInvitationUpdateManyWithWhereWithoutHubInput | Prisma.RegistrationInvitationUpdateManyWithWhereWithoutHubInput[]
+  deleteMany?: Prisma.RegistrationInvitationScalarWhereInput | Prisma.RegistrationInvitationScalarWhereInput[]
+}
+
+export type RegistrationInvitationUncheckedUpdateManyWithoutHubNestedInput = {
+  create?: Prisma.XOR<Prisma.RegistrationInvitationCreateWithoutHubInput, Prisma.RegistrationInvitationUncheckedCreateWithoutHubInput> | Prisma.RegistrationInvitationCreateWithoutHubInput[] | Prisma.RegistrationInvitationUncheckedCreateWithoutHubInput[]
+  connectOrCreate?: Prisma.RegistrationInvitationCreateOrConnectWithoutHubInput | Prisma.RegistrationInvitationCreateOrConnectWithoutHubInput[]
+  upsert?: Prisma.RegistrationInvitationUpsertWithWhereUniqueWithoutHubInput | Prisma.RegistrationInvitationUpsertWithWhereUniqueWithoutHubInput[]
+  createMany?: Prisma.RegistrationInvitationCreateManyHubInputEnvelope
+  set?: Prisma.RegistrationInvitationWhereUniqueInput | Prisma.RegistrationInvitationWhereUniqueInput[]
+  disconnect?: Prisma.RegistrationInvitationWhereUniqueInput | Prisma.RegistrationInvitationWhereUniqueInput[]
+  delete?: Prisma.RegistrationInvitationWhereUniqueInput | Prisma.RegistrationInvitationWhereUniqueInput[]
+  connect?: Prisma.RegistrationInvitationWhereUniqueInput | Prisma.RegistrationInvitationWhereUniqueInput[]
+  update?: Prisma.RegistrationInvitationUpdateWithWhereUniqueWithoutHubInput | Prisma.RegistrationInvitationUpdateWithWhereUniqueWithoutHubInput[]
+  updateMany?: Prisma.RegistrationInvitationUpdateManyWithWhereWithoutHubInput | Prisma.RegistrationInvitationUpdateManyWithWhereWithoutHubInput[]
+  deleteMany?: Prisma.RegistrationInvitationScalarWhereInput | Prisma.RegistrationInvitationScalarWhereInput[]
 }
 
 export type RegistrationInvitationCreateNestedManyWithoutCreatedByInput = {
@@ -557,6 +623,81 @@ export type RegistrationInvitationUncheckedUpdateManyWithoutAcceptedByNestedInpu
   deleteMany?: Prisma.RegistrationInvitationScalarWhereInput | Prisma.RegistrationInvitationScalarWhereInput[]
 }
 
+export type RegistrationInvitationCreateWithoutHubInput = {
+  id?: string
+  email?: string | null
+  role: $Enums.UserRole
+  employeeCode?: string | null
+  note?: string | null
+  tokenHash: string
+  expiresAt: Date | string
+  acceptedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  createdBy: Prisma.UserCreateNestedOneWithoutInvitationsIssuedInput
+  acceptedBy?: Prisma.UserCreateNestedOneWithoutInvitationsAcceptedInput
+}
+
+export type RegistrationInvitationUncheckedCreateWithoutHubInput = {
+  id?: string
+  email?: string | null
+  role: $Enums.UserRole
+  employeeCode?: string | null
+  note?: string | null
+  tokenHash: string
+  expiresAt: Date | string
+  acceptedAt?: Date | string | null
+  acceptedById?: string | null
+  createdById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type RegistrationInvitationCreateOrConnectWithoutHubInput = {
+  where: Prisma.RegistrationInvitationWhereUniqueInput
+  create: Prisma.XOR<Prisma.RegistrationInvitationCreateWithoutHubInput, Prisma.RegistrationInvitationUncheckedCreateWithoutHubInput>
+}
+
+export type RegistrationInvitationCreateManyHubInputEnvelope = {
+  data: Prisma.RegistrationInvitationCreateManyHubInput | Prisma.RegistrationInvitationCreateManyHubInput[]
+  skipDuplicates?: boolean
+}
+
+export type RegistrationInvitationUpsertWithWhereUniqueWithoutHubInput = {
+  where: Prisma.RegistrationInvitationWhereUniqueInput
+  update: Prisma.XOR<Prisma.RegistrationInvitationUpdateWithoutHubInput, Prisma.RegistrationInvitationUncheckedUpdateWithoutHubInput>
+  create: Prisma.XOR<Prisma.RegistrationInvitationCreateWithoutHubInput, Prisma.RegistrationInvitationUncheckedCreateWithoutHubInput>
+}
+
+export type RegistrationInvitationUpdateWithWhereUniqueWithoutHubInput = {
+  where: Prisma.RegistrationInvitationWhereUniqueInput
+  data: Prisma.XOR<Prisma.RegistrationInvitationUpdateWithoutHubInput, Prisma.RegistrationInvitationUncheckedUpdateWithoutHubInput>
+}
+
+export type RegistrationInvitationUpdateManyWithWhereWithoutHubInput = {
+  where: Prisma.RegistrationInvitationScalarWhereInput
+  data: Prisma.XOR<Prisma.RegistrationInvitationUpdateManyMutationInput, Prisma.RegistrationInvitationUncheckedUpdateManyWithoutHubInput>
+}
+
+export type RegistrationInvitationScalarWhereInput = {
+  AND?: Prisma.RegistrationInvitationScalarWhereInput | Prisma.RegistrationInvitationScalarWhereInput[]
+  OR?: Prisma.RegistrationInvitationScalarWhereInput[]
+  NOT?: Prisma.RegistrationInvitationScalarWhereInput | Prisma.RegistrationInvitationScalarWhereInput[]
+  id?: Prisma.StringFilter<"RegistrationInvitation"> | string
+  hubId?: Prisma.StringFilter<"RegistrationInvitation"> | string
+  email?: Prisma.StringNullableFilter<"RegistrationInvitation"> | string | null
+  role?: Prisma.EnumUserRoleFilter<"RegistrationInvitation"> | $Enums.UserRole
+  employeeCode?: Prisma.StringNullableFilter<"RegistrationInvitation"> | string | null
+  note?: Prisma.StringNullableFilter<"RegistrationInvitation"> | string | null
+  tokenHash?: Prisma.StringFilter<"RegistrationInvitation"> | string
+  expiresAt?: Prisma.DateTimeFilter<"RegistrationInvitation"> | Date | string
+  acceptedAt?: Prisma.DateTimeNullableFilter<"RegistrationInvitation"> | Date | string | null
+  acceptedById?: Prisma.StringNullableFilter<"RegistrationInvitation"> | string | null
+  createdById?: Prisma.StringFilter<"RegistrationInvitation"> | string
+  createdAt?: Prisma.DateTimeFilter<"RegistrationInvitation"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"RegistrationInvitation"> | Date | string
+}
+
 export type RegistrationInvitationCreateWithoutCreatedByInput = {
   id?: string
   email?: string | null
@@ -568,11 +709,13 @@ export type RegistrationInvitationCreateWithoutCreatedByInput = {
   acceptedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutInvitationsInput
   acceptedBy?: Prisma.UserCreateNestedOneWithoutInvitationsAcceptedInput
 }
 
 export type RegistrationInvitationUncheckedCreateWithoutCreatedByInput = {
   id?: string
+  hubId: string
   email?: string | null
   role: $Enums.UserRole
   employeeCode?: string | null
@@ -606,11 +749,13 @@ export type RegistrationInvitationCreateWithoutAcceptedByInput = {
   acceptedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutInvitationsInput
   createdBy: Prisma.UserCreateNestedOneWithoutInvitationsIssuedInput
 }
 
 export type RegistrationInvitationUncheckedCreateWithoutAcceptedByInput = {
   id?: string
+  hubId: string
   email?: string | null
   role: $Enums.UserRole
   employeeCode?: string | null
@@ -649,24 +794,6 @@ export type RegistrationInvitationUpdateManyWithWhereWithoutCreatedByInput = {
   data: Prisma.XOR<Prisma.RegistrationInvitationUpdateManyMutationInput, Prisma.RegistrationInvitationUncheckedUpdateManyWithoutCreatedByInput>
 }
 
-export type RegistrationInvitationScalarWhereInput = {
-  AND?: Prisma.RegistrationInvitationScalarWhereInput | Prisma.RegistrationInvitationScalarWhereInput[]
-  OR?: Prisma.RegistrationInvitationScalarWhereInput[]
-  NOT?: Prisma.RegistrationInvitationScalarWhereInput | Prisma.RegistrationInvitationScalarWhereInput[]
-  id?: Prisma.StringFilter<"RegistrationInvitation"> | string
-  email?: Prisma.StringNullableFilter<"RegistrationInvitation"> | string | null
-  role?: Prisma.EnumUserRoleFilter<"RegistrationInvitation"> | $Enums.UserRole
-  employeeCode?: Prisma.StringNullableFilter<"RegistrationInvitation"> | string | null
-  note?: Prisma.StringNullableFilter<"RegistrationInvitation"> | string | null
-  tokenHash?: Prisma.StringFilter<"RegistrationInvitation"> | string
-  expiresAt?: Prisma.DateTimeFilter<"RegistrationInvitation"> | Date | string
-  acceptedAt?: Prisma.DateTimeNullableFilter<"RegistrationInvitation"> | Date | string | null
-  acceptedById?: Prisma.StringNullableFilter<"RegistrationInvitation"> | string | null
-  createdById?: Prisma.StringFilter<"RegistrationInvitation"> | string
-  createdAt?: Prisma.DateTimeFilter<"RegistrationInvitation"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"RegistrationInvitation"> | Date | string
-}
-
 export type RegistrationInvitationUpsertWithWhereUniqueWithoutAcceptedByInput = {
   where: Prisma.RegistrationInvitationWhereUniqueInput
   update: Prisma.XOR<Prisma.RegistrationInvitationUpdateWithoutAcceptedByInput, Prisma.RegistrationInvitationUncheckedUpdateWithoutAcceptedByInput>
@@ -683,8 +810,69 @@ export type RegistrationInvitationUpdateManyWithWhereWithoutAcceptedByInput = {
   data: Prisma.XOR<Prisma.RegistrationInvitationUpdateManyMutationInput, Prisma.RegistrationInvitationUncheckedUpdateManyWithoutAcceptedByInput>
 }
 
+export type RegistrationInvitationCreateManyHubInput = {
+  id?: string
+  email?: string | null
+  role: $Enums.UserRole
+  employeeCode?: string | null
+  note?: string | null
+  tokenHash: string
+  expiresAt: Date | string
+  acceptedAt?: Date | string | null
+  acceptedById?: string | null
+  createdById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type RegistrationInvitationUpdateWithoutHubInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutInvitationsIssuedNestedInput
+  acceptedBy?: Prisma.UserUpdateOneWithoutInvitationsAcceptedNestedInput
+}
+
+export type RegistrationInvitationUncheckedUpdateWithoutHubInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type RegistrationInvitationUncheckedUpdateManyWithoutHubInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type RegistrationInvitationCreateManyCreatedByInput = {
   id?: string
+  hubId: string
   email?: string | null
   role: $Enums.UserRole
   employeeCode?: string | null
@@ -699,6 +887,7 @@ export type RegistrationInvitationCreateManyCreatedByInput = {
 
 export type RegistrationInvitationCreateManyAcceptedByInput = {
   id?: string
+  hubId: string
   email?: string | null
   role: $Enums.UserRole
   employeeCode?: string | null
@@ -722,11 +911,13 @@ export type RegistrationInvitationUpdateWithoutCreatedByInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutInvitationsNestedInput
   acceptedBy?: Prisma.UserUpdateOneWithoutInvitationsAcceptedNestedInput
 }
 
 export type RegistrationInvitationUncheckedUpdateWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -741,6 +932,7 @@ export type RegistrationInvitationUncheckedUpdateWithoutCreatedByInput = {
 
 export type RegistrationInvitationUncheckedUpdateManyWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -764,11 +956,13 @@ export type RegistrationInvitationUpdateWithoutAcceptedByInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutInvitationsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutInvitationsIssuedNestedInput
 }
 
 export type RegistrationInvitationUncheckedUpdateWithoutAcceptedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -783,6 +977,7 @@ export type RegistrationInvitationUncheckedUpdateWithoutAcceptedByInput = {
 
 export type RegistrationInvitationUncheckedUpdateManyWithoutAcceptedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   employeeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -799,6 +994,7 @@ export type RegistrationInvitationUncheckedUpdateManyWithoutAcceptedByInput = {
 
 export type RegistrationInvitationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  hubId?: boolean
   email?: boolean
   role?: boolean
   employeeCode?: boolean
@@ -810,12 +1006,14 @@ export type RegistrationInvitationSelect<ExtArgs extends runtime.Types.Extension
   createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  hub?: boolean | Prisma.HubDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   acceptedBy?: boolean | Prisma.RegistrationInvitation$acceptedByArgs<ExtArgs>
 }, ExtArgs["result"]["registrationInvitation"]>
 
 export type RegistrationInvitationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  hubId?: boolean
   email?: boolean
   role?: boolean
   employeeCode?: boolean
@@ -827,12 +1025,14 @@ export type RegistrationInvitationSelectCreateManyAndReturn<ExtArgs extends runt
   createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  hub?: boolean | Prisma.HubDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   acceptedBy?: boolean | Prisma.RegistrationInvitation$acceptedByArgs<ExtArgs>
 }, ExtArgs["result"]["registrationInvitation"]>
 
 export type RegistrationInvitationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  hubId?: boolean
   email?: boolean
   role?: boolean
   employeeCode?: boolean
@@ -844,12 +1044,14 @@ export type RegistrationInvitationSelectUpdateManyAndReturn<ExtArgs extends runt
   createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  hub?: boolean | Prisma.HubDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   acceptedBy?: boolean | Prisma.RegistrationInvitation$acceptedByArgs<ExtArgs>
 }, ExtArgs["result"]["registrationInvitation"]>
 
 export type RegistrationInvitationSelectScalar = {
   id?: boolean
+  hubId?: boolean
   email?: boolean
   role?: boolean
   employeeCode?: boolean
@@ -863,16 +1065,19 @@ export type RegistrationInvitationSelectScalar = {
   updatedAt?: boolean
 }
 
-export type RegistrationInvitationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "role" | "employeeCode" | "note" | "tokenHash" | "expiresAt" | "acceptedAt" | "acceptedById" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["registrationInvitation"]>
+export type RegistrationInvitationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "hubId" | "email" | "role" | "employeeCode" | "note" | "tokenHash" | "expiresAt" | "acceptedAt" | "acceptedById" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["registrationInvitation"]>
 export type RegistrationInvitationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  hub?: boolean | Prisma.HubDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   acceptedBy?: boolean | Prisma.RegistrationInvitation$acceptedByArgs<ExtArgs>
 }
 export type RegistrationInvitationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  hub?: boolean | Prisma.HubDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   acceptedBy?: boolean | Prisma.RegistrationInvitation$acceptedByArgs<ExtArgs>
 }
 export type RegistrationInvitationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  hub?: boolean | Prisma.HubDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   acceptedBy?: boolean | Prisma.RegistrationInvitation$acceptedByArgs<ExtArgs>
 }
@@ -880,11 +1085,13 @@ export type RegistrationInvitationIncludeUpdateManyAndReturn<ExtArgs extends run
 export type $RegistrationInvitationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "RegistrationInvitation"
   objects: {
+    hub: Prisma.$HubPayload<ExtArgs>
     createdBy: Prisma.$UserPayload<ExtArgs>
     acceptedBy: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    hubId: string
     email: string | null
     role: $Enums.UserRole
     employeeCode: string | null
@@ -1290,6 +1497,7 @@ readonly fields: RegistrationInvitationFieldRefs;
  */
 export interface Prisma__RegistrationInvitationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  hub<T extends Prisma.HubDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.HubDefaultArgs<ExtArgs>>): Prisma.Prisma__HubClient<runtime.Types.Result.GetResult<Prisma.$HubPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   acceptedBy<T extends Prisma.RegistrationInvitation$acceptedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RegistrationInvitation$acceptedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
@@ -1322,6 +1530,7 @@ export interface Prisma__RegistrationInvitationClient<T, Null = never, ExtArgs e
  */
 export interface RegistrationInvitationFieldRefs {
   readonly id: Prisma.FieldRef<"RegistrationInvitation", 'String'>
+  readonly hubId: Prisma.FieldRef<"RegistrationInvitation", 'String'>
   readonly email: Prisma.FieldRef<"RegistrationInvitation", 'String'>
   readonly role: Prisma.FieldRef<"RegistrationInvitation", 'UserRole'>
   readonly employeeCode: Prisma.FieldRef<"RegistrationInvitation", 'String'>

@@ -12,9 +12,10 @@ import { cn } from "@/src/components/uhms/cn";
 import { inputClass } from "@/src/components/uhms/primitives";
 import { prisma } from "@/src/lib/prisma";
 import { maskEmail } from "@/src/lib/registration";
+import { APP_NAME } from "@/src/lib/hubs";
 
 export const metadata: Metadata = {
-  title: "Verify your account · Uncommon Hub",
+  title: `Verify your account · ${APP_NAME}`,
 };
 
 const steps: AuthStep[] = [
@@ -64,7 +65,7 @@ export default async function VerifyEmailPage({
   return (
     <AuthShell
       title="Verify your account"
-      description="UHMS confirms every new student account before it can be used, so cohort data stays accurate."
+      description="Dev Assessment App confirms every new student account before it can be used, so cohort data stays accurate."
       steps={steps}
     >
       <div className="mb-7">

@@ -4,6 +4,7 @@ import { CurriculumType } from "@/src/generated/prisma/enums";
 import { z } from "zod";
 import { prisma } from "@/src/lib/prisma";
 import { requireCurriculumManager } from "@/src/lib/curriculum-access";
+import { activeHubFilter } from "@/src/lib/hub-access";
 
 const moduleSchema = z.object({
   number: z.number().int().min(1).max(100),
@@ -44,8 +45,8 @@ export async function POST(
 
   const { curriculumId } = await params;
   try {
-    const curriculum = await prisma.curriculum.findUnique({
-      where: { id: curriculumId },
+    const curriculum = await prisma.curriculum.findFirst({
+      where: { id: curriculumId, ...(await activeHubFilter(authorization.session)) },
       select: { id: true, type: true, isActive: true },
     });
     if (!curriculum || !curriculum.isActive) {

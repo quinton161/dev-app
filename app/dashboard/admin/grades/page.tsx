@@ -10,6 +10,7 @@ import {
 import { prisma } from "@/src/lib/prisma";
 import { requireRole } from "@/src/lib/authorization";
 import { institutionReportingRoles } from "@/src/lib/assignment-access";
+import { activeHubFilter } from "@/src/lib/hub-access";
 import {
   DataTable,
   EmptyState,
@@ -24,10 +25,13 @@ import {
 export const dynamic = "force-dynamic";
 
 export default async function AdminGradesPage() {
-  await requireRole(institutionReportingRoles);
+  const session = await requireRole(institutionReportingRoles);
+  const hubFilter = await activeHubFilter(session);
+  const assignmentHubFilter = { assignment: { cohort: hubFilter } };
 
   const [grades, gradedSubmissions, projectAssessments] = await Promise.all([
     prisma.grade.findMany({
+      where: { submission: assignmentHubFilter },
       orderBy: { gradedAt: "desc" },
       take: 100,
       include: {
@@ -53,13 +57,22 @@ export default async function AdminGradesPage() {
       },
     }),
     prisma.submission.findMany({
-      where: { grade: { isNot: null } },
+      where: {
+        grade: { isNot: null },
+        ...assignmentHubFilter,
+      },
       select: {
         studentId: true,
         grade: { select: { score: true, maxScore: true } },
       },
     }),
     prisma.projectAssessment.findMany({
+      where: {
+        OR: [
+          { cohort: hubFilter },
+          { student: { user: hubFilter } },
+        ],
+      },
       orderBy: { createdAt: "desc" },
       take: 25,
       include: {
@@ -107,7 +120,10 @@ export default async function AdminGradesPage() {
     strugglingIds.length === 0
       ? []
       : await prisma.student.findMany({
-          where: { id: { in: strugglingIds.map((entry) => entry.studentId) } },
+          where: {
+            id: { in: strugglingIds.map((entry) => entry.studentId) },
+            user: hubFilter,
+          },
           select: {
             id: true,
             studentCode: true,

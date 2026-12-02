@@ -12,6 +12,7 @@ import {
   storeStudentDocument,
 } from "@/src/lib/student-document-storage";
 import { recordAudit } from "@/src/lib/audit-log";
+import { activeHubId } from "@/src/lib/hub-access";
 
 export const dynamic = "force-dynamic";
 
@@ -30,6 +31,7 @@ export async function GET(
   const allowed = await canAccessStudentRecord(
     { id: session.user.id, role: session.user.role },
     studentId,
+    await activeHubId(session),
   );
 
   if (!allowed) {
@@ -92,6 +94,7 @@ export async function POST(
   const allowed = await canAccessStudentRecord(
     { id: session.user.id, role: session.user.role },
     studentId,
+    await activeHubId(session),
   );
 
   if (!allowed) {

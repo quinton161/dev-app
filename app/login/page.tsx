@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { HUB_COOKIE, findHub } from "@/src/lib/hubs";
+import { APP_NAME, HUB_COOKIE, findHub } from "@/src/lib/hubs";
 import { LoginForm } from "./login-form";
 
 export const metadata: Metadata = {
-  title: "Sign in · Uncommon Hub",
+  title: `Sign in · ${APP_NAME}`,
 };
 
 // The hub choice and the error banner come from the request, so render per

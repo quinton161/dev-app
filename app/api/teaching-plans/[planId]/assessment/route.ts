@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/src/lib/prisma";
 import { requireCurriculumManager } from "@/src/lib/curriculum-access";
+import { activeHubFilter } from "@/src/lib/hub-access";
 
 export async function POST(
   _request: Request,
@@ -24,8 +25,16 @@ export async function POST(
 
   const { planId } = await params;
   try {
-    const plan = await prisma.teachingPlan.findUnique({
-      where: { id: planId },
+    const plan = await prisma.teachingPlan.findFirst({
+      where: {
+        id: planId,
+        cohort: {
+          ...(await activeHubFilter(authorization.session)),
+          ...(authorization.session.user.role === "INSTRUCTOR"
+            ? { instructor: { userId: authorization.session.user.id } }
+            : {}),
+        },
+      },
       include: { items: { orderBy: { date: "asc" } } },
     });
 

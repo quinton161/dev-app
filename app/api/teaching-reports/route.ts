@@ -9,6 +9,7 @@ import {
   instructorProfileFor,
   isAcademicStaff,
 } from "@/src/lib/instructor-access";
+import { activeHubId, activeHubFilter } from "@/src/lib/hub-access";
 
 const reportSchema = z.object({
   cohortId: z.string().trim().min(1),
@@ -68,9 +69,11 @@ export async function GET(request: Request) {
       session.user.role === UserRole.INSTRUCTOR
         ? await instructorProfileFor(session.user.id)
         : null;
+    const hubFilter = await activeHubFilter(session);
 
     const reports = await prisma.teachingReport.findMany({
       where: {
+        cohort: hubFilter,
         ...(instructor ? { instructorId: instructor.id } : {}),
         ...(cohortId ? { cohortId } : {}),
       },
@@ -144,6 +147,7 @@ export async function POST(request: Request) {
       session.user.role,
       session.user.id,
       data.cohortId,
+      await activeHubId(session),
     );
     if (!allowed) {
       return NextResponse.json(

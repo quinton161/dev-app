@@ -3,6 +3,7 @@ import type { Prisma } from "@/src/generated/prisma/client";
 import { UserRole } from "@/src/generated/prisma/enums";
 import { prisma } from "@/src/lib/prisma";
 import { requireRole } from "@/src/lib/authorization";
+import { activeHubFilter } from "@/src/lib/hub-access";
 import {
   DashboardLoadingState,
   DashboardPageHeader,
@@ -71,6 +72,7 @@ async function CalendarContent({
 }) {
   const session = await requireRole(allowedRoles);
   const params = await searchParams;
+  const hubFilter = await activeHubFilter(session);
 
   const view: CalendarView =
     params.view === "day" || params.view === "month" ? params.view : "week";
@@ -94,15 +96,16 @@ async function CalendarContent({
   }
 
   // Cohort scope for the signed-in role.
-  let cohortScope: Prisma.CohortWhereInput = {};
+  let cohortScope: Prisma.CohortWhereInput = hubFilter;
   if (session.user.role === UserRole.STUDENT) {
     cohortScope = {
+      ...hubFilter,
       enrollments: {
         some: { status: "ACTIVE", student: { userId: session.user.id } },
       },
     };
   } else if (session.user.role === UserRole.INSTRUCTOR) {
-    cohortScope = { instructor: { userId: session.user.id } };
+    cohortScope = { ...hubFilter, instructor: { userId: session.user.id } };
   }
 
   const [cohorts, instructors, rawItems, account] = await Promise.all([
@@ -114,6 +117,7 @@ async function CalendarContent({
     session.user.role === UserRole.STUDENT
       ? Promise.resolve([])
       : prisma.instructor.findMany({
+          where: { user: hubFilter },
           orderBy: { user: { firstName: "asc" } },
           select: {
             id: true,
@@ -132,7 +136,7 @@ async function CalendarContent({
           ...(session.user.role === UserRole.STUDENT ||
           session.user.role === UserRole.INSTRUCTOR
             ? { cohort: cohortScope }
-            : {}),
+            : { cohort: cohortScope }),
           ...(params.instructorId ? { instructorId: params.instructorId } : {}),
         },
       },

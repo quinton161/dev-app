@@ -6,6 +6,7 @@ import {
   visibleCohortWhere,
 } from "@/src/lib/cohort-access";
 import { requireRole } from "@/src/lib/authorization";
+import { activeHubFilter } from "@/src/lib/hub-access";
 import CohortForm, { type InstructorOption } from "./cohort-form";
 import { DashboardPageHeader } from "../dashboard-foundations";
 import { EmptyState, PageFrame, StatusBadge } from "@/src/components/uhms/primitives";
@@ -27,9 +28,10 @@ export default async function CohortsPage() {
 async function CohortsContent() {
   const session = await requireRole(allowedRoles);
   const canManage = canManageCohorts(session.user.role);
+  const hubFilter = await activeHubFilter(session);
   const [cohorts, instructorRecords] = await Promise.all([
     prisma.cohort.findMany({
-      where: visibleCohortWhere(session),
+      where: await visibleCohortWhere(session),
       orderBy: [{ startDate: "desc" }, { name: "asc" }],
       select: {
         id: true,
@@ -50,7 +52,9 @@ async function CohortsContent() {
     }),
     canManage
       ? prisma.instructor.findMany({
-          where: { user: { isActive: true, role: UserRole.INSTRUCTOR } },
+          where: {
+            user: { ...hubFilter, isActive: true, role: UserRole.INSTRUCTOR },
+          },
           orderBy: [{ user: { lastName: "asc" } }, { employeeCode: "asc" }],
           select: {
             id: true,

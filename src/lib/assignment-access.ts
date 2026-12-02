@@ -34,19 +34,23 @@ export function canManageAssignments(role: UserRole) {
 export function visibleAssignmentWhere(
   role: UserRole,
   userId: string,
+  hubId?: string | null,
 ): Prisma.AssignmentWhereInput {
+  const hubFilter = hubId ? { hubId } : {};
+
   if (role === UserRole.INSTRUCTOR) {
-    return { cohort: { instructor: { userId } } };
+    return { cohort: { ...hubFilter, instructor: { userId } } };
   }
 
   if (role === UserRole.STUDENT) {
     return {
       status: "PUBLISHED",
       cohort: {
+        ...hubFilter,
         enrollments: { some: { status: "ACTIVE", student: { userId } } },
       },
     };
   }
 
-  return {};
+  return hubId ? { cohort: hubFilter } : {};
 }

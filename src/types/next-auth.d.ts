@@ -4,6 +4,7 @@ import type { UserRole } from "@/src/generated/prisma/enums";
 declare module "next-auth" {
   interface User {
     role: UserRole;
+    hubId: string;
     mustChangePassword: boolean;
   }
 
@@ -11,6 +12,7 @@ declare module "next-auth" {
     user: {
       id: string;
       role: UserRole;
+      hubId: string;
       mustChangePassword: boolean;
     } & DefaultSession["user"];
   }
@@ -20,6 +22,7 @@ declare module "next-auth/jwt" {
   interface JWT {
     id?: string;
     role?: UserRole;
+    hubId?: string;
     mustChangePassword?: boolean;
   }
 }

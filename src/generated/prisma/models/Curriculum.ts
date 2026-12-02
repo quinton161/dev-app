@@ -26,6 +26,7 @@ export type AggregateCurriculum = {
 
 export type CurriculumMinAggregateOutputType = {
   id: string | null
+  hubId: string | null
   code: string | null
   name: string | null
   type: $Enums.CurriculumType | null
@@ -38,6 +39,7 @@ export type CurriculumMinAggregateOutputType = {
 
 export type CurriculumMaxAggregateOutputType = {
   id: string | null
+  hubId: string | null
   code: string | null
   name: string | null
   type: $Enums.CurriculumType | null
@@ -50,6 +52,7 @@ export type CurriculumMaxAggregateOutputType = {
 
 export type CurriculumCountAggregateOutputType = {
   id: number
+  hubId: number
   code: number
   name: number
   type: number
@@ -64,6 +67,7 @@ export type CurriculumCountAggregateOutputType = {
 
 export type CurriculumMinAggregateInputType = {
   id?: true
+  hubId?: true
   code?: true
   name?: true
   type?: true
@@ -76,6 +80,7 @@ export type CurriculumMinAggregateInputType = {
 
 export type CurriculumMaxAggregateInputType = {
   id?: true
+  hubId?: true
   code?: true
   name?: true
   type?: true
@@ -88,6 +93,7 @@ export type CurriculumMaxAggregateInputType = {
 
 export type CurriculumCountAggregateInputType = {
   id?: true
+  hubId?: true
   code?: true
   name?: true
   type?: true
@@ -173,6 +179,7 @@ export type CurriculumGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 
 export type CurriculumGroupByOutputType = {
   id: string
+  hubId: string
   code: string
   name: string
   type: $Enums.CurriculumType
@@ -206,6 +213,7 @@ export type CurriculumWhereInput = {
   OR?: Prisma.CurriculumWhereInput[]
   NOT?: Prisma.CurriculumWhereInput | Prisma.CurriculumWhereInput[]
   id?: Prisma.StringFilter<"Curriculum"> | string
+  hubId?: Prisma.StringFilter<"Curriculum"> | string
   code?: Prisma.StringFilter<"Curriculum"> | string
   name?: Prisma.StringFilter<"Curriculum"> | string
   type?: Prisma.EnumCurriculumTypeFilter<"Curriculum"> | $Enums.CurriculumType
@@ -214,6 +222,7 @@ export type CurriculumWhereInput = {
   archivedAt?: Prisma.DateTimeNullableFilter<"Curriculum"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Curriculum"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Curriculum"> | Date | string
+  hub?: Prisma.XOR<Prisma.HubScalarRelationFilter, Prisma.HubWhereInput>
   modules?: Prisma.CurriculumModuleListRelationFilter
   students?: Prisma.StudentListRelationFilter
   documents?: Prisma.CurriculumDocumentListRelationFilter
@@ -224,6 +233,7 @@ export type CurriculumWhereInput = {
 
 export type CurriculumOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  hubId?: Prisma.SortOrder
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -232,6 +242,7 @@ export type CurriculumOrderByWithRelationInput = {
   archivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  hub?: Prisma.HubOrderByWithRelationInput
   modules?: Prisma.CurriculumModuleOrderByRelationAggregateInput
   students?: Prisma.StudentOrderByRelationAggregateInput
   documents?: Prisma.CurriculumDocumentOrderByRelationAggregateInput
@@ -246,6 +257,7 @@ export type CurriculumWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.CurriculumWhereInput | Prisma.CurriculumWhereInput[]
   OR?: Prisma.CurriculumWhereInput[]
   NOT?: Prisma.CurriculumWhereInput | Prisma.CurriculumWhereInput[]
+  hubId?: Prisma.StringFilter<"Curriculum"> | string
   name?: Prisma.StringFilter<"Curriculum"> | string
   type?: Prisma.EnumCurriculumTypeFilter<"Curriculum"> | $Enums.CurriculumType
   description?: Prisma.StringNullableFilter<"Curriculum"> | string | null
@@ -253,6 +265,7 @@ export type CurriculumWhereUniqueInput = Prisma.AtLeast<{
   archivedAt?: Prisma.DateTimeNullableFilter<"Curriculum"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Curriculum"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Curriculum"> | Date | string
+  hub?: Prisma.XOR<Prisma.HubScalarRelationFilter, Prisma.HubWhereInput>
   modules?: Prisma.CurriculumModuleListRelationFilter
   students?: Prisma.StudentListRelationFilter
   documents?: Prisma.CurriculumDocumentListRelationFilter
@@ -263,6 +276,7 @@ export type CurriculumWhereUniqueInput = Prisma.AtLeast<{
 
 export type CurriculumOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  hubId?: Prisma.SortOrder
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -281,6 +295,7 @@ export type CurriculumScalarWhereWithAggregatesInput = {
   OR?: Prisma.CurriculumScalarWhereWithAggregatesInput[]
   NOT?: Prisma.CurriculumScalarWhereWithAggregatesInput | Prisma.CurriculumScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Curriculum"> | string
+  hubId?: Prisma.StringWithAggregatesFilter<"Curriculum"> | string
   code?: Prisma.StringWithAggregatesFilter<"Curriculum"> | string
   name?: Prisma.StringWithAggregatesFilter<"Curriculum"> | string
   type?: Prisma.EnumCurriculumTypeWithAggregatesFilter<"Curriculum"> | $Enums.CurriculumType
@@ -301,6 +316,7 @@ export type CurriculumCreateInput = {
   archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutCurriculaInput
   modules?: Prisma.CurriculumModuleCreateNestedManyWithoutCurriculumInput
   students?: Prisma.StudentCreateNestedManyWithoutSpecialisationInput
   documents?: Prisma.CurriculumDocumentCreateNestedManyWithoutCurriculumInput
@@ -311,6 +327,7 @@ export type CurriculumCreateInput = {
 
 export type CurriculumUncheckedCreateInput = {
   id?: string
+  hubId: string
   code: string
   name: string
   type: $Enums.CurriculumType
@@ -337,6 +354,7 @@ export type CurriculumUpdateInput = {
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutCurriculaNestedInput
   modules?: Prisma.CurriculumModuleUpdateManyWithoutCurriculumNestedInput
   students?: Prisma.StudentUpdateManyWithoutSpecialisationNestedInput
   documents?: Prisma.CurriculumDocumentUpdateManyWithoutCurriculumNestedInput
@@ -347,6 +365,7 @@ export type CurriculumUpdateInput = {
 
 export type CurriculumUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCurriculumTypeFieldUpdateOperationsInput | $Enums.CurriculumType
@@ -365,6 +384,7 @@ export type CurriculumUncheckedUpdateInput = {
 
 export type CurriculumCreateManyInput = {
   id?: string
+  hubId: string
   code: string
   name: string
   type: $Enums.CurriculumType
@@ -389,6 +409,7 @@ export type CurriculumUpdateManyMutationInput = {
 
 export type CurriculumUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCurriculumTypeFieldUpdateOperationsInput | $Enums.CurriculumType
@@ -399,6 +420,16 @@ export type CurriculumUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type CurriculumListRelationFilter = {
+  every?: Prisma.CurriculumWhereInput
+  some?: Prisma.CurriculumWhereInput
+  none?: Prisma.CurriculumWhereInput
+}
+
+export type CurriculumOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
 export type CurriculumNullableScalarRelationFilter = {
   is?: Prisma.CurriculumWhereInput | null
   isNot?: Prisma.CurriculumWhereInput | null
@@ -406,6 +437,7 @@ export type CurriculumNullableScalarRelationFilter = {
 
 export type CurriculumCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  hubId?: Prisma.SortOrder
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -418,6 +450,7 @@ export type CurriculumCountOrderByAggregateInput = {
 
 export type CurriculumMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  hubId?: Prisma.SortOrder
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -430,6 +463,7 @@ export type CurriculumMaxOrderByAggregateInput = {
 
 export type CurriculumMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  hubId?: Prisma.SortOrder
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -443,6 +477,48 @@ export type CurriculumMinOrderByAggregateInput = {
 export type CurriculumScalarRelationFilter = {
   is?: Prisma.CurriculumWhereInput
   isNot?: Prisma.CurriculumWhereInput
+}
+
+export type CurriculumCreateNestedManyWithoutHubInput = {
+  create?: Prisma.XOR<Prisma.CurriculumCreateWithoutHubInput, Prisma.CurriculumUncheckedCreateWithoutHubInput> | Prisma.CurriculumCreateWithoutHubInput[] | Prisma.CurriculumUncheckedCreateWithoutHubInput[]
+  connectOrCreate?: Prisma.CurriculumCreateOrConnectWithoutHubInput | Prisma.CurriculumCreateOrConnectWithoutHubInput[]
+  createMany?: Prisma.CurriculumCreateManyHubInputEnvelope
+  connect?: Prisma.CurriculumWhereUniqueInput | Prisma.CurriculumWhereUniqueInput[]
+}
+
+export type CurriculumUncheckedCreateNestedManyWithoutHubInput = {
+  create?: Prisma.XOR<Prisma.CurriculumCreateWithoutHubInput, Prisma.CurriculumUncheckedCreateWithoutHubInput> | Prisma.CurriculumCreateWithoutHubInput[] | Prisma.CurriculumUncheckedCreateWithoutHubInput[]
+  connectOrCreate?: Prisma.CurriculumCreateOrConnectWithoutHubInput | Prisma.CurriculumCreateOrConnectWithoutHubInput[]
+  createMany?: Prisma.CurriculumCreateManyHubInputEnvelope
+  connect?: Prisma.CurriculumWhereUniqueInput | Prisma.CurriculumWhereUniqueInput[]
+}
+
+export type CurriculumUpdateManyWithoutHubNestedInput = {
+  create?: Prisma.XOR<Prisma.CurriculumCreateWithoutHubInput, Prisma.CurriculumUncheckedCreateWithoutHubInput> | Prisma.CurriculumCreateWithoutHubInput[] | Prisma.CurriculumUncheckedCreateWithoutHubInput[]
+  connectOrCreate?: Prisma.CurriculumCreateOrConnectWithoutHubInput | Prisma.CurriculumCreateOrConnectWithoutHubInput[]
+  upsert?: Prisma.CurriculumUpsertWithWhereUniqueWithoutHubInput | Prisma.CurriculumUpsertWithWhereUniqueWithoutHubInput[]
+  createMany?: Prisma.CurriculumCreateManyHubInputEnvelope
+  set?: Prisma.CurriculumWhereUniqueInput | Prisma.CurriculumWhereUniqueInput[]
+  disconnect?: Prisma.CurriculumWhereUniqueInput | Prisma.CurriculumWhereUniqueInput[]
+  delete?: Prisma.CurriculumWhereUniqueInput | Prisma.CurriculumWhereUniqueInput[]
+  connect?: Prisma.CurriculumWhereUniqueInput | Prisma.CurriculumWhereUniqueInput[]
+  update?: Prisma.CurriculumUpdateWithWhereUniqueWithoutHubInput | Prisma.CurriculumUpdateWithWhereUniqueWithoutHubInput[]
+  updateMany?: Prisma.CurriculumUpdateManyWithWhereWithoutHubInput | Prisma.CurriculumUpdateManyWithWhereWithoutHubInput[]
+  deleteMany?: Prisma.CurriculumScalarWhereInput | Prisma.CurriculumScalarWhereInput[]
+}
+
+export type CurriculumUncheckedUpdateManyWithoutHubNestedInput = {
+  create?: Prisma.XOR<Prisma.CurriculumCreateWithoutHubInput, Prisma.CurriculumUncheckedCreateWithoutHubInput> | Prisma.CurriculumCreateWithoutHubInput[] | Prisma.CurriculumUncheckedCreateWithoutHubInput[]
+  connectOrCreate?: Prisma.CurriculumCreateOrConnectWithoutHubInput | Prisma.CurriculumCreateOrConnectWithoutHubInput[]
+  upsert?: Prisma.CurriculumUpsertWithWhereUniqueWithoutHubInput | Prisma.CurriculumUpsertWithWhereUniqueWithoutHubInput[]
+  createMany?: Prisma.CurriculumCreateManyHubInputEnvelope
+  set?: Prisma.CurriculumWhereUniqueInput | Prisma.CurriculumWhereUniqueInput[]
+  disconnect?: Prisma.CurriculumWhereUniqueInput | Prisma.CurriculumWhereUniqueInput[]
+  delete?: Prisma.CurriculumWhereUniqueInput | Prisma.CurriculumWhereUniqueInput[]
+  connect?: Prisma.CurriculumWhereUniqueInput | Prisma.CurriculumWhereUniqueInput[]
+  update?: Prisma.CurriculumUpdateWithWhereUniqueWithoutHubInput | Prisma.CurriculumUpdateWithWhereUniqueWithoutHubInput[]
+  updateMany?: Prisma.CurriculumUpdateManyWithWhereWithoutHubInput | Prisma.CurriculumUpdateManyWithWhereWithoutHubInput[]
+  deleteMany?: Prisma.CurriculumScalarWhereInput | Prisma.CurriculumScalarWhereInput[]
 }
 
 export type CurriculumCreateNestedOneWithoutStudentsInput = {
@@ -543,7 +619,7 @@ export type CurriculumUpdateOneWithoutLessonPlansNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CurriculumUpdateToOneWithWhereWithoutLessonPlansInput, Prisma.CurriculumUpdateWithoutLessonPlansInput>, Prisma.CurriculumUncheckedUpdateWithoutLessonPlansInput>
 }
 
-export type CurriculumCreateWithoutStudentsInput = {
+export type CurriculumCreateWithoutHubInput = {
   id?: string
   code: string
   name: string
@@ -554,6 +630,85 @@ export type CurriculumCreateWithoutStudentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   modules?: Prisma.CurriculumModuleCreateNestedManyWithoutCurriculumInput
+  students?: Prisma.StudentCreateNestedManyWithoutSpecialisationInput
+  documents?: Prisma.CurriculumDocumentCreateNestedManyWithoutCurriculumInput
+  teachingPlans?: Prisma.TeachingPlanCreateNestedManyWithoutCurriculumInput
+  lessonPlans?: Prisma.LessonPlanUploadCreateNestedManyWithoutCurriculumInput
+  assignments?: Prisma.AssignmentCreateNestedManyWithoutCurriculumInput
+}
+
+export type CurriculumUncheckedCreateWithoutHubInput = {
+  id?: string
+  code: string
+  name: string
+  type: $Enums.CurriculumType
+  description?: string | null
+  isActive?: boolean
+  archivedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  modules?: Prisma.CurriculumModuleUncheckedCreateNestedManyWithoutCurriculumInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSpecialisationInput
+  documents?: Prisma.CurriculumDocumentUncheckedCreateNestedManyWithoutCurriculumInput
+  teachingPlans?: Prisma.TeachingPlanUncheckedCreateNestedManyWithoutCurriculumInput
+  lessonPlans?: Prisma.LessonPlanUploadUncheckedCreateNestedManyWithoutCurriculumInput
+  assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutCurriculumInput
+}
+
+export type CurriculumCreateOrConnectWithoutHubInput = {
+  where: Prisma.CurriculumWhereUniqueInput
+  create: Prisma.XOR<Prisma.CurriculumCreateWithoutHubInput, Prisma.CurriculumUncheckedCreateWithoutHubInput>
+}
+
+export type CurriculumCreateManyHubInputEnvelope = {
+  data: Prisma.CurriculumCreateManyHubInput | Prisma.CurriculumCreateManyHubInput[]
+  skipDuplicates?: boolean
+}
+
+export type CurriculumUpsertWithWhereUniqueWithoutHubInput = {
+  where: Prisma.CurriculumWhereUniqueInput
+  update: Prisma.XOR<Prisma.CurriculumUpdateWithoutHubInput, Prisma.CurriculumUncheckedUpdateWithoutHubInput>
+  create: Prisma.XOR<Prisma.CurriculumCreateWithoutHubInput, Prisma.CurriculumUncheckedCreateWithoutHubInput>
+}
+
+export type CurriculumUpdateWithWhereUniqueWithoutHubInput = {
+  where: Prisma.CurriculumWhereUniqueInput
+  data: Prisma.XOR<Prisma.CurriculumUpdateWithoutHubInput, Prisma.CurriculumUncheckedUpdateWithoutHubInput>
+}
+
+export type CurriculumUpdateManyWithWhereWithoutHubInput = {
+  where: Prisma.CurriculumScalarWhereInput
+  data: Prisma.XOR<Prisma.CurriculumUpdateManyMutationInput, Prisma.CurriculumUncheckedUpdateManyWithoutHubInput>
+}
+
+export type CurriculumScalarWhereInput = {
+  AND?: Prisma.CurriculumScalarWhereInput | Prisma.CurriculumScalarWhereInput[]
+  OR?: Prisma.CurriculumScalarWhereInput[]
+  NOT?: Prisma.CurriculumScalarWhereInput | Prisma.CurriculumScalarWhereInput[]
+  id?: Prisma.StringFilter<"Curriculum"> | string
+  hubId?: Prisma.StringFilter<"Curriculum"> | string
+  code?: Prisma.StringFilter<"Curriculum"> | string
+  name?: Prisma.StringFilter<"Curriculum"> | string
+  type?: Prisma.EnumCurriculumTypeFilter<"Curriculum"> | $Enums.CurriculumType
+  description?: Prisma.StringNullableFilter<"Curriculum"> | string | null
+  isActive?: Prisma.BoolFilter<"Curriculum"> | boolean
+  archivedAt?: Prisma.DateTimeNullableFilter<"Curriculum"> | Date | string | null
+  createdAt?: Prisma.DateTimeFilter<"Curriculum"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Curriculum"> | Date | string
+}
+
+export type CurriculumCreateWithoutStudentsInput = {
+  id?: string
+  code: string
+  name: string
+  type: $Enums.CurriculumType
+  description?: string | null
+  isActive?: boolean
+  archivedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutCurriculaInput
+  modules?: Prisma.CurriculumModuleCreateNestedManyWithoutCurriculumInput
   documents?: Prisma.CurriculumDocumentCreateNestedManyWithoutCurriculumInput
   teachingPlans?: Prisma.TeachingPlanCreateNestedManyWithoutCurriculumInput
   lessonPlans?: Prisma.LessonPlanUploadCreateNestedManyWithoutCurriculumInput
@@ -562,6 +717,7 @@ export type CurriculumCreateWithoutStudentsInput = {
 
 export type CurriculumUncheckedCreateWithoutStudentsInput = {
   id?: string
+  hubId: string
   code: string
   name: string
   type: $Enums.CurriculumType
@@ -603,6 +759,7 @@ export type CurriculumUpdateWithoutStudentsInput = {
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutCurriculaNestedInput
   modules?: Prisma.CurriculumModuleUpdateManyWithoutCurriculumNestedInput
   documents?: Prisma.CurriculumDocumentUpdateManyWithoutCurriculumNestedInput
   teachingPlans?: Prisma.TeachingPlanUpdateManyWithoutCurriculumNestedInput
@@ -612,6 +769,7 @@ export type CurriculumUpdateWithoutStudentsInput = {
 
 export type CurriculumUncheckedUpdateWithoutStudentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCurriculumTypeFieldUpdateOperationsInput | $Enums.CurriculumType
@@ -637,6 +795,7 @@ export type CurriculumCreateWithoutDocumentsInput = {
   archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutCurriculaInput
   modules?: Prisma.CurriculumModuleCreateNestedManyWithoutCurriculumInput
   students?: Prisma.StudentCreateNestedManyWithoutSpecialisationInput
   teachingPlans?: Prisma.TeachingPlanCreateNestedManyWithoutCurriculumInput
@@ -646,6 +805,7 @@ export type CurriculumCreateWithoutDocumentsInput = {
 
 export type CurriculumUncheckedCreateWithoutDocumentsInput = {
   id?: string
+  hubId: string
   code: string
   name: string
   type: $Enums.CurriculumType
@@ -687,6 +847,7 @@ export type CurriculumUpdateWithoutDocumentsInput = {
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutCurriculaNestedInput
   modules?: Prisma.CurriculumModuleUpdateManyWithoutCurriculumNestedInput
   students?: Prisma.StudentUpdateManyWithoutSpecialisationNestedInput
   teachingPlans?: Prisma.TeachingPlanUpdateManyWithoutCurriculumNestedInput
@@ -696,6 +857,7 @@ export type CurriculumUpdateWithoutDocumentsInput = {
 
 export type CurriculumUncheckedUpdateWithoutDocumentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCurriculumTypeFieldUpdateOperationsInput | $Enums.CurriculumType
@@ -721,6 +883,7 @@ export type CurriculumCreateWithoutModulesInput = {
   archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutCurriculaInput
   students?: Prisma.StudentCreateNestedManyWithoutSpecialisationInput
   documents?: Prisma.CurriculumDocumentCreateNestedManyWithoutCurriculumInput
   teachingPlans?: Prisma.TeachingPlanCreateNestedManyWithoutCurriculumInput
@@ -730,6 +893,7 @@ export type CurriculumCreateWithoutModulesInput = {
 
 export type CurriculumUncheckedCreateWithoutModulesInput = {
   id?: string
+  hubId: string
   code: string
   name: string
   type: $Enums.CurriculumType
@@ -771,6 +935,7 @@ export type CurriculumUpdateWithoutModulesInput = {
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutCurriculaNestedInput
   students?: Prisma.StudentUpdateManyWithoutSpecialisationNestedInput
   documents?: Prisma.CurriculumDocumentUpdateManyWithoutCurriculumNestedInput
   teachingPlans?: Prisma.TeachingPlanUpdateManyWithoutCurriculumNestedInput
@@ -780,6 +945,7 @@ export type CurriculumUpdateWithoutModulesInput = {
 
 export type CurriculumUncheckedUpdateWithoutModulesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCurriculumTypeFieldUpdateOperationsInput | $Enums.CurriculumType
@@ -805,6 +971,7 @@ export type CurriculumCreateWithoutTeachingPlansInput = {
   archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutCurriculaInput
   modules?: Prisma.CurriculumModuleCreateNestedManyWithoutCurriculumInput
   students?: Prisma.StudentCreateNestedManyWithoutSpecialisationInput
   documents?: Prisma.CurriculumDocumentCreateNestedManyWithoutCurriculumInput
@@ -814,6 +981,7 @@ export type CurriculumCreateWithoutTeachingPlansInput = {
 
 export type CurriculumUncheckedCreateWithoutTeachingPlansInput = {
   id?: string
+  hubId: string
   code: string
   name: string
   type: $Enums.CurriculumType
@@ -855,6 +1023,7 @@ export type CurriculumUpdateWithoutTeachingPlansInput = {
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutCurriculaNestedInput
   modules?: Prisma.CurriculumModuleUpdateManyWithoutCurriculumNestedInput
   students?: Prisma.StudentUpdateManyWithoutSpecialisationNestedInput
   documents?: Prisma.CurriculumDocumentUpdateManyWithoutCurriculumNestedInput
@@ -864,6 +1033,7 @@ export type CurriculumUpdateWithoutTeachingPlansInput = {
 
 export type CurriculumUncheckedUpdateWithoutTeachingPlansInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCurriculumTypeFieldUpdateOperationsInput | $Enums.CurriculumType
@@ -889,6 +1059,7 @@ export type CurriculumCreateWithoutAssignmentsInput = {
   archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutCurriculaInput
   modules?: Prisma.CurriculumModuleCreateNestedManyWithoutCurriculumInput
   students?: Prisma.StudentCreateNestedManyWithoutSpecialisationInput
   documents?: Prisma.CurriculumDocumentCreateNestedManyWithoutCurriculumInput
@@ -898,6 +1069,7 @@ export type CurriculumCreateWithoutAssignmentsInput = {
 
 export type CurriculumUncheckedCreateWithoutAssignmentsInput = {
   id?: string
+  hubId: string
   code: string
   name: string
   type: $Enums.CurriculumType
@@ -939,6 +1111,7 @@ export type CurriculumUpdateWithoutAssignmentsInput = {
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutCurriculaNestedInput
   modules?: Prisma.CurriculumModuleUpdateManyWithoutCurriculumNestedInput
   students?: Prisma.StudentUpdateManyWithoutSpecialisationNestedInput
   documents?: Prisma.CurriculumDocumentUpdateManyWithoutCurriculumNestedInput
@@ -948,6 +1121,7 @@ export type CurriculumUpdateWithoutAssignmentsInput = {
 
 export type CurriculumUncheckedUpdateWithoutAssignmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCurriculumTypeFieldUpdateOperationsInput | $Enums.CurriculumType
@@ -973,6 +1147,7 @@ export type CurriculumCreateWithoutLessonPlansInput = {
   archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutCurriculaInput
   modules?: Prisma.CurriculumModuleCreateNestedManyWithoutCurriculumInput
   students?: Prisma.StudentCreateNestedManyWithoutSpecialisationInput
   documents?: Prisma.CurriculumDocumentCreateNestedManyWithoutCurriculumInput
@@ -982,6 +1157,7 @@ export type CurriculumCreateWithoutLessonPlansInput = {
 
 export type CurriculumUncheckedCreateWithoutLessonPlansInput = {
   id?: string
+  hubId: string
   code: string
   name: string
   type: $Enums.CurriculumType
@@ -1023,6 +1199,7 @@ export type CurriculumUpdateWithoutLessonPlansInput = {
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutCurriculaNestedInput
   modules?: Prisma.CurriculumModuleUpdateManyWithoutCurriculumNestedInput
   students?: Prisma.StudentUpdateManyWithoutSpecialisationNestedInput
   documents?: Prisma.CurriculumDocumentUpdateManyWithoutCurriculumNestedInput
@@ -1032,6 +1209,7 @@ export type CurriculumUpdateWithoutLessonPlansInput = {
 
 export type CurriculumUncheckedUpdateWithoutLessonPlansInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCurriculumTypeFieldUpdateOperationsInput | $Enums.CurriculumType
@@ -1045,6 +1223,66 @@ export type CurriculumUncheckedUpdateWithoutLessonPlansInput = {
   documents?: Prisma.CurriculumDocumentUncheckedUpdateManyWithoutCurriculumNestedInput
   teachingPlans?: Prisma.TeachingPlanUncheckedUpdateManyWithoutCurriculumNestedInput
   assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutCurriculumNestedInput
+}
+
+export type CurriculumCreateManyHubInput = {
+  id?: string
+  code: string
+  name: string
+  type: $Enums.CurriculumType
+  description?: string | null
+  isActive?: boolean
+  archivedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type CurriculumUpdateWithoutHubInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumCurriculumTypeFieldUpdateOperationsInput | $Enums.CurriculumType
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  modules?: Prisma.CurriculumModuleUpdateManyWithoutCurriculumNestedInput
+  students?: Prisma.StudentUpdateManyWithoutSpecialisationNestedInput
+  documents?: Prisma.CurriculumDocumentUpdateManyWithoutCurriculumNestedInput
+  teachingPlans?: Prisma.TeachingPlanUpdateManyWithoutCurriculumNestedInput
+  lessonPlans?: Prisma.LessonPlanUploadUpdateManyWithoutCurriculumNestedInput
+  assignments?: Prisma.AssignmentUpdateManyWithoutCurriculumNestedInput
+}
+
+export type CurriculumUncheckedUpdateWithoutHubInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumCurriculumTypeFieldUpdateOperationsInput | $Enums.CurriculumType
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  modules?: Prisma.CurriculumModuleUncheckedUpdateManyWithoutCurriculumNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSpecialisationNestedInput
+  documents?: Prisma.CurriculumDocumentUncheckedUpdateManyWithoutCurriculumNestedInput
+  teachingPlans?: Prisma.TeachingPlanUncheckedUpdateManyWithoutCurriculumNestedInput
+  lessonPlans?: Prisma.LessonPlanUploadUncheckedUpdateManyWithoutCurriculumNestedInput
+  assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutCurriculumNestedInput
+}
+
+export type CurriculumUncheckedUpdateManyWithoutHubInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumCurriculumTypeFieldUpdateOperationsInput | $Enums.CurriculumType
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -1125,6 +1363,7 @@ export type CurriculumCountOutputTypeCountAssignmentsArgs<ExtArgs extends runtim
 
 export type CurriculumSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  hubId?: boolean
   code?: boolean
   name?: boolean
   type?: boolean
@@ -1133,6 +1372,7 @@ export type CurriculumSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   archivedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  hub?: boolean | Prisma.HubDefaultArgs<ExtArgs>
   modules?: boolean | Prisma.Curriculum$modulesArgs<ExtArgs>
   students?: boolean | Prisma.Curriculum$studentsArgs<ExtArgs>
   documents?: boolean | Prisma.Curriculum$documentsArgs<ExtArgs>
@@ -1144,6 +1384,7 @@ export type CurriculumSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
 
 export type CurriculumSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  hubId?: boolean
   code?: boolean
   name?: boolean
   type?: boolean
@@ -1152,10 +1393,12 @@ export type CurriculumSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   archivedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  hub?: boolean | Prisma.HubDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["curriculum"]>
 
 export type CurriculumSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  hubId?: boolean
   code?: boolean
   name?: boolean
   type?: boolean
@@ -1164,10 +1407,12 @@ export type CurriculumSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   archivedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  hub?: boolean | Prisma.HubDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["curriculum"]>
 
 export type CurriculumSelectScalar = {
   id?: boolean
+  hubId?: boolean
   code?: boolean
   name?: boolean
   type?: boolean
@@ -1178,8 +1423,9 @@ export type CurriculumSelectScalar = {
   updatedAt?: boolean
 }
 
-export type CurriculumOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "type" | "description" | "isActive" | "archivedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["curriculum"]>
+export type CurriculumOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "hubId" | "code" | "name" | "type" | "description" | "isActive" | "archivedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["curriculum"]>
 export type CurriculumInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  hub?: boolean | Prisma.HubDefaultArgs<ExtArgs>
   modules?: boolean | Prisma.Curriculum$modulesArgs<ExtArgs>
   students?: boolean | Prisma.Curriculum$studentsArgs<ExtArgs>
   documents?: boolean | Prisma.Curriculum$documentsArgs<ExtArgs>
@@ -1188,12 +1434,17 @@ export type CurriculumInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   assignments?: boolean | Prisma.Curriculum$assignmentsArgs<ExtArgs>
   _count?: boolean | Prisma.CurriculumCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type CurriculumIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type CurriculumIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type CurriculumIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  hub?: boolean | Prisma.HubDefaultArgs<ExtArgs>
+}
+export type CurriculumIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  hub?: boolean | Prisma.HubDefaultArgs<ExtArgs>
+}
 
 export type $CurriculumPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Curriculum"
   objects: {
+    hub: Prisma.$HubPayload<ExtArgs>
     modules: Prisma.$CurriculumModulePayload<ExtArgs>[]
     students: Prisma.$StudentPayload<ExtArgs>[]
     documents: Prisma.$CurriculumDocumentPayload<ExtArgs>[]
@@ -1203,6 +1454,7 @@ export type $CurriculumPayload<ExtArgs extends runtime.Types.Extensions.Internal
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    hubId: string
     code: string
     name: string
     type: $Enums.CurriculumType
@@ -1605,6 +1857,7 @@ readonly fields: CurriculumFieldRefs;
  */
 export interface Prisma__CurriculumClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  hub<T extends Prisma.HubDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.HubDefaultArgs<ExtArgs>>): Prisma.Prisma__HubClient<runtime.Types.Result.GetResult<Prisma.$HubPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   modules<T extends Prisma.Curriculum$modulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Curriculum$modulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CurriculumModulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   students<T extends Prisma.Curriculum$studentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Curriculum$studentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   documents<T extends Prisma.Curriculum$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Curriculum$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CurriculumDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1641,6 +1894,7 @@ export interface Prisma__CurriculumClient<T, Null = never, ExtArgs extends runti
  */
 export interface CurriculumFieldRefs {
   readonly id: Prisma.FieldRef<"Curriculum", 'String'>
+  readonly hubId: Prisma.FieldRef<"Curriculum", 'String'>
   readonly code: Prisma.FieldRef<"Curriculum", 'String'>
   readonly name: Prisma.FieldRef<"Curriculum", 'String'>
   readonly type: Prisma.FieldRef<"Curriculum", 'CurriculumType'>
@@ -1903,6 +2157,10 @@ export type CurriculumCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
    */
   data: Prisma.CurriculumCreateManyInput | Prisma.CurriculumCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CurriculumIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1973,6 +2231,10 @@ export type CurriculumUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
    * Limit how many Curricula to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CurriculumIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

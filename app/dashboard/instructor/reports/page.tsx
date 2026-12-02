@@ -1,6 +1,7 @@
 import { UserRole } from "@/src/generated/prisma/enums";
 import { prisma } from "@/src/lib/prisma";
 import { requireRole } from "@/src/lib/authorization";
+import { activeHubFilter } from "@/src/lib/hub-access";
 import {
   EmptyState,
   PageFrame,
@@ -14,6 +15,7 @@ export const dynamic = "force-dynamic";
 
 export default async function InstructorReportsPage() {
   const session = await requireRole([UserRole.INSTRUCTOR]);
+  const hubFilter = await activeHubFilter(session);
   const instructor = await prisma.instructor.findUnique({
     where: { userId: session.user.id },
     select: { id: true },
@@ -33,12 +35,12 @@ export default async function InstructorReportsPage() {
 
   const [cohorts, reports] = await Promise.all([
     prisma.cohort.findMany({
-      where: { instructorId: instructor.id },
+      where: { ...hubFilter, instructorId: instructor.id },
       orderBy: { name: "asc" },
       select: { id: true, name: true, code: true, status: true },
     }),
     prisma.teachingReport.findMany({
-      where: { instructorId: instructor.id },
+      where: { instructorId: instructor.id, cohort: hubFilter },
       orderBy: [{ reportDate: "desc" }],
       take: 30,
       include: { cohort: { select: { name: true, code: true } } },

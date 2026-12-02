@@ -6,6 +6,7 @@ import { requireCurriculumManager } from "@/src/lib/curriculum-access";
 import { topicDependencies } from "@/src/lib/curriculum-dependencies";
 import { recordAudit } from "@/src/lib/audit-log";
 import { notifyCurriculumUpdated } from "@/src/lib/notifications";
+import { activeHubFilter } from "@/src/lib/hub-access";
 
 const updateSchema = z
   .object({
@@ -69,7 +70,14 @@ export async function PATCH(
   const { curriculumId, moduleId, topicId } = await params;
   try {
     const existing = await prisma.curriculumTopic.findFirst({
-      where: { id: topicId, moduleId, module: { curriculumId } },
+      where: {
+        id: topicId,
+        moduleId,
+        module: {
+          curriculumId,
+          curriculum: await activeHubFilter(authorization.session),
+        },
+      },
       select: {
         id: true,
         number: true,
@@ -163,7 +171,14 @@ export async function DELETE(
   const { curriculumId, moduleId, topicId } = await params;
   try {
     const existing = await prisma.curriculumTopic.findFirst({
-      where: { id: topicId, moduleId, module: { curriculumId } },
+      where: {
+        id: topicId,
+        moduleId,
+        module: {
+          curriculumId,
+          curriculum: await activeHubFilter(authorization.session),
+        },
+      },
       select: { id: true, number: true, title: true },
     });
     if (!existing) {

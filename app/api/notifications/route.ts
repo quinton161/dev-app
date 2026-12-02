@@ -5,6 +5,7 @@ import { prisma } from "@/src/lib/prisma";
 import { UserRole } from "@/src/generated/prisma/enums";
 import { scopedCohortIds } from "@/src/lib/instructor-access";
 import { syncAcademicAlerts } from "@/src/lib/academic-alerts";
+import { activeHubId } from "@/src/lib/hub-access";
 import {
   markAllNotificationsRead,
   markNotificationRead,
@@ -42,9 +43,15 @@ export async function GET() {
       Date.now() - lastSync > ALERT_SYNC_INTERVAL_MS
     ) {
       lastAlertSync.set(session.user.id, Date.now());
-      const cohortIds = await scopedCohortIds(role, session.user.id);
+      const hubId = await activeHubId(session);
+      const cohortIds = await scopedCohortIds(
+        role,
+        session.user.id,
+        hubId,
+      );
       await syncAcademicAlerts({
         cohortIds,
+        hubId,
         alsoNotifyManagers:
           role === UserRole.ADMIN || role === UserRole.SUPER_ADMIN,
       });

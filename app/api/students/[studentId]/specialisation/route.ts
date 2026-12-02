@@ -4,6 +4,7 @@ import { CurriculumType } from "@/src/generated/prisma/enums";
 import { z } from "zod";
 import { prisma } from "@/src/lib/prisma";
 import { requireCurriculumManager } from "@/src/lib/curriculum-access";
+import { activeHubFilter } from "@/src/lib/hub-access";
 
 const assignmentSchema = z.object({
   specialisationId: z.string().trim().max(191).nullable(),
@@ -40,12 +41,25 @@ export async function PATCH(
   const { specialisationId } = validation.data;
 
   try {
+    const hubFilter = await activeHubFilter(authorization.session);
+    const student = await prisma.student.findFirst({
+      where: { id: studentId, user: hubFilter },
+      select: { id: true, user: { select: { hubId: true } } },
+    });
+    if (!student) {
+      return NextResponse.json(
+        { message: "Student not found." },
+        { status: 404 },
+      );
+    }
+
     if (specialisationId) {
       const specialisation = await prisma.curriculum.findFirst({
         where: {
           id: specialisationId,
           type: CurriculumType.SPECIALISATION,
           isActive: true,
+          hubId: student.user.hubId,
         },
         select: { id: true },
       });
@@ -58,7 +72,7 @@ export async function PATCH(
     }
 
     const updatedStudent = await prisma.student.update({
-      where: { id: studentId },
+      where: { id: student.id },
       data: { specialisationId },
       select: {
         id: true,

@@ -3,6 +3,7 @@ import { requireRole } from "@/src/lib/authorization";
 import { scopedCohortIds } from "@/src/lib/instructor-access";
 import { syncAcademicAlerts } from "@/src/lib/academic-alerts";
 import { notificationsForUser } from "@/src/lib/notifications";
+import { activeHubId } from "@/src/lib/hub-access";
 import { PageFrame, PageHeader } from "@/src/components/uhms/primitives";
 import NotificationCentre from "./notification-centre";
 
@@ -21,9 +22,11 @@ export default async function NotificationsPage() {
   const role = session.user.role;
 
   if (role !== UserRole.STUDENT) {
-    const cohortIds = await scopedCohortIds(role, session.user.id);
+    const hubId = await activeHubId(session);
+    const cohortIds = await scopedCohortIds(role, session.user.id, hubId);
     await syncAcademicAlerts({
       cohortIds,
+      hubId,
       alsoNotifyManagers:
         role === UserRole.ADMIN || role === UserRole.SUPER_ADMIN,
     });

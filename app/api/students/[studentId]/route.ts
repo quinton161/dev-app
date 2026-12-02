@@ -6,6 +6,7 @@ import { auth } from "../../../../auth";
 import { prisma } from "@/src/lib/prisma";
 import { canManageStudentAccounts } from "@/src/lib/student-access";
 import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
+import { activeHubFilter } from "@/src/lib/hub-access";
 
 const updateSchema = z
   .object({
@@ -68,10 +69,11 @@ export async function PATCH(
   const { studentId } = await params;
   const updates = validation.data;
   const canManage = canManageStudentAccounts(session.user.role);
+  const hubFilter = await activeHubFilter(session);
   const isOwnStudent =
     session.user.role === UserRole.STUDENT &&
     (await prisma.student.findFirst({
-      where: { id: studentId, userId: session.user.id },
+      where: { id: studentId, userId: session.user.id, user: hubFilter },
       select: { id: true },
     }));
 
@@ -93,8 +95,19 @@ export async function PATCH(
   }
 
   try {
+    const target = await prisma.student.findFirst({
+      where: { id: studentId, user: hubFilter },
+      select: { id: true },
+    });
+    if (!target) {
+      return NextResponse.json(
+        { message: "Student account not found." },
+        { status: 404 },
+      );
+    }
+
     const updated = await prisma.student.update({
-      where: { id: studentId },
+      where: { id: target.id },
       data: {
         ...(updates.studentCode !== undefined
           ? { studentCode: updates.studentCode }

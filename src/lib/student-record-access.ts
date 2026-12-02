@@ -25,11 +25,24 @@ export function hasAcademicWideStudentAccess(role: UserRole) {
  */
 export function instructorStudentWhere(
   userId: string,
+  hubId?: string | null,
 ): Prisma.StudentWhereInput {
   return {
     OR: [
-      { enrollments: { some: { cohort: { instructor: { userId } } } } },
-      { enrollments: { none: {} } },
+      {
+        enrollments: {
+          some: {
+            cohort: {
+              ...(hubId ? { hubId } : {}),
+              instructor: { userId },
+            },
+          },
+        },
+      },
+      {
+        enrollments: { none: {} },
+        ...(hubId ? { user: { hubId } } : {}),
+      },
     ],
   };
 }
@@ -37,12 +50,34 @@ export function instructorStudentWhere(
 /** The same rule, expressed for GitHub project submissions. */
 export function instructorProjectAssessmentWhere(
   userId: string,
+  hubId?: string | null,
 ): Prisma.ProjectAssessmentWhereInput {
   return {
     OR: [
-      { cohort: { instructor: { userId } } },
-      { student: { enrollments: { some: { cohort: { instructor: { userId } } } } } },
-      { student: { enrollments: { none: {} } } },
+      {
+        cohort: {
+          ...(hubId ? { hubId } : {}),
+          instructor: { userId },
+        },
+      },
+      {
+        student: {
+          enrollments: {
+            some: {
+              cohort: {
+                ...(hubId ? { hubId } : {}),
+                instructor: { userId },
+              },
+            },
+          },
+        },
+      },
+      {
+        student: {
+          enrollments: { none: {} },
+          ...(hubId ? { user: { hubId } } : {}),
+        },
+      },
     ],
   };
 }
@@ -61,17 +96,29 @@ export function canWriteStudentRecord(role: UserRole) {
  * always sees only their own record; an instructor only sees students enrolled
  * in a cohort they teach.
  */
-export async function canAccessStudentRecord(actor: RecordActor, studentId: string) {
+export async function canAccessStudentRecord(
+  actor: RecordActor,
+  studentId: string,
+  hubId?: string | null,
+) {
   if (actor.role === UserRole.STUDENT) {
     const own = await prisma.student.findFirst({
-      where: { id: studentId, userId: actor.id },
+      where: {
+        id: studentId,
+        userId: actor.id,
+        ...(hubId ? { user: { hubId } } : {}),
+      },
       select: { id: true },
     });
     return Boolean(own);
   }
 
   if (hasAcademicWideStudentAccess(actor.role)) {
-    return true;
+    const visible = await prisma.student.findFirst({
+      where: { id: studentId, ...(hubId ? { user: { hubId } } : {}) },
+      select: { id: true },
+    });
+    return Boolean(visible);
   }
 
   if (actor.role !== UserRole.INSTRUCTOR) {
@@ -79,7 +126,10 @@ export async function canAccessStudentRecord(actor: RecordActor, studentId: stri
   }
 
   const visible = await prisma.student.findFirst({
-    where: { id: studentId, ...instructorStudentWhere(actor.id) },
+    where: {
+      id: studentId,
+      ...instructorStudentWhere(actor.id, hubId),
+    },
     select: { id: true },
   });
 

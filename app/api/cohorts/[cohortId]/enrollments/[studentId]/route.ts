@@ -5,6 +5,7 @@ import { EnrollmentStatus } from "@/src/generated/prisma/enums";
 import { prisma } from "@/src/lib/prisma";
 import { canManageCohorts } from "@/src/lib/cohort-access";
 import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
+import { activeHubFilter } from "@/src/lib/hub-access";
 
 const statusSchema = z.object({
   status: z.enum([EnrollmentStatus.COMPLETED, EnrollmentStatus.WITHDRAWN]),
@@ -58,7 +59,13 @@ export async function PATCH(
 
   try {
     const result = await prisma.enrollment.updateMany({
-      where: { cohortId, studentId, status: "ACTIVE" },
+      where: {
+        cohortId,
+        studentId,
+        status: "ACTIVE",
+        cohort: await activeHubFilter(session),
+        student: { user: await activeHubFilter(session) },
+      },
       data: { status: validation.data.status },
     });
 

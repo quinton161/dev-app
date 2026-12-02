@@ -3,6 +3,7 @@ import bcrypt from "bcryptjs";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { UserRole } from "../src/generated/prisma/enums";
+import { DEFAULT_HUB_ID } from "../src/lib/hubs";
 
 const testAccountDefinitions = [
   {
@@ -114,6 +115,7 @@ async function seedTestAccounts(prisma: PrismaClient) {
 
     await prisma.user.create({
       data: {
+        hubId: DEFAULT_HUB_ID,
         firstName: account.firstName,
         lastName: account.lastName,
         email: account.email,
@@ -194,6 +196,7 @@ async function main() {
 
       await prisma.user.create({
         data: {
+          hubId: DEFAULT_HUB_ID,
           firstName: "System",
           lastName: "Administrator",
           email,

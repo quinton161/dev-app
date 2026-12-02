@@ -8,6 +8,7 @@ import {
   canWriteStudentRecord,
 } from "@/src/lib/student-record-access";
 import { recordAudit } from "@/src/lib/audit-log";
+import { activeHubId } from "@/src/lib/hub-access";
 
 const openSchema = z.object({
   reason: z.string().trim().min(5).max(2000),
@@ -44,6 +45,7 @@ export async function POST(
   const allowed = await canAccessStudentRecord(
     { id: session.user.id, role: session.user.role },
     studentId,
+    await activeHubId(session),
   );
 
   if (!allowed) {
@@ -138,6 +140,7 @@ export async function PATCH(
   const allowed = await canAccessStudentRecord(
     { id: session.user.id, role: session.user.role },
     studentId,
+    await activeHubId(session),
   );
 
   if (!allowed) {

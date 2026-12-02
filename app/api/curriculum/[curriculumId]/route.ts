@@ -7,6 +7,7 @@ import { requireCurriculumManager } from "@/src/lib/curriculum-access";
 import { curriculumDependencies } from "@/src/lib/curriculum-dependencies";
 import { recordAudit } from "@/src/lib/audit-log";
 import { notifyCurriculumUpdated } from "@/src/lib/notifications";
+import { activeHubFilter } from "@/src/lib/hub-access";
 
 const updateSchema = z
   .object({
@@ -65,12 +66,21 @@ export async function PATCH(
 
   const { curriculumId } = await params;
   try {
+    const hubFilter = await activeHubFilter(authorization.session);
+    const existing = await prisma.curriculum.findFirst({
+      where: { id: curriculumId, ...hubFilter },
+      select: { id: true, type: true },
+    });
+    if (!existing) {
+      return NextResponse.json(
+        { message: "Curriculum not found." },
+        { status: 404 },
+      );
+    }
+
     if (
       validation.data.isActive === false &&
-      (await prisma.curriculum.findUnique({
-        where: { id: curriculumId },
-        select: { type: true },
-      }))?.type === CurriculumType.CRASH_COURSE
+      existing.type === CurriculumType.CRASH_COURSE
     ) {
       return NextResponse.json(
         { message: "The shared Crash Course cannot be deactivated." },
@@ -188,8 +198,8 @@ export async function DELETE(
 
   const { curriculumId } = await params;
   try {
-    const curriculum = await prisma.curriculum.findUnique({
-      where: { id: curriculumId },
+    const curriculum = await prisma.curriculum.findFirst({
+      where: { id: curriculumId, ...(await activeHubFilter(authorization.session)) },
       select: { id: true, type: true },
     });
 

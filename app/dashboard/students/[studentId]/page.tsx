@@ -11,6 +11,7 @@ import { loadStudentAcademicRecord } from "@/src/lib/academic-records";
 import { PageFrame, StatusBadge, formatLabel } from "@/src/components/uhms/primitives";
 import StudentAccountControls from "../student-account-controls";
 import StudentFolder from "./student-folder";
+import { activeHubId } from "@/src/lib/hub-access";
 
 export const dynamic = "force-dynamic";
 
@@ -35,6 +36,7 @@ export default async function StudentFolderPage({
   const access = await canAccessStudentRecord(
     { id: session.user.id, role },
     studentId,
+    await activeHubId(session),
   );
 
   if (!access) {

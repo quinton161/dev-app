@@ -14,6 +14,7 @@ import {
 import { UserRole } from "@/src/generated/prisma/enums";
 import { prisma } from "@/src/lib/prisma";
 import { requireRole } from "@/src/lib/authorization";
+import { activeHubFilter } from "@/src/lib/hub-access";
 import {
   BarChart,
   buttonClass,
@@ -39,11 +40,13 @@ function startOfToday() {
 }
 
 export default async function AdminDashboardPage() {
-  await requireRole([
+  const session = await requireRole([
     UserRole.SUPER_ADMIN,
     UserRole.ADMIN,
     UserRole.ACADEMIC_COORDINATOR,
   ]);
+  const hubFilter = await activeHubFilter(session);
+  const cohortRelationFilter = { cohort: hubFilter };
 
   const today = startOfToday();
   const horizon = new Date(today);
@@ -64,22 +67,30 @@ export default async function AdminDashboardPage() {
     upcoming,
     cohorts,
   ] = await Promise.all([
-    prisma.student.count(),
-    prisma.instructor.count({ where: { user: { isActive: true } } }),
-    prisma.curriculum.count({ where: { isActive: true } }),
-    prisma.cohort.count({ where: { status: "ACTIVE" } }),
-    prisma.enrollment.count({ where: { status: "ACTIVE" } }),
-    prisma.assignment.count({ where: { status: "PUBLISHED" } }),
-    prisma.teachingPlan.count({ where: { status: "DRAFT" } }),
-    prisma.projectAssessment.count({ where: { status: { not: "REVIEWED" } } }),
+    prisma.student.count({ where: { user: hubFilter } }),
+    prisma.instructor.count({ where: { user: { ...hubFilter, isActive: true } } }),
+    prisma.curriculum.count({ where: { ...hubFilter, isActive: true } }),
+    prisma.cohort.count({ where: { ...hubFilter, status: "ACTIVE" } }),
+    prisma.enrollment.count({ where: { ...cohortRelationFilter, status: "ACTIVE" } }),
+    prisma.assignment.count({ where: { ...cohortRelationFilter, status: "PUBLISHED" } }),
+    prisma.teachingPlan.count({ where: { ...cohortRelationFilter, status: "DRAFT" } }),
+    prisma.projectAssessment.count({
+      where: {
+        status: { not: "REVIEWED" },
+        student: { user: hubFilter },
+      },
+    }),
     prisma.grade.findMany({
-      where: { gradedAt: { gte: eightWeeksAgo } },
+      where: {
+        gradedAt: { gte: eightWeeksAgo },
+        submission: { assignment: cohortRelationFilter },
+      },
       select: { score: true, maxScore: true, gradedAt: true },
     }),
     prisma.teachingPlanItem.findMany({
       where: {
         date: { gte: today, lte: horizon },
-        plan: { status: "APPROVED" },
+        plan: { status: "APPROVED", ...cohortRelationFilter },
       },
       orderBy: { date: "asc" },
       take: 8,
@@ -94,6 +105,7 @@ export default async function AdminDashboardPage() {
       },
     }),
     prisma.cohort.findMany({
+      where: hubFilter,
       orderBy: [{ status: "asc" }, { startDate: "desc" }],
       take: 6,
       include: {
@@ -153,7 +165,7 @@ export default async function AdminDashboardPage() {
       <PageHeader
         eyebrow="Institution overview"
         title="Administration"
-        description="Live academic operations across every cohort, curriculum track and assessment in Uncommon Hub."
+        description="Live academic operations across every hub, cohort, curriculum track and assessment."
         actions={
           <>
             <Link

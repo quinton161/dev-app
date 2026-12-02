@@ -8,6 +8,7 @@ import {
   canManageCohorts,
   visibleCohortWhere,
 } from "@/src/lib/cohort-access";
+import { activeHubId, activeHubFilter } from "@/src/lib/hub-access";
 import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
 
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
@@ -89,11 +90,19 @@ export async function PATCH(
     validation.data;
 
   try {
+    const hubId = await activeHubId(session);
+    if (!hubId) {
+      return NextResponse.json(
+        { message: "Choose a hub before editing a cohort." },
+        { status: 400 },
+      );
+    }
+
     if (instructorId) {
       const instructor = await prisma.instructor.findFirst({
         where: {
           id: instructorId,
-          user: { isActive: true, role: UserRole.INSTRUCTOR },
+          user: { isActive: true, role: UserRole.INSTRUCTOR, hubId },
         },
         select: { id: true },
       });
@@ -107,7 +116,7 @@ export async function PATCH(
     }
 
     const result = await prisma.cohort.updateMany({
-      where: { id: cohortId },
+      where: { id: cohortId, ...(await activeHubFilter(session)) },
       data: {
         name,
         code,
@@ -166,7 +175,7 @@ export async function GET(
     const cohort = await prisma.cohort.findFirst({
       where: {
         id: cohortId,
-        ...visibleCohortWhere(session),
+        ...(await visibleCohortWhere(session)),
       },
       select: {
         id: true,

@@ -26,6 +26,7 @@ export type AggregateCohort = {
 
 export type CohortMinAggregateOutputType = {
   id: string | null
+  hubId: string | null
   name: string | null
   code: string | null
   startDate: Date | null
@@ -39,6 +40,7 @@ export type CohortMinAggregateOutputType = {
 
 export type CohortMaxAggregateOutputType = {
   id: string | null
+  hubId: string | null
   name: string | null
   code: string | null
   startDate: Date | null
@@ -52,6 +54,7 @@ export type CohortMaxAggregateOutputType = {
 
 export type CohortCountAggregateOutputType = {
   id: number
+  hubId: number
   name: number
   code: number
   startDate: number
@@ -67,6 +70,7 @@ export type CohortCountAggregateOutputType = {
 
 export type CohortMinAggregateInputType = {
   id?: true
+  hubId?: true
   name?: true
   code?: true
   startDate?: true
@@ -80,6 +84,7 @@ export type CohortMinAggregateInputType = {
 
 export type CohortMaxAggregateInputType = {
   id?: true
+  hubId?: true
   name?: true
   code?: true
   startDate?: true
@@ -93,6 +98,7 @@ export type CohortMaxAggregateInputType = {
 
 export type CohortCountAggregateInputType = {
   id?: true
+  hubId?: true
   name?: true
   code?: true
   startDate?: true
@@ -179,6 +185,7 @@ export type CohortGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 
 export type CohortGroupByOutputType = {
   id: string
+  hubId: string
   name: string
   code: string
   startDate: Date
@@ -213,6 +220,7 @@ export type CohortWhereInput = {
   OR?: Prisma.CohortWhereInput[]
   NOT?: Prisma.CohortWhereInput | Prisma.CohortWhereInput[]
   id?: Prisma.StringFilter<"Cohort"> | string
+  hubId?: Prisma.StringFilter<"Cohort"> | string
   name?: Prisma.StringFilter<"Cohort"> | string
   code?: Prisma.StringFilter<"Cohort"> | string
   startDate?: Prisma.DateTimeFilter<"Cohort"> | Date | string
@@ -222,6 +230,7 @@ export type CohortWhereInput = {
   instructorId?: Prisma.StringNullableFilter<"Cohort"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Cohort"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Cohort"> | Date | string
+  hub?: Prisma.XOR<Prisma.HubScalarRelationFilter, Prisma.HubWhereInput>
   instructor?: Prisma.XOR<Prisma.InstructorNullableScalarRelationFilter, Prisma.InstructorWhereInput> | null
   enrollments?: Prisma.EnrollmentListRelationFilter
   teachingPlans?: Prisma.TeachingPlanListRelationFilter
@@ -233,6 +242,7 @@ export type CohortWhereInput = {
 
 export type CohortOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  hubId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
@@ -242,6 +252,7 @@ export type CohortOrderByWithRelationInput = {
   instructorId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  hub?: Prisma.HubOrderByWithRelationInput
   instructor?: Prisma.InstructorOrderByWithRelationInput
   enrollments?: Prisma.EnrollmentOrderByRelationAggregateInput
   teachingPlans?: Prisma.TeachingPlanOrderByRelationAggregateInput
@@ -257,6 +268,7 @@ export type CohortWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.CohortWhereInput | Prisma.CohortWhereInput[]
   OR?: Prisma.CohortWhereInput[]
   NOT?: Prisma.CohortWhereInput | Prisma.CohortWhereInput[]
+  hubId?: Prisma.StringFilter<"Cohort"> | string
   name?: Prisma.StringFilter<"Cohort"> | string
   startDate?: Prisma.DateTimeFilter<"Cohort"> | Date | string
   endDate?: Prisma.DateTimeNullableFilter<"Cohort"> | Date | string | null
@@ -265,6 +277,7 @@ export type CohortWhereUniqueInput = Prisma.AtLeast<{
   instructorId?: Prisma.StringNullableFilter<"Cohort"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Cohort"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Cohort"> | Date | string
+  hub?: Prisma.XOR<Prisma.HubScalarRelationFilter, Prisma.HubWhereInput>
   instructor?: Prisma.XOR<Prisma.InstructorNullableScalarRelationFilter, Prisma.InstructorWhereInput> | null
   enrollments?: Prisma.EnrollmentListRelationFilter
   teachingPlans?: Prisma.TeachingPlanListRelationFilter
@@ -276,6 +289,7 @@ export type CohortWhereUniqueInput = Prisma.AtLeast<{
 
 export type CohortOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  hubId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
@@ -295,6 +309,7 @@ export type CohortScalarWhereWithAggregatesInput = {
   OR?: Prisma.CohortScalarWhereWithAggregatesInput[]
   NOT?: Prisma.CohortScalarWhereWithAggregatesInput | Prisma.CohortScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Cohort"> | string
+  hubId?: Prisma.StringWithAggregatesFilter<"Cohort"> | string
   name?: Prisma.StringWithAggregatesFilter<"Cohort"> | string
   code?: Prisma.StringWithAggregatesFilter<"Cohort"> | string
   startDate?: Prisma.DateTimeWithAggregatesFilter<"Cohort"> | Date | string
@@ -316,6 +331,7 @@ export type CohortCreateInput = {
   timeZone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutCohortsInput
   instructor?: Prisma.InstructorCreateNestedOneWithoutCohortsInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutCohortInput
   teachingPlans?: Prisma.TeachingPlanCreateNestedManyWithoutCohortInput
@@ -327,6 +343,7 @@ export type CohortCreateInput = {
 
 export type CohortUncheckedCreateInput = {
   id?: string
+  hubId: string
   name: string
   code: string
   startDate: Date | string
@@ -354,6 +371,7 @@ export type CohortUpdateInput = {
   timeZone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutCohortsNestedInput
   instructor?: Prisma.InstructorUpdateOneWithoutCohortsNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutCohortNestedInput
   teachingPlans?: Prisma.TeachingPlanUpdateManyWithoutCohortNestedInput
@@ -365,6 +383,7 @@ export type CohortUpdateInput = {
 
 export type CohortUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -384,6 +403,7 @@ export type CohortUncheckedUpdateInput = {
 
 export type CohortCreateManyInput = {
   id?: string
+  hubId: string
   name: string
   code: string
   startDate: Date | string
@@ -409,6 +429,7 @@ export type CohortUpdateManyMutationInput = {
 
 export type CohortUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -432,6 +453,7 @@ export type CohortOrderByRelationAggregateInput = {
 
 export type CohortCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  hubId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
@@ -445,6 +467,7 @@ export type CohortCountOrderByAggregateInput = {
 
 export type CohortMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  hubId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
@@ -458,6 +481,7 @@ export type CohortMaxOrderByAggregateInput = {
 
 export type CohortMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  hubId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
@@ -477,6 +501,48 @@ export type CohortScalarRelationFilter = {
 export type CohortNullableScalarRelationFilter = {
   is?: Prisma.CohortWhereInput | null
   isNot?: Prisma.CohortWhereInput | null
+}
+
+export type CohortCreateNestedManyWithoutHubInput = {
+  create?: Prisma.XOR<Prisma.CohortCreateWithoutHubInput, Prisma.CohortUncheckedCreateWithoutHubInput> | Prisma.CohortCreateWithoutHubInput[] | Prisma.CohortUncheckedCreateWithoutHubInput[]
+  connectOrCreate?: Prisma.CohortCreateOrConnectWithoutHubInput | Prisma.CohortCreateOrConnectWithoutHubInput[]
+  createMany?: Prisma.CohortCreateManyHubInputEnvelope
+  connect?: Prisma.CohortWhereUniqueInput | Prisma.CohortWhereUniqueInput[]
+}
+
+export type CohortUncheckedCreateNestedManyWithoutHubInput = {
+  create?: Prisma.XOR<Prisma.CohortCreateWithoutHubInput, Prisma.CohortUncheckedCreateWithoutHubInput> | Prisma.CohortCreateWithoutHubInput[] | Prisma.CohortUncheckedCreateWithoutHubInput[]
+  connectOrCreate?: Prisma.CohortCreateOrConnectWithoutHubInput | Prisma.CohortCreateOrConnectWithoutHubInput[]
+  createMany?: Prisma.CohortCreateManyHubInputEnvelope
+  connect?: Prisma.CohortWhereUniqueInput | Prisma.CohortWhereUniqueInput[]
+}
+
+export type CohortUpdateManyWithoutHubNestedInput = {
+  create?: Prisma.XOR<Prisma.CohortCreateWithoutHubInput, Prisma.CohortUncheckedCreateWithoutHubInput> | Prisma.CohortCreateWithoutHubInput[] | Prisma.CohortUncheckedCreateWithoutHubInput[]
+  connectOrCreate?: Prisma.CohortCreateOrConnectWithoutHubInput | Prisma.CohortCreateOrConnectWithoutHubInput[]
+  upsert?: Prisma.CohortUpsertWithWhereUniqueWithoutHubInput | Prisma.CohortUpsertWithWhereUniqueWithoutHubInput[]
+  createMany?: Prisma.CohortCreateManyHubInputEnvelope
+  set?: Prisma.CohortWhereUniqueInput | Prisma.CohortWhereUniqueInput[]
+  disconnect?: Prisma.CohortWhereUniqueInput | Prisma.CohortWhereUniqueInput[]
+  delete?: Prisma.CohortWhereUniqueInput | Prisma.CohortWhereUniqueInput[]
+  connect?: Prisma.CohortWhereUniqueInput | Prisma.CohortWhereUniqueInput[]
+  update?: Prisma.CohortUpdateWithWhereUniqueWithoutHubInput | Prisma.CohortUpdateWithWhereUniqueWithoutHubInput[]
+  updateMany?: Prisma.CohortUpdateManyWithWhereWithoutHubInput | Prisma.CohortUpdateManyWithWhereWithoutHubInput[]
+  deleteMany?: Prisma.CohortScalarWhereInput | Prisma.CohortScalarWhereInput[]
+}
+
+export type CohortUncheckedUpdateManyWithoutHubNestedInput = {
+  create?: Prisma.XOR<Prisma.CohortCreateWithoutHubInput, Prisma.CohortUncheckedCreateWithoutHubInput> | Prisma.CohortCreateWithoutHubInput[] | Prisma.CohortUncheckedCreateWithoutHubInput[]
+  connectOrCreate?: Prisma.CohortCreateOrConnectWithoutHubInput | Prisma.CohortCreateOrConnectWithoutHubInput[]
+  upsert?: Prisma.CohortUpsertWithWhereUniqueWithoutHubInput | Prisma.CohortUpsertWithWhereUniqueWithoutHubInput[]
+  createMany?: Prisma.CohortCreateManyHubInputEnvelope
+  set?: Prisma.CohortWhereUniqueInput | Prisma.CohortWhereUniqueInput[]
+  disconnect?: Prisma.CohortWhereUniqueInput | Prisma.CohortWhereUniqueInput[]
+  delete?: Prisma.CohortWhereUniqueInput | Prisma.CohortWhereUniqueInput[]
+  connect?: Prisma.CohortWhereUniqueInput | Prisma.CohortWhereUniqueInput[]
+  update?: Prisma.CohortUpdateWithWhereUniqueWithoutHubInput | Prisma.CohortUpdateWithWhereUniqueWithoutHubInput[]
+  updateMany?: Prisma.CohortUpdateManyWithWhereWithoutHubInput | Prisma.CohortUpdateManyWithWhereWithoutHubInput[]
+  deleteMany?: Prisma.CohortScalarWhereInput | Prisma.CohortScalarWhereInput[]
 }
 
 export type CohortCreateNestedManyWithoutInstructorInput = {
@@ -613,6 +679,87 @@ export type CohortUpdateOneWithoutLessonPlansNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CohortUpdateToOneWithWhereWithoutLessonPlansInput, Prisma.CohortUpdateWithoutLessonPlansInput>, Prisma.CohortUncheckedUpdateWithoutLessonPlansInput>
 }
 
+export type CohortCreateWithoutHubInput = {
+  id?: string
+  name: string
+  code: string
+  startDate: Date | string
+  endDate?: Date | string | null
+  status?: $Enums.CohortStatus
+  timeZone?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instructor?: Prisma.InstructorCreateNestedOneWithoutCohortsInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutCohortInput
+  teachingPlans?: Prisma.TeachingPlanCreateNestedManyWithoutCohortInput
+  projectAssessments?: Prisma.ProjectAssessmentCreateNestedManyWithoutCohortInput
+  assignments?: Prisma.AssignmentCreateNestedManyWithoutCohortInput
+  teachingReports?: Prisma.TeachingReportCreateNestedManyWithoutCohortInput
+  lessonPlans?: Prisma.LessonPlanUploadCreateNestedManyWithoutCohortInput
+}
+
+export type CohortUncheckedCreateWithoutHubInput = {
+  id?: string
+  name: string
+  code: string
+  startDate: Date | string
+  endDate?: Date | string | null
+  status?: $Enums.CohortStatus
+  timeZone?: string
+  instructorId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCohortInput
+  teachingPlans?: Prisma.TeachingPlanUncheckedCreateNestedManyWithoutCohortInput
+  projectAssessments?: Prisma.ProjectAssessmentUncheckedCreateNestedManyWithoutCohortInput
+  assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutCohortInput
+  teachingReports?: Prisma.TeachingReportUncheckedCreateNestedManyWithoutCohortInput
+  lessonPlans?: Prisma.LessonPlanUploadUncheckedCreateNestedManyWithoutCohortInput
+}
+
+export type CohortCreateOrConnectWithoutHubInput = {
+  where: Prisma.CohortWhereUniqueInput
+  create: Prisma.XOR<Prisma.CohortCreateWithoutHubInput, Prisma.CohortUncheckedCreateWithoutHubInput>
+}
+
+export type CohortCreateManyHubInputEnvelope = {
+  data: Prisma.CohortCreateManyHubInput | Prisma.CohortCreateManyHubInput[]
+  skipDuplicates?: boolean
+}
+
+export type CohortUpsertWithWhereUniqueWithoutHubInput = {
+  where: Prisma.CohortWhereUniqueInput
+  update: Prisma.XOR<Prisma.CohortUpdateWithoutHubInput, Prisma.CohortUncheckedUpdateWithoutHubInput>
+  create: Prisma.XOR<Prisma.CohortCreateWithoutHubInput, Prisma.CohortUncheckedCreateWithoutHubInput>
+}
+
+export type CohortUpdateWithWhereUniqueWithoutHubInput = {
+  where: Prisma.CohortWhereUniqueInput
+  data: Prisma.XOR<Prisma.CohortUpdateWithoutHubInput, Prisma.CohortUncheckedUpdateWithoutHubInput>
+}
+
+export type CohortUpdateManyWithWhereWithoutHubInput = {
+  where: Prisma.CohortScalarWhereInput
+  data: Prisma.XOR<Prisma.CohortUpdateManyMutationInput, Prisma.CohortUncheckedUpdateManyWithoutHubInput>
+}
+
+export type CohortScalarWhereInput = {
+  AND?: Prisma.CohortScalarWhereInput | Prisma.CohortScalarWhereInput[]
+  OR?: Prisma.CohortScalarWhereInput[]
+  NOT?: Prisma.CohortScalarWhereInput | Prisma.CohortScalarWhereInput[]
+  id?: Prisma.StringFilter<"Cohort"> | string
+  hubId?: Prisma.StringFilter<"Cohort"> | string
+  name?: Prisma.StringFilter<"Cohort"> | string
+  code?: Prisma.StringFilter<"Cohort"> | string
+  startDate?: Prisma.DateTimeFilter<"Cohort"> | Date | string
+  endDate?: Prisma.DateTimeNullableFilter<"Cohort"> | Date | string | null
+  status?: Prisma.EnumCohortStatusFilter<"Cohort"> | $Enums.CohortStatus
+  timeZone?: Prisma.StringFilter<"Cohort"> | string
+  instructorId?: Prisma.StringNullableFilter<"Cohort"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"Cohort"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Cohort"> | Date | string
+}
+
 export type CohortCreateWithoutInstructorInput = {
   id?: string
   name: string
@@ -623,6 +770,7 @@ export type CohortCreateWithoutInstructorInput = {
   timeZone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutCohortsInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutCohortInput
   teachingPlans?: Prisma.TeachingPlanCreateNestedManyWithoutCohortInput
   projectAssessments?: Prisma.ProjectAssessmentCreateNestedManyWithoutCohortInput
@@ -633,6 +781,7 @@ export type CohortCreateWithoutInstructorInput = {
 
 export type CohortUncheckedCreateWithoutInstructorInput = {
   id?: string
+  hubId: string
   name: string
   code: string
   startDate: Date | string
@@ -675,22 +824,6 @@ export type CohortUpdateManyWithWhereWithoutInstructorInput = {
   data: Prisma.XOR<Prisma.CohortUpdateManyMutationInput, Prisma.CohortUncheckedUpdateManyWithoutInstructorInput>
 }
 
-export type CohortScalarWhereInput = {
-  AND?: Prisma.CohortScalarWhereInput | Prisma.CohortScalarWhereInput[]
-  OR?: Prisma.CohortScalarWhereInput[]
-  NOT?: Prisma.CohortScalarWhereInput | Prisma.CohortScalarWhereInput[]
-  id?: Prisma.StringFilter<"Cohort"> | string
-  name?: Prisma.StringFilter<"Cohort"> | string
-  code?: Prisma.StringFilter<"Cohort"> | string
-  startDate?: Prisma.DateTimeFilter<"Cohort"> | Date | string
-  endDate?: Prisma.DateTimeNullableFilter<"Cohort"> | Date | string | null
-  status?: Prisma.EnumCohortStatusFilter<"Cohort"> | $Enums.CohortStatus
-  timeZone?: Prisma.StringFilter<"Cohort"> | string
-  instructorId?: Prisma.StringNullableFilter<"Cohort"> | string | null
-  createdAt?: Prisma.DateTimeFilter<"Cohort"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Cohort"> | Date | string
-}
-
 export type CohortCreateWithoutEnrollmentsInput = {
   id?: string
   name: string
@@ -701,6 +834,7 @@ export type CohortCreateWithoutEnrollmentsInput = {
   timeZone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutCohortsInput
   instructor?: Prisma.InstructorCreateNestedOneWithoutCohortsInput
   teachingPlans?: Prisma.TeachingPlanCreateNestedManyWithoutCohortInput
   projectAssessments?: Prisma.ProjectAssessmentCreateNestedManyWithoutCohortInput
@@ -711,6 +845,7 @@ export type CohortCreateWithoutEnrollmentsInput = {
 
 export type CohortUncheckedCreateWithoutEnrollmentsInput = {
   id?: string
+  hubId: string
   name: string
   code: string
   startDate: Date | string
@@ -753,6 +888,7 @@ export type CohortUpdateWithoutEnrollmentsInput = {
   timeZone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutCohortsNestedInput
   instructor?: Prisma.InstructorUpdateOneWithoutCohortsNestedInput
   teachingPlans?: Prisma.TeachingPlanUpdateManyWithoutCohortNestedInput
   projectAssessments?: Prisma.ProjectAssessmentUpdateManyWithoutCohortNestedInput
@@ -763,6 +899,7 @@ export type CohortUpdateWithoutEnrollmentsInput = {
 
 export type CohortUncheckedUpdateWithoutEnrollmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -789,6 +926,7 @@ export type CohortCreateWithoutTeachingPlansInput = {
   timeZone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutCohortsInput
   instructor?: Prisma.InstructorCreateNestedOneWithoutCohortsInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutCohortInput
   projectAssessments?: Prisma.ProjectAssessmentCreateNestedManyWithoutCohortInput
@@ -799,6 +937,7 @@ export type CohortCreateWithoutTeachingPlansInput = {
 
 export type CohortUncheckedCreateWithoutTeachingPlansInput = {
   id?: string
+  hubId: string
   name: string
   code: string
   startDate: Date | string
@@ -841,6 +980,7 @@ export type CohortUpdateWithoutTeachingPlansInput = {
   timeZone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutCohortsNestedInput
   instructor?: Prisma.InstructorUpdateOneWithoutCohortsNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutCohortNestedInput
   projectAssessments?: Prisma.ProjectAssessmentUpdateManyWithoutCohortNestedInput
@@ -851,6 +991,7 @@ export type CohortUpdateWithoutTeachingPlansInput = {
 
 export type CohortUncheckedUpdateWithoutTeachingPlansInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -877,6 +1018,7 @@ export type CohortCreateWithoutProjectAssessmentsInput = {
   timeZone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutCohortsInput
   instructor?: Prisma.InstructorCreateNestedOneWithoutCohortsInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutCohortInput
   teachingPlans?: Prisma.TeachingPlanCreateNestedManyWithoutCohortInput
@@ -887,6 +1029,7 @@ export type CohortCreateWithoutProjectAssessmentsInput = {
 
 export type CohortUncheckedCreateWithoutProjectAssessmentsInput = {
   id?: string
+  hubId: string
   name: string
   code: string
   startDate: Date | string
@@ -929,6 +1072,7 @@ export type CohortUpdateWithoutProjectAssessmentsInput = {
   timeZone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutCohortsNestedInput
   instructor?: Prisma.InstructorUpdateOneWithoutCohortsNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutCohortNestedInput
   teachingPlans?: Prisma.TeachingPlanUpdateManyWithoutCohortNestedInput
@@ -939,6 +1083,7 @@ export type CohortUpdateWithoutProjectAssessmentsInput = {
 
 export type CohortUncheckedUpdateWithoutProjectAssessmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -965,6 +1110,7 @@ export type CohortCreateWithoutTeachingReportsInput = {
   timeZone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutCohortsInput
   instructor?: Prisma.InstructorCreateNestedOneWithoutCohortsInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutCohortInput
   teachingPlans?: Prisma.TeachingPlanCreateNestedManyWithoutCohortInput
@@ -975,6 +1121,7 @@ export type CohortCreateWithoutTeachingReportsInput = {
 
 export type CohortUncheckedCreateWithoutTeachingReportsInput = {
   id?: string
+  hubId: string
   name: string
   code: string
   startDate: Date | string
@@ -1017,6 +1164,7 @@ export type CohortUpdateWithoutTeachingReportsInput = {
   timeZone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutCohortsNestedInput
   instructor?: Prisma.InstructorUpdateOneWithoutCohortsNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutCohortNestedInput
   teachingPlans?: Prisma.TeachingPlanUpdateManyWithoutCohortNestedInput
@@ -1027,6 +1175,7 @@ export type CohortUpdateWithoutTeachingReportsInput = {
 
 export type CohortUncheckedUpdateWithoutTeachingReportsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1053,6 +1202,7 @@ export type CohortCreateWithoutAssignmentsInput = {
   timeZone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutCohortsInput
   instructor?: Prisma.InstructorCreateNestedOneWithoutCohortsInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutCohortInput
   teachingPlans?: Prisma.TeachingPlanCreateNestedManyWithoutCohortInput
@@ -1063,6 +1213,7 @@ export type CohortCreateWithoutAssignmentsInput = {
 
 export type CohortUncheckedCreateWithoutAssignmentsInput = {
   id?: string
+  hubId: string
   name: string
   code: string
   startDate: Date | string
@@ -1105,6 +1256,7 @@ export type CohortUpdateWithoutAssignmentsInput = {
   timeZone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutCohortsNestedInput
   instructor?: Prisma.InstructorUpdateOneWithoutCohortsNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutCohortNestedInput
   teachingPlans?: Prisma.TeachingPlanUpdateManyWithoutCohortNestedInput
@@ -1115,6 +1267,7 @@ export type CohortUpdateWithoutAssignmentsInput = {
 
 export type CohortUncheckedUpdateWithoutAssignmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1141,6 +1294,7 @@ export type CohortCreateWithoutLessonPlansInput = {
   timeZone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutCohortsInput
   instructor?: Prisma.InstructorCreateNestedOneWithoutCohortsInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutCohortInput
   teachingPlans?: Prisma.TeachingPlanCreateNestedManyWithoutCohortInput
@@ -1151,6 +1305,7 @@ export type CohortCreateWithoutLessonPlansInput = {
 
 export type CohortUncheckedCreateWithoutLessonPlansInput = {
   id?: string
+  hubId: string
   name: string
   code: string
   startDate: Date | string
@@ -1193,6 +1348,7 @@ export type CohortUpdateWithoutLessonPlansInput = {
   timeZone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutCohortsNestedInput
   instructor?: Prisma.InstructorUpdateOneWithoutCohortsNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutCohortNestedInput
   teachingPlans?: Prisma.TeachingPlanUpdateManyWithoutCohortNestedInput
@@ -1203,6 +1359,7 @@ export type CohortUpdateWithoutLessonPlansInput = {
 
 export type CohortUncheckedUpdateWithoutLessonPlansInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1219,8 +1376,73 @@ export type CohortUncheckedUpdateWithoutLessonPlansInput = {
   teachingReports?: Prisma.TeachingReportUncheckedUpdateManyWithoutCohortNestedInput
 }
 
+export type CohortCreateManyHubInput = {
+  id?: string
+  name: string
+  code: string
+  startDate: Date | string
+  endDate?: Date | string | null
+  status?: $Enums.CohortStatus
+  timeZone?: string
+  instructorId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type CohortUpdateWithoutHubInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumCohortStatusFieldUpdateOperationsInput | $Enums.CohortStatus
+  timeZone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  instructor?: Prisma.InstructorUpdateOneWithoutCohortsNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutCohortNestedInput
+  teachingPlans?: Prisma.TeachingPlanUpdateManyWithoutCohortNestedInput
+  projectAssessments?: Prisma.ProjectAssessmentUpdateManyWithoutCohortNestedInput
+  assignments?: Prisma.AssignmentUpdateManyWithoutCohortNestedInput
+  teachingReports?: Prisma.TeachingReportUpdateManyWithoutCohortNestedInput
+  lessonPlans?: Prisma.LessonPlanUploadUpdateManyWithoutCohortNestedInput
+}
+
+export type CohortUncheckedUpdateWithoutHubInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumCohortStatusFieldUpdateOperationsInput | $Enums.CohortStatus
+  timeZone?: Prisma.StringFieldUpdateOperationsInput | string
+  instructorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutCohortNestedInput
+  teachingPlans?: Prisma.TeachingPlanUncheckedUpdateManyWithoutCohortNestedInput
+  projectAssessments?: Prisma.ProjectAssessmentUncheckedUpdateManyWithoutCohortNestedInput
+  assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutCohortNestedInput
+  teachingReports?: Prisma.TeachingReportUncheckedUpdateManyWithoutCohortNestedInput
+  lessonPlans?: Prisma.LessonPlanUploadUncheckedUpdateManyWithoutCohortNestedInput
+}
+
+export type CohortUncheckedUpdateManyWithoutHubInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumCohortStatusFieldUpdateOperationsInput | $Enums.CohortStatus
+  timeZone?: Prisma.StringFieldUpdateOperationsInput | string
+  instructorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type CohortCreateManyInstructorInput = {
   id?: string
+  hubId: string
   name: string
   code: string
   startDate: Date | string
@@ -1241,6 +1463,7 @@ export type CohortUpdateWithoutInstructorInput = {
   timeZone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutCohortsNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutCohortNestedInput
   teachingPlans?: Prisma.TeachingPlanUpdateManyWithoutCohortNestedInput
   projectAssessments?: Prisma.ProjectAssessmentUpdateManyWithoutCohortNestedInput
@@ -1251,6 +1474,7 @@ export type CohortUpdateWithoutInstructorInput = {
 
 export type CohortUncheckedUpdateWithoutInstructorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1269,6 +1493,7 @@ export type CohortUncheckedUpdateWithoutInstructorInput = {
 
 export type CohortUncheckedUpdateManyWithoutInstructorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1357,6 +1582,7 @@ export type CohortCountOutputTypeCountLessonPlansArgs<ExtArgs extends runtime.Ty
 
 export type CohortSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  hubId?: boolean
   name?: boolean
   code?: boolean
   startDate?: boolean
@@ -1366,6 +1592,7 @@ export type CohortSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   instructorId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  hub?: boolean | Prisma.HubDefaultArgs<ExtArgs>
   instructor?: boolean | Prisma.Cohort$instructorArgs<ExtArgs>
   enrollments?: boolean | Prisma.Cohort$enrollmentsArgs<ExtArgs>
   teachingPlans?: boolean | Prisma.Cohort$teachingPlansArgs<ExtArgs>
@@ -1378,6 +1605,7 @@ export type CohortSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 
 export type CohortSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  hubId?: boolean
   name?: boolean
   code?: boolean
   startDate?: boolean
@@ -1387,11 +1615,13 @@ export type CohortSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   instructorId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  hub?: boolean | Prisma.HubDefaultArgs<ExtArgs>
   instructor?: boolean | Prisma.Cohort$instructorArgs<ExtArgs>
 }, ExtArgs["result"]["cohort"]>
 
 export type CohortSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  hubId?: boolean
   name?: boolean
   code?: boolean
   startDate?: boolean
@@ -1401,11 +1631,13 @@ export type CohortSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   instructorId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  hub?: boolean | Prisma.HubDefaultArgs<ExtArgs>
   instructor?: boolean | Prisma.Cohort$instructorArgs<ExtArgs>
 }, ExtArgs["result"]["cohort"]>
 
 export type CohortSelectScalar = {
   id?: boolean
+  hubId?: boolean
   name?: boolean
   code?: boolean
   startDate?: boolean
@@ -1417,8 +1649,9 @@ export type CohortSelectScalar = {
   updatedAt?: boolean
 }
 
-export type CohortOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "code" | "startDate" | "endDate" | "status" | "timeZone" | "instructorId" | "createdAt" | "updatedAt", ExtArgs["result"]["cohort"]>
+export type CohortOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "hubId" | "name" | "code" | "startDate" | "endDate" | "status" | "timeZone" | "instructorId" | "createdAt" | "updatedAt", ExtArgs["result"]["cohort"]>
 export type CohortInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  hub?: boolean | Prisma.HubDefaultArgs<ExtArgs>
   instructor?: boolean | Prisma.Cohort$instructorArgs<ExtArgs>
   enrollments?: boolean | Prisma.Cohort$enrollmentsArgs<ExtArgs>
   teachingPlans?: boolean | Prisma.Cohort$teachingPlansArgs<ExtArgs>
@@ -1429,15 +1662,18 @@ export type CohortInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   _count?: boolean | Prisma.CohortCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CohortIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  hub?: boolean | Prisma.HubDefaultArgs<ExtArgs>
   instructor?: boolean | Prisma.Cohort$instructorArgs<ExtArgs>
 }
 export type CohortIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  hub?: boolean | Prisma.HubDefaultArgs<ExtArgs>
   instructor?: boolean | Prisma.Cohort$instructorArgs<ExtArgs>
 }
 
 export type $CohortPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Cohort"
   objects: {
+    hub: Prisma.$HubPayload<ExtArgs>
     instructor: Prisma.$InstructorPayload<ExtArgs> | null
     enrollments: Prisma.$EnrollmentPayload<ExtArgs>[]
     teachingPlans: Prisma.$TeachingPlanPayload<ExtArgs>[]
@@ -1448,6 +1684,7 @@ export type $CohortPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    hubId: string
     name: string
     code: string
     startDate: Date
@@ -1851,6 +2088,7 @@ readonly fields: CohortFieldRefs;
  */
 export interface Prisma__CohortClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  hub<T extends Prisma.HubDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.HubDefaultArgs<ExtArgs>>): Prisma.Prisma__HubClient<runtime.Types.Result.GetResult<Prisma.$HubPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   instructor<T extends Prisma.Cohort$instructorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Cohort$instructorArgs<ExtArgs>>): Prisma.Prisma__InstructorClient<runtime.Types.Result.GetResult<Prisma.$InstructorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   enrollments<T extends Prisma.Cohort$enrollmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Cohort$enrollmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnrollmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   teachingPlans<T extends Prisma.Cohort$teachingPlansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Cohort$teachingPlansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeachingPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1888,6 +2126,7 @@ export interface Prisma__CohortClient<T, Null = never, ExtArgs extends runtime.T
  */
 export interface CohortFieldRefs {
   readonly id: Prisma.FieldRef<"Cohort", 'String'>
+  readonly hubId: Prisma.FieldRef<"Cohort", 'String'>
   readonly name: Prisma.FieldRef<"Cohort", 'String'>
   readonly code: Prisma.FieldRef<"Cohort", 'String'>
   readonly startDate: Prisma.FieldRef<"Cohort", 'DateTime'>

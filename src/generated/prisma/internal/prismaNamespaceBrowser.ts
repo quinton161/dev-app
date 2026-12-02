@@ -51,6 +51,7 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
+  Hub: 'Hub',
   User: 'User',
   Student: 'Student',
   Instructor: 'Instructor',
@@ -98,8 +99,20 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
+export const HubScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  city: 'city',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type HubScalarFieldEnum = (typeof HubScalarFieldEnum)[keyof typeof HubScalarFieldEnum]
+
+
 export const UserScalarFieldEnum = {
   id: 'id',
+  hubId: 'hubId',
   firstName: 'firstName',
   lastName: 'lastName',
   email: 'email',
@@ -150,6 +163,7 @@ export type InstructorScalarFieldEnum = (typeof InstructorScalarFieldEnum)[keyof
 
 export const CohortScalarFieldEnum = {
   id: 'id',
+  hubId: 'hubId',
   name: 'name',
   code: 'code',
   startDate: 'startDate',
@@ -177,6 +191,7 @@ export type EnrollmentScalarFieldEnum = (typeof EnrollmentScalarFieldEnum)[keyof
 
 export const CurriculumScalarFieldEnum = {
   id: 'id',
+  hubId: 'hubId',
   code: 'code',
   name: 'name',
   type: 'type',
@@ -412,6 +427,7 @@ export type SubmissionScalarFieldEnum = (typeof SubmissionScalarFieldEnum)[keyof
 
 export const RegistrationInvitationScalarFieldEnum = {
   id: 'id',
+  hubId: 'hubId',
   email: 'email',
   role: 'role',
   employeeCode: 'employeeCode',

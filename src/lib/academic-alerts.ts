@@ -59,6 +59,7 @@ const alertCopy: Record<
  */
 export async function syncAcademicAlerts(options: {
   cohortIds: string[] | null;
+  hubId?: string | null;
   instructorUserId?: string | null;
   alsoNotifyManagers?: boolean;
 }): Promise<number> {
@@ -105,6 +106,7 @@ export async function syncAcademicAlerts(options: {
           role: { in: ["SUPER_ADMIN", "ADMIN", "ACADEMIC_COORDINATOR"] },
           isActive: true,
           deletedAt: null,
+          ...(options.hubId ? { hubId: options.hubId } : {}),
         },
         select: { id: true },
       });

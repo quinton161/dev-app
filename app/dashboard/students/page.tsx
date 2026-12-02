@@ -3,6 +3,7 @@ import { UserRole } from "@/src/generated/prisma/enums";
 import { prisma } from "@/src/lib/prisma";
 import { requireRole } from "@/src/lib/authorization";
 import { studentManagementRoles } from "@/src/lib/student-access";
+import { activeHubFilter } from "@/src/lib/hub-access";
 import StudentForm from "./student-form";
 import AccountActions from "@/src/components/uhms/account-actions";
 import { DashboardPageHeader } from "../dashboard-foundations";
@@ -16,7 +17,9 @@ export default async function StudentsPage() {
 
 async function StudentsContent() {
   const session = await requireRole(studentManagementRoles);
+  const hubFilter = await activeHubFilter(session);
   const students = await prisma.student.findMany({
+    where: { user: hubFilter },
     orderBy: { createdAt: "desc" },
     select: {
       id: true,
@@ -42,7 +45,7 @@ async function StudentsContent() {
     <PageFrame>
         <DashboardPageHeader
           title="Student management"
-          description="Register and view Uncommon Hub student accounts."
+          description="Register and view student accounts for the selected hub."
         />
 
         <section

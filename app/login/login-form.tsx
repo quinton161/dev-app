@@ -60,6 +60,7 @@ export function LoginForm({
       await signIn("credentials", {
         email: identifier.trim(),
         password,
+        hubId: hub.id,
         redirectTo: "/dashboard",
       });
     } catch {

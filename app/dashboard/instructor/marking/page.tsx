@@ -4,6 +4,7 @@ import { requireRole } from "@/src/lib/authorization";
 import { EmptyState, PageFrame, PageHeader } from "@/src/components/uhms/primitives";
 import type { ProjectReview } from "@/src/lib/project-review-types";
 import { instructorProjectAssessmentWhere } from "@/src/lib/student-record-access";
+import { activeHubId } from "@/src/lib/hub-access";
 import MarkingWorkspace, {
   type MarkableSubmission,
   type ReviewableProject,
@@ -26,6 +27,7 @@ export default async function InstructorMarkingPage({
     where: { userId: session.user.id },
     select: { id: true },
   });
+  const hubId = await activeHubId(session);
 
   if (!instructor) {
     return (
@@ -41,7 +43,14 @@ export default async function InstructorMarkingPage({
 
   const [submissions, projects] = await Promise.all([
     prisma.submission.findMany({
-      where: { assignment: { cohort: { instructorId: instructor.id } } },
+      where: {
+        assignment: {
+          cohort: {
+            instructorId: instructor.id,
+            ...(hubId ? { hubId } : {}),
+          },
+        },
+      },
       orderBy: [{ status: "asc" }, { submittedAt: "desc" }],
       take: 100,
       include: {
@@ -67,7 +76,7 @@ export default async function InstructorMarkingPage({
       },
     }),
     prisma.projectAssessment.findMany({
-      where: instructorProjectAssessmentWhere(session.user.id),
+      where: instructorProjectAssessmentWhere(session.user.id, hubId),
       orderBy: { createdAt: "desc" },
       take: 40,
       include: {

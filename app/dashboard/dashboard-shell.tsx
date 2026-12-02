@@ -29,7 +29,13 @@ import { AmbientBackground } from "@/src/components/uhms/ambient";
 import { FloatingPanel, PageTransition } from "@/src/components/uhms/motion";
 import { GlassTooltip } from "@/src/components/uhms/tooltip";
 import { HubMark } from "@/src/components/uhms/hub-mark";
-import type { HubBrand } from "@/src/lib/hubs";
+import {
+  ALL_HUBS_FILTER,
+  HUB_COOKIE,
+  HUB_COOKIE_MAX_AGE,
+  HUBS,
+  type HubBrand,
+} from "@/src/lib/hubs";
 import { flattenNav, isNavActive, navForRole } from "./dashboard-nav";
 import AssistantPanel from "./assistant-panel";
 
@@ -38,12 +44,14 @@ export default function DashboardShell({
   userName,
   userEmail,
   hub,
+  selectedHubId,
   children,
 }: {
   role: UserRole;
   userName: string;
   userEmail: string;
   hub: HubBrand;
+  selectedHubId?: string | null;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
@@ -158,6 +166,11 @@ export default function DashboardShell({
     setSidebarOpen(false);
   }
 
+  function changeHub(value: string) {
+    document.cookie = `${HUB_COOKIE}=${encodeURIComponent(value)}; path=/; max-age=${HUB_COOKIE_MAX_AGE}; samesite=lax${window.location.protocol === "https:" ? "; secure" : ""}`;
+    router.refresh();
+  }
+
   async function loadNotifications() {
     setNotificationsLoading(true);
     setNotificationsError(false);
@@ -237,6 +250,30 @@ export default function DashboardShell({
             <X size={18} />
           </button>
         </div>
+
+        {role === UserRole.SUPER_ADMIN ? (
+          <div className="border-b border-white/55 px-4 py-3">
+            <label
+              htmlFor="admin-hub-filter"
+              className="mb-1.5 block text-[10px] font-semibold tracking-[0.14em] text-slate-500 uppercase"
+            >
+              Viewing hub
+            </label>
+            <select
+              id="admin-hub-filter"
+              value={selectedHubId ?? ALL_HUBS_FILTER}
+              onChange={(event) => changeHub(event.target.value)}
+              className="w-full rounded-xl border border-white/70 bg-white/70 px-3 py-2 text-xs font-semibold text-slate-800 shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-uhms-blue/40"
+            >
+              <option value={ALL_HUBS_FILTER}>All hubs</option>
+              {HUBS.map((entry) => (
+                <option key={entry.id} value={entry.id}>
+                  {entry.name} ({entry.city})
+                </option>
+              ))}
+            </select>
+          </div>
+        ) : null}
 
         <nav className="uhms-scroll flex-1 overflow-y-auto px-3 py-5">
           {sections.map((section) => (

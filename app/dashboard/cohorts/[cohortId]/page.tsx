@@ -7,6 +7,7 @@ import {
   visibleCohortWhere,
 } from "@/src/lib/cohort-access";
 import { requireRole } from "@/src/lib/authorization";
+import { activeHubFilter } from "@/src/lib/hub-access";
 import CohortForm, {
   type CohortFormValues,
   type InstructorOption,
@@ -43,13 +44,15 @@ async function CohortDetailContent({
     params,
   ]);
   const canManage = canManageCohorts(session.user.role);
+  const hubFilter = await activeHubFilter(session);
   const cohort = await prisma.cohort.findFirst({
     where: {
       id: cohortId,
-      ...visibleCohortWhere(session),
+      ...(await visibleCohortWhere(session)),
     },
     select: {
       id: true,
+      hubId: true,
       name: true,
       code: true,
       startDate: true,
@@ -103,7 +106,9 @@ async function CohortDetailContent({
   const [instructorRecords, availableStudents] = canManage
     ? await Promise.all([
         prisma.instructor.findMany({
-          where: { user: { isActive: true, role: UserRole.INSTRUCTOR } },
+          where: {
+            user: { ...hubFilter, isActive: true, role: UserRole.INSTRUCTOR },
+          },
           orderBy: [{ user: { lastName: "asc" } }, { employeeCode: "asc" }],
           select: {
             id: true,
@@ -113,7 +118,12 @@ async function CohortDetailContent({
         }),
         prisma.student.findMany({
           where: {
-            user: { isActive: true, role: UserRole.STUDENT },
+            user: {
+              ...hubFilter,
+              hubId: cohort.hubId,
+              isActive: true,
+              role: UserRole.STUDENT,
+            },
             enrollments: {
               none: {
                 cohortId,

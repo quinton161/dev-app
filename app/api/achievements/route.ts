@@ -5,6 +5,7 @@ import { prisma } from "@/src/lib/prisma";
 import { UserRole } from "@/src/generated/prisma/enums";
 import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
 import { isAcademicStaff } from "@/src/lib/instructor-access";
+import { activeHubFilter } from "@/src/lib/hub-access";
 
 const achievementSchema = z.object({
   studentId: z.string().trim().min(1),
@@ -21,18 +22,28 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   const studentId = url.searchParams.get("studentId");
 
-  const where =
+  const hubFilter = await activeHubFilter(session);
+  const studentScope =
     session.user.role === UserRole.STUDENT
-      ? { student: { userId: session.user.id } }
+      ? { userId: session.user.id }
       : session.user.role === UserRole.INSTRUCTOR
         ? {
-            student: {
-              enrollments: {
-                some: { cohort: { instructor: { userId: session.user.id } } },
+            enrollments: {
+              some: {
+                cohort: {
+                  instructor: { userId: session.user.id },
+                  ...hubFilter,
+                },
               },
             },
           }
         : {};
+  const where = {
+    student: {
+      ...studentScope,
+      ...(Object.keys(hubFilter).length ? { user: hubFilter } : {}),
+    },
+  };
 
   try {
     const achievements = await prisma.achievement.findMany({
@@ -99,8 +110,12 @@ export async function POST(request: Request) {
   const { studentId, title, description } = validation.data;
 
   try {
-    const student = await prisma.student.findUnique({
-      where: { id: studentId },
+    const hubFilter = await activeHubFilter(session);
+    const student = await prisma.student.findFirst({
+      where: {
+        id: studentId,
+        ...(Object.keys(hubFilter).length ? { user: hubFilter } : {}),
+      },
       select: { id: true },
     });
     if (!student) {
@@ -114,7 +129,10 @@ export async function POST(request: Request) {
       const teaches = await prisma.enrollment.findFirst({
         where: {
           studentId,
-          cohort: { instructor: { userId: session.user.id } },
+          cohort: {
+            instructor: { userId: session.user.id },
+            ...hubFilter,
+          },
         },
         select: { id: true },
       });

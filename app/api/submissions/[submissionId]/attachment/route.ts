@@ -5,6 +5,7 @@ import { auth } from "../../../../../auth";
 import { prisma } from "@/src/lib/prisma";
 import { isAcademicStaff, canActOnCohort } from "@/src/lib/instructor-access";
 import { getSubmissionUploadDirectory } from "@/src/lib/submission-storage";
+import { activeHubId } from "@/src/lib/hub-access";
 
 export async function GET(
   _request: Request,
@@ -44,6 +45,7 @@ export async function GET(
         session.user.role,
         session.user.id,
         submission.assignment.cohortId,
+        await activeHubId(session),
       ));
 
     if (!isOwner && !staffAllowed) {

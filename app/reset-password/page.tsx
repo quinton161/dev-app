@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { ResetPasswordForm } from "./reset-password-form";
+import { APP_NAME } from "@/src/lib/hubs";
 
 export const metadata: Metadata = {
-  title: "Choose a new password · Uncommon Hub",
+  title: `Choose a new password · ${APP_NAME}`,
 };
 
 // The reset token arrives in the query string, so render per request rather

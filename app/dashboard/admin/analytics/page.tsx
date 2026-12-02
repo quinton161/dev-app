@@ -10,6 +10,7 @@ import {
 import { prisma } from "@/src/lib/prisma";
 import { requireRole } from "@/src/lib/authorization";
 import { institutionReportingRoles } from "@/src/lib/assignment-access";
+import { activeHubFilter } from "@/src/lib/hub-access";
 import {
   BarChart,
   DataTable,
@@ -27,7 +28,9 @@ import {
 export const dynamic = "force-dynamic";
 
 export default async function AcademicAnalyticsPage() {
-  await requireRole(institutionReportingRoles);
+  const session = await requireRole(institutionReportingRoles);
+  const hubFilter = await activeHubFilter(session);
+  const cohortRelationFilter = { cohort: hubFilter };
 
   const [
     enrollments,
@@ -38,8 +41,13 @@ export default async function AcademicAnalyticsPage() {
     planItems,
     outstandingAssignments,
   ] = await Promise.all([
-    prisma.enrollment.groupBy({ by: ["status"], _count: { _all: true } }),
+    prisma.enrollment.groupBy({
+      by: ["status"],
+      where: cohortRelationFilter,
+      _count: { _all: true },
+    }),
     prisma.grade.findMany({
+      where: { submission: { assignment: cohortRelationFilter } },
       select: {
         score: true,
         maxScore: true,
@@ -58,6 +66,7 @@ export default async function AcademicAnalyticsPage() {
       },
     }),
     prisma.cohort.findMany({
+      where: hubFilter,
       select: {
         id: true,
         name: true,
@@ -67,7 +76,7 @@ export default async function AcademicAnalyticsPage() {
       orderBy: { name: "asc" },
     }),
     prisma.curriculum.findMany({
-      where: { isActive: true },
+      where: { ...hubFilter, isActive: true },
       orderBy: { name: "asc" },
       select: {
         id: true,
@@ -82,6 +91,7 @@ export default async function AcademicAnalyticsPage() {
       },
     }),
     prisma.instructor.findMany({
+      where: { user: hubFilter },
       select: {
         id: true,
         employeeCode: true,
@@ -97,10 +107,15 @@ export default async function AcademicAnalyticsPage() {
       orderBy: { employeeCode: "asc" },
     }),
     prisma.teachingPlanItem.findMany({
+      where: { plan: cohortRelationFilter },
       select: { status: true, topicId: true, moduleId: true },
     }),
     prisma.assignment.findMany({
-      where: { status: "PUBLISHED", dueAt: { lt: new Date() } },
+      where: {
+        ...cohortRelationFilter,
+        status: "PUBLISHED",
+        dueAt: { lt: new Date() },
+      },
       select: {
         id: true,
         title: true,

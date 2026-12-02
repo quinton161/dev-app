@@ -1,6 +1,7 @@
 import { UserRole } from "@/src/generated/prisma/enums";
 import { prisma } from "@/src/lib/prisma";
 import { requireRole } from "@/src/lib/authorization";
+import { activeHubFilter } from "@/src/lib/hub-access";
 import { canManageCurriculum } from "@/src/lib/curriculum-access";
 import { academicApproverRoles } from "@/src/lib/assignment-access";
 import TeachingPlansWorkspace from "./teaching-plans-workspace";
@@ -20,29 +21,31 @@ export default async function TeachingPlansPage() {
 
 async function TeachingPlansContent() {
   const session = await requireRole(allowedRoles);
+  const hubFilter = await activeHubFilter(session);
   const canManage = canManageCurriculum(session.user.role);
   const canApprove = academicApproverRoles.includes(session.user.role);
   const instructorScope =
     session.user.role === UserRole.INSTRUCTOR
       ? { instructor: { userId: session.user.id } }
       : {};
+  const cohortScope = { ...hubFilter, ...instructorScope };
 
   const [cohorts, curricula, plans] = await Promise.all([
     prisma.cohort.findMany({
-      where: instructorScope,
+      where: cohortScope,
       orderBy: { name: "asc" },
       select: { id: true, name: true, code: true },
     }),
     prisma.curriculum.findMany({
-      where: { isActive: true },
+      where: { ...hubFilter, isActive: true },
       orderBy: { name: "asc" },
       select: { id: true, name: true, code: true, type: true },
     }),
     prisma.teachingPlan.findMany({
       where:
         session.user.role === UserRole.INSTRUCTOR
-          ? { cohort: instructorScope }
-          : {},
+          ? { cohort: cohortScope }
+          : { cohort: hubFilter },
       orderBy: { weekStart: "desc" },
       include: {
         cohort: { select: { id: true, name: true, code: true } },

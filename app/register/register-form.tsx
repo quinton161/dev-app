@@ -178,6 +178,7 @@ export function RegisterForm({
           confirmPassword: values.confirmPassword,
           termsAccepted: terms,
           invitationCode: values.invitationCode.trim(),
+          hubId: hub.id,
         }),
       });
 

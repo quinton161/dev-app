@@ -3,6 +3,7 @@ import { prisma } from "@/src/lib/prisma";
 import { UserRole } from "@/src/generated/prisma/enums";
 import { requireCurriculumManager } from "@/src/lib/curriculum-access";
 import { instructorProjectAssessmentWhere } from "@/src/lib/student-record-access";
+import { activeHubId } from "@/src/lib/hub-access";
 
 export async function GET(request: Request) {
   const authorization = await requireCurriculumManager();
@@ -13,13 +14,21 @@ export async function GET(request: Request) {
   const { session } = authorization;
   const url = new URL(request.url);
   const studentId = url.searchParams.get("studentId");
+  const hubId = await activeHubId(session);
 
   // Instructors see projects from their own cohorts and from students who are
   // not placed in a cohort yet, so no submission goes unseen.
   const scope =
     session.user.role === UserRole.INSTRUCTOR
-      ? instructorProjectAssessmentWhere(session.user.id)
-      : {};
+      ? instructorProjectAssessmentWhere(session.user.id, hubId)
+      : hubId
+        ? {
+            OR: [
+              { cohort: { hubId } },
+              { student: { user: { hubId } } },
+            ],
+          }
+        : {};
 
   try {
     const assessments = await prisma.projectAssessment.findMany({

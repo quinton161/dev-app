@@ -9,6 +9,7 @@ import {
   storeCurriculumDocument,
 } from "@/src/lib/curriculum-document-storage";
 import { requireCurriculumManager } from "@/src/lib/curriculum-access";
+import { activeHubFilter } from "@/src/lib/hub-access";
 
 export async function GET() {
   const authorization = await requireCurriculumManager();
@@ -18,6 +19,7 @@ export async function GET() {
 
   try {
     const documents = await prisma.curriculumDocument.findMany({
+      where: { uploadedBy: await activeHubFilter(authorization.session) },
       orderBy: { createdAt: "desc" },
       select: {
         id: true,
