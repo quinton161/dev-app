@@ -225,7 +225,7 @@ async function CalendarContent({
       />
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-semibold text-slate-950">{rangeLabel}</h2>
+        <h2 className="text-lg font-semibold text-slate-900">{rangeLabel}</h2>
         <div className="flex items-center gap-3 text-xs text-slate-500">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-uhms-blue" aria-hidden="true" />
@@ -245,8 +245,8 @@ async function CalendarContent({
           description="Teaching-plan lessons for your cohorts appear here. Change the date range, clear the filters or generate a plan."
         />
       ) : view === "month" ? (
-        <div className="overflow-hidden rounded-2xl border border-hairline bg-surface shadow-panel">
-          <div className="grid grid-cols-7 border-b border-hairline bg-slate-50/80">
+        <div className="overflow-hidden glass-panel glass-sheen rounded-3xl">
+          <div className="grid grid-cols-7 border-b bg-white/35 backdrop-blur-md">
             {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day) => (
               <div
                 key={day}
@@ -266,9 +266,9 @@ async function CalendarContent({
                 <div
                   key={iso}
                   className={cn(
-                    "min-h-24 border-r border-b border-hairline p-2 last:border-r-0",
-                    outside && "bg-slate-50/60",
-                    isFriday && "bg-amber-50/40",
+                    "min-h-24 border-r border-b border-white/50 p-2 last:border-r-0",
+                    outside && "bg-white/20",
+                    isFriday && "bg-amber-500/[0.06]",
                   )}
                 >
                   <div className="mb-1 flex items-center justify-between">
@@ -295,8 +295,8 @@ async function CalendarContent({
                         className={cn(
                           "truncate rounded-md px-1.5 py-1 text-[11px] font-medium",
                           isFriday
-                            ? "bg-amber-100 text-amber-900"
-                            : "bg-uhms-blue-soft text-uhms-navy",
+                            ? "bg-amber-500/15 text-amber-900"
+                            : "bg-blue-500/10 text-uhms-navy",
                         )}
                         title={item.title}
                       >
@@ -330,10 +330,10 @@ async function CalendarContent({
                   timeZone: "UTC",
                 })}
                 className={cn(
-                  "rounded-2xl border p-3 shadow-panel",
+                  "glass-tile rounded-2xl p-3",
                   isFriday
-                    ? "border-amber-200 bg-amber-50/60"
-                    : "border-hairline bg-surface",
+                    ? "border-amber-300/50 bg-amber-500/10"
+                    : "bg-white/45 backdrop-blur-md",
                 )}
               >
                 <header className="mb-2 flex items-baseline justify-between gap-2">
@@ -341,7 +341,7 @@ async function CalendarContent({
                     <span className={isFriday ? "text-amber-800" : "text-slate-500"}>
                       {day.toLocaleDateString("en-GB", { weekday: "short", timeZone: "UTC" })}
                     </span>
-                    <span className="mt-0.5 block text-lg font-bold text-slate-950">
+                    <span className="mt-0.5 block text-lg font-bold text-slate-900">
                       {day.getUTCDate()}
                     </span>
                   </p>
@@ -361,11 +361,11 @@ async function CalendarContent({
                         className={cn(
                           "rounded-xl border px-2.5 py-2",
                           isFriday
-                            ? "border-amber-200 bg-white"
-                            : "border-slate-200 bg-white",
+                            ? "border-amber-300/60 bg-white/70 backdrop-blur-md"
+                            : "border-white/70 bg-white/50 backdrop-blur-md",
                         )}
                       >
-                        <p className="text-xs font-semibold text-slate-950">{item.title}</p>
+                        <p className="text-xs font-semibold text-slate-900">{item.title}</p>
                         <p className="mt-0.5 truncate text-[11px] text-slate-500">
                           {item.plan.cohort.code}
                           {timeLabel(item) ? ` · ${timeLabel(item)}` : ""}
@@ -430,7 +430,7 @@ async function CalendarContent({
                 </div>
               </div>
               {item.plan.instructor ? (
-                <p className="mt-4 border-t border-hairline pt-3 text-xs text-slate-500">
+                <p className="mt-4 border-t border-white/50 pt-3 text-xs text-slate-500">
                   Instructor: {item.plan.instructor.user.firstName}{" "}
                   {item.plan.instructor.user.lastName}
                 </p>

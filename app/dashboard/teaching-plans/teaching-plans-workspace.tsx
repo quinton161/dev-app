@@ -142,15 +142,15 @@ export default function TeachingPlansWorkspace({
   }
 
   const inputClass =
-    "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-950 outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100";
+    "glass-field px-3 py-2 text-sm";
 
   return (
     <div className="space-y-8">
       {message && (
         <p
           role={isError ? "alert" : "status"}
-          className={`rounded-lg p-3 text-sm ${
-            isError ? "bg-red-50 text-red-700" : "bg-green-50 text-green-700"
+          className={`rounded-2xl p-3 text-sm backdrop-blur-md ${
+            isError ? "border border-rose-200/70 bg-rose-50/70 text-rose-700" : "border border-emerald-200/70 bg-emerald-50/70 text-emerald-700"
           }`}
         >
           {message}
@@ -158,8 +158,8 @@ export default function TeachingPlansWorkspace({
       )}
 
       {canManage && (
-        <section className="rounded-xl bg-white p-6 shadow-sm">
-          <h2 className="text-xl font-bold text-slate-950">
+        <section className="glass-panel glass-sheen rounded-3xl p-5 sm:p-6">
+          <h2 className="text-xl font-bold title-gradient">
             Generate a weekly teaching plan draft
           </h2>
           <p className="mb-5 mt-2 text-sm text-slate-600">
@@ -205,7 +205,7 @@ export default function TeachingPlansWorkspace({
             <button
               type="submit"
               disabled={isGenerating}
-              className="w-fit rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50 md:col-span-3"
+              className="press sheen-hover rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] font-semibold text-white shadow-[0_18px_34px_-18px_rgba(29,78,216,0.95),inset_0_1px_0_rgba(255,255,255,0.45)] transition hover:brightness-[1.06] disabled:cursor-not-allowed w-fit px-5 py-2.5 text-sm disabled:opacity-50 md:col-span-3"
             >
               {isGenerating ? "Generating..." : "Generate plan"}
             </button>
@@ -214,19 +214,19 @@ export default function TeachingPlansWorkspace({
       )}
 
       {plans.length === 0 ? (
-        <section className="rounded-xl bg-white p-8 text-center text-slate-600 shadow-sm">
+        <section className="glass-tile rounded-3xl border-dashed p-8 text-center text-slate-600">
           No teaching plans yet. Generate the first one above.
         </section>
       ) : (
         plans.map((plan) => (
           <section
             key={plan.id}
-            className="overflow-hidden rounded-xl bg-white shadow-sm"
+            className="glass-panel glass-sheen overflow-hidden rounded-3xl"
           >
-            <header className="border-b border-slate-200 p-6">
+            <header className="border-b border-white/55 px-5 py-4 sm:px-6">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <h2 className="text-xl font-bold text-slate-950">{plan.title}</h2>
+                  <h2 className="text-xl font-bold title-gradient">{plan.title}</h2>
                   <p className="mt-1 text-sm text-slate-500">
                     {plan.cohort.name} ({plan.cohort.code}) ·{" "}
                     {plan.curriculum?.name ?? "No curriculum"}
@@ -248,8 +248,8 @@ export default function TeachingPlansWorkspace({
                       }
                       className={
                         plan.status === "APPROVED"
-                          ? "rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
-                          : "rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50"
+                          ? "press rounded-2xl border border-white/80 bg-white/60 font-semibold text-slate-700 shadow-[0_10px_24px_-20px_rgba(15,23,42,0.6)] backdrop-blur-md transition hover:bg-white/85 disabled:cursor-not-allowed px-4 py-2 text-sm disabled:opacity-50"
+                          : "press sheen-hover rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] font-semibold text-white shadow-[0_18px_34px_-18px_rgba(29,78,216,0.95),inset_0_1px_0_rgba(255,255,255,0.45)] transition hover:brightness-[1.06] disabled:cursor-not-allowed px-4 py-2 text-sm disabled:opacity-50"
                       }
                     >
                       {approvingPlanId === plan.id
@@ -274,14 +274,15 @@ export default function TeachingPlansWorkspace({
                 </div>
               </div>
             </header>
-            <div className="divide-y divide-slate-100 p-6">
+            <div className="divide-y divide-white/55 p-6">
               {plan.items.map((item) => (
                 <article key={item.id} className="py-4">
-                  <h3 className="font-semibold text-slate-950">
-                    {new Date(item.date).toLocaleDateString(undefined, {
+                  <h3 className="font-semibold text-slate-900">
+                    {new Date(item.date).toLocaleDateString("en-GB", {
                       weekday: "long",
                       month: "short",
                       day: "numeric",
+                      timeZone: "UTC",
                     })}{" "}
                     - {item.title}
                   </h3>
@@ -312,8 +313,8 @@ export default function TeachingPlansWorkspace({
                 </article>
               ))}
               {plan.items.some((item) => item.assessmentJson) && (
-                <div className="border-t border-slate-200 p-6">
-                  <h3 className="text-lg font-bold text-slate-950">
+                <div className="border-t border-white/60 px-5 py-4 sm:px-6">
+                  <h3 className="text-lg font-bold text-slate-900">
                     Friday assessment
                   </h3>
                   {plan.items
@@ -334,9 +335,9 @@ export default function TeachingPlansWorkspace({
                           {assessment.questions?.map((q) => (
                             <div
                               key={q.number}
-                              className="rounded-lg border border-slate-200 p-4"
+                              className="glass-tile rounded-2xl p-4"
                             >
-                              <p className="font-semibold text-slate-950">
+                              <p className="font-semibold text-slate-900">
                                 {q.number}. {q.question}{" "}
                                 <span className="text-xs text-slate-500">
                                   ({q.type}, {q.points ?? 0} pts)

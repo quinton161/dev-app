@@ -1,11 +1,10 @@
-import { Suspense } from "react";
 import { UserRole } from "@/src/generated/prisma/enums";
 import { prisma } from "@/src/lib/prisma";
 import { requireRole } from "@/src/lib/authorization";
 import { canManageCurriculum } from "@/src/lib/curriculum-access";
 import { academicApproverRoles } from "@/src/lib/assignment-access";
 import TeachingPlansWorkspace from "./teaching-plans-workspace";
-import { DashboardLoadingState, DashboardPageHeader } from "../dashboard-foundations";
+import { DashboardPageHeader } from "../dashboard-foundations";
 import { PageFrame } from "@/src/components/uhms/primitives";
 
 const allowedRoles: UserRole[] = [

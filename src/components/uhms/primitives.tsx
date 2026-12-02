@@ -35,13 +35,16 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <header className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+    <header className="enter mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
       <div className="min-w-0">
-        <p className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/45 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-uhms-blue uppercase shadow-[0_10px_24px_-20px_rgba(15,23,42,0.7)] backdrop-blur-md">
-          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-uhms-blue shadow-[0_0_8px_rgba(29,78,216,0.65)]" />
+        <p className="glass-chip inline-flex items-center gap-2 rounded-full px-3 py-1 text-[10px] font-semibold tracking-[0.18em] text-uhms-blue uppercase">
+          <span
+            aria-hidden="true"
+            className="pulse-ring h-1.5 w-1.5 rounded-full bg-uhms-blue shadow-[0_0_10px_rgba(29,78,216,0.7)]"
+          />
           {eyebrow}
         </p>
-        <h1 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900 sm:text-[1.75rem]">
+        <h1 className="title-gradient mt-3 text-[1.55rem] leading-tight font-semibold tracking-tight sm:text-[1.9rem]">
           {title}
         </h1>
         {description ? (
@@ -76,7 +79,7 @@ export function SectionHeading({
       )}
     >
       <div className="min-w-0">
-        <h2 className="text-base font-semibold text-slate-950 sm:text-lg">{title}</h2>
+        <h2 className="text-base font-semibold text-slate-900 sm:text-lg">{title}</h2>
         {description ? (
           <p className="mt-1 text-sm leading-6 text-slate-600">{description}</p>
         ) : null}
@@ -100,12 +103,7 @@ export function Card({
   className?: string;
 }) {
   return (
-    <section
-      className={cn(
-        "glass-panel glass-sheen rounded-3xl",
-        className,
-      )}
-    >
+    <section className={cn("glass-panel glass-sheen rounded-3xl", className)}>
       {children}
     </section>
   );
@@ -136,10 +134,7 @@ export function Panel({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={cn(
-        "glass-panel glass-sheen rounded-3xl",
-        className,
-      )}
+      className={cn("glass-panel glass-sheen overflow-hidden rounded-3xl", className)}
     >
       {title || actions || description ? (
         <div className="flex flex-col gap-3 border-b border-white/55 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
@@ -163,11 +158,17 @@ export function Panel({
       ) : null}
       <div className="px-5 py-5 sm:px-6">{children}</div>
       {footer ? (
-        <div className="border-t border-white/55 px-5 py-3 sm:px-6">{footer}</div>
+        <div className="border-t border-white/55 bg-white/20 px-5 py-3 sm:px-6">
+          {footer}
+        </div>
       ) : null}
     </section>
   );
 }
+
+/* Explicit glass-named aliases keep the design vocabulary obvious in pages. */
+export const GlassPanel = Panel;
+export const GlassCard = Card;
 
 /* -------------------------------------------------------------------------- */
 /*  Metrics                                                                    */
@@ -179,6 +180,14 @@ const metricTones = {
   amber: "bg-amber-500/14 text-amber-700 ring-amber-500/20",
   rose: "bg-rose-500/12 text-rose-700 ring-rose-500/20",
   slate: "bg-slate-500/10 text-slate-700 ring-slate-500/15",
+} as const;
+
+const metricGlow = {
+  blue: "from-blue-400/24",
+  emerald: "from-emerald-400/22",
+  amber: "from-amber-400/24",
+  rose: "from-rose-400/22",
+  slate: "from-slate-400/16",
 } as const;
 
 export function MetricCard({
@@ -195,14 +204,21 @@ export function MetricCard({
   tone?: keyof typeof metricTones;
 }) {
   return (
-    <article className="glass-panel glass-sheen lift rounded-3xl p-5">
-      <div className="flex items-start justify-between gap-3">
-        <h2 className="text-sm font-medium text-slate-700">{label}</h2>
+    <article className="glass-panel glass-sheen lift group relative overflow-hidden rounded-3xl p-5">
+      <span
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute -top-12 -right-10 h-32 w-32 rounded-full bg-gradient-to-br to-transparent opacity-70 blur-2xl transition-opacity duration-300 group-hover:opacity-100",
+          metricGlow[tone],
+        )}
+      />
+      <div className="relative flex items-start justify-between gap-3">
+        <h2 className="text-sm font-medium text-slate-600">{label}</h2>
         {Icon ? (
           <span
             aria-hidden="true"
             className={cn(
-              "flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl ring-1 ring-inset backdrop-blur-sm",
+              "flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl ring-1 ring-inset backdrop-blur-sm transition-transform duration-300 group-hover:scale-[1.06]",
               metricTones[tone],
             )}
           >
@@ -210,10 +226,12 @@ export function MetricCard({
           </span>
         ) : null}
       </div>
-      <p className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 tabular-nums">
+      <p className="relative mt-3 text-[1.9rem] leading-none font-semibold tracking-tight text-slate-900 tabular-nums">
         {value}
       </p>
-      {detail ? <p className="mt-2 text-sm text-slate-600">{detail}</p> : null}
+      {detail ? (
+        <p className="relative mt-2.5 text-sm text-slate-600">{detail}</p>
+      ) : null}
     </article>
   );
 }
@@ -252,11 +270,11 @@ export function EmptyState({
   icon?: LucideIcon;
 }) {
   return (
-    <div className="glass-subtle flex flex-col items-center rounded-2xl border-dashed px-6 py-10 text-center">
+    <div className="glass-tile flex flex-col items-center rounded-2xl border-dashed px-6 py-10 text-center">
       {Icon ? (
         <span
           aria-hidden="true"
-          className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl border border-white/70 bg-white/60 text-uhms-blue shadow-[0_12px_26px_-18px_rgba(15,23,42,0.6)] backdrop-blur-md"
+          className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/75 bg-white/65 text-uhms-blue shadow-[0_14px_30px_-20px_rgba(15,23,42,0.6)] backdrop-blur-md"
         >
           <Icon size={20} />
         </span>
@@ -275,7 +293,7 @@ export function LoadingState({ label }: { label: string }) {
     <div className="flex items-center justify-center gap-3 py-16" role="status">
       <span
         aria-hidden="true"
-        className="h-4 w-4 animate-spin rounded-full border-2 border-white/70 border-t-uhms-blue"
+        className="h-5 w-5 animate-spin rounded-full border-2 border-white/80 border-t-uhms-blue shadow-[0_0_12px_rgba(29,78,216,0.2)]"
       />
       <span className="text-sm text-slate-600">{label}</span>
     </div>
@@ -296,35 +314,35 @@ export function Skeleton({ className }: { className?: string }) {
 /* -------------------------------------------------------------------------- */
 
 const statusTones: Record<string, string> = {
-  COMPLETED: "bg-emerald-50 text-emerald-800 ring-emerald-600/20",
-  ACTIVE: "bg-emerald-50 text-emerald-800 ring-emerald-600/20",
-  APPROVED: "bg-emerald-50 text-emerald-800 ring-emerald-600/20",
-  PUBLISHED: "bg-emerald-50 text-emerald-800 ring-emerald-600/20",
-  GRADED: "bg-emerald-50 text-emerald-800 ring-emerald-600/20",
-  REVIEWED: "bg-emerald-50 text-emerald-800 ring-emerald-600/20",
-  SUBMITTED: "bg-blue-50 text-blue-800 ring-blue-600/20",
-  OVERDUE: "bg-rose-50 text-rose-800 ring-rose-600/20",
-  DRAFT_READY: "bg-blue-50 text-blue-800 ring-blue-600/20",
-  REVIEW_READY: "bg-blue-50 text-blue-800 ring-blue-600/20",
-  EXTRACTING: "bg-blue-50 text-blue-800 ring-blue-600/20",
-  SUPERSEDED: "bg-slate-100 text-slate-700 ring-slate-500/20",
-  WEEKLY_TEST: "bg-amber-50 text-amber-800 ring-amber-600/20",
-  IN_PROGRESS: "bg-blue-50 text-blue-800 ring-blue-600/20",
-  ANALYSED: "bg-blue-50 text-blue-800 ring-blue-600/20",
-  ANALYZING: "bg-blue-50 text-blue-800 ring-blue-600/20",
-  UPLOADED: "bg-slate-100 text-slate-700 ring-slate-500/20",
-  DRAFT: "bg-amber-50 text-amber-800 ring-amber-600/20",
-  PENDING: "bg-amber-50 text-amber-800 ring-amber-600/20",
-  PLANNED: "bg-amber-50 text-amber-800 ring-amber-600/20",
-  WITHDRAWN: "bg-slate-100 text-slate-700 ring-slate-500/20",
-  CANCELLED: "bg-rose-50 text-rose-800 ring-rose-600/20",
-  INACTIVE: "bg-rose-50 text-rose-800 ring-rose-600/20",
-  ANALYSIS_FAILED: "bg-rose-50 text-rose-800 ring-rose-600/20",
-  FAILED: "bg-rose-50 text-rose-800 ring-rose-600/20",
+  COMPLETED: "bg-emerald-500/14 text-emerald-800 ring-emerald-600/25",
+  ACTIVE: "bg-emerald-500/14 text-emerald-800 ring-emerald-600/25",
+  APPROVED: "bg-emerald-500/14 text-emerald-800 ring-emerald-600/25",
+  PUBLISHED: "bg-emerald-500/14 text-emerald-800 ring-emerald-600/25",
+  GRADED: "bg-emerald-500/14 text-emerald-800 ring-emerald-600/25",
+  REVIEWED: "bg-emerald-500/14 text-emerald-800 ring-emerald-600/25",
+  SUBMITTED: "bg-blue-500/14 text-blue-800 ring-blue-600/25",
+  OVERDUE: "bg-rose-500/14 text-rose-800 ring-rose-600/25",
+  DRAFT_READY: "bg-blue-500/14 text-blue-800 ring-blue-600/25",
+  REVIEW_READY: "bg-blue-500/14 text-blue-800 ring-blue-600/25",
+  EXTRACTING: "bg-blue-500/14 text-blue-800 ring-blue-600/25",
+  SUPERSEDED: "bg-slate-500/12 text-slate-700 ring-slate-500/20",
+  WEEKLY_TEST: "bg-amber-500/16 text-amber-800 ring-amber-600/25",
+  IN_PROGRESS: "bg-blue-500/14 text-blue-800 ring-blue-600/25",
+  ANALYSED: "bg-blue-500/14 text-blue-800 ring-blue-600/25",
+  ANALYZING: "bg-blue-500/14 text-blue-800 ring-blue-600/25",
+  UPLOADED: "bg-slate-500/12 text-slate-700 ring-slate-500/20",
+  DRAFT: "bg-amber-500/16 text-amber-800 ring-amber-600/25",
+  PENDING: "bg-amber-500/16 text-amber-800 ring-amber-600/25",
+  PLANNED: "bg-amber-500/16 text-amber-800 ring-amber-600/25",
+  WITHDRAWN: "bg-slate-500/12 text-slate-700 ring-slate-500/20",
+  CANCELLED: "bg-rose-500/14 text-rose-800 ring-rose-600/25",
+  INACTIVE: "bg-rose-500/14 text-rose-800 ring-rose-600/25",
+  ANALYSIS_FAILED: "bg-rose-500/14 text-rose-800 ring-rose-600/25",
+  FAILED: "bg-rose-500/14 text-rose-800 ring-rose-600/25",
 };
 
 export function StatusBadge({ status }: { status: string }) {
-  const tone = statusTones[status] ?? "bg-slate-100 text-slate-700 ring-slate-500/20";
+  const tone = statusTones[status] ?? "bg-slate-500/12 text-slate-700 ring-slate-400/25";
 
   return (
     <span
@@ -353,13 +371,13 @@ export function formatLabel(value: string) {
 
 const buttonVariants = {
   primary:
-    "border border-blue-400/40 bg-[linear-gradient(135deg,#2f6bff_0%,#1d4ed8_58%,#1739a8_100%)] text-white shadow-[0_14px_28px_-16px_rgba(29,78,216,0.9),inset_0_1px_0_rgba(255,255,255,0.35)] hover:brightness-[1.07] hover:shadow-[0_18px_36px_-16px_rgba(29,78,216,0.95)]",
+    "sheen-hover border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] text-white shadow-[0_18px_34px_-18px_rgba(29,78,216,0.95),inset_0_1px_0_rgba(255,255,255,0.45),inset_0_-1px_0_rgba(8,30,90,0.2)] hover:brightness-[1.06] hover:shadow-[0_22px_42px_-18px_rgba(29,78,216,0.98)]",
   secondary:
-    "border border-white/75 bg-white/55 text-slate-700 shadow-[0_10px_24px_-20px_rgba(15,23,42,0.6),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md hover:border-white hover:bg-white/75 hover:text-slate-900",
+    "sheen-hover border border-white/80 bg-white/55 text-slate-700 shadow-[0_12px_26px_-22px_rgba(15,23,42,0.6),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl hover:border-white hover:bg-white/78 hover:text-slate-900",
   ghost:
-    "border border-transparent text-slate-600 hover:border-white/60 hover:bg-white/50 hover:text-slate-900",
+    "border border-transparent text-slate-600 hover:border-white/65 hover:bg-white/55 hover:text-slate-900",
   danger:
-    "border border-rose-400/40 bg-[linear-gradient(135deg,#f43f5e,#be123c)] text-white shadow-[0_14px_28px_-16px_rgba(190,18,60,0.9),inset_0_1px_0_rgba(255,255,255,0.3)] hover:brightness-110",
+    "sheen-hover border border-rose-300/50 bg-[linear-gradient(135deg,#fb7185,#e11d48_60%,#9f1239)] text-white shadow-[0_18px_34px_-18px_rgba(190,18,60,0.95),inset_0_1px_0_rgba(255,255,255,0.35)] hover:brightness-105",
 } as const;
 
 const buttonSizes = {
@@ -396,12 +414,16 @@ export function Button({
   return <button className={buttonClass({ variant, size, className })} {...props} />;
 }
 
+export const GlassButton = Button;
+
 /* -------------------------------------------------------------------------- */
 /*  Form controls                                                              */
 /* -------------------------------------------------------------------------- */
 
 export const inputClass =
-  "w-full rounded-2xl border border-white/75 bg-white/60 px-3.5 py-2.5 text-sm text-slate-900 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md outline-none transition placeholder:text-slate-400 focus:border-uhms-blue/60 focus:bg-white/85 focus:ring-4 focus:ring-blue-500/15 disabled:bg-white/40 disabled:text-slate-500";
+  "glass-field px-3.5 py-2.5 text-sm disabled:cursor-not-allowed disabled:bg-white/40 disabled:text-slate-500";
+
+export const selectClass = `${inputClass} appearance-none bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E')] bg-[length:16px_16px] bg-[right_0.85rem_center] bg-no-repeat pr-10`;
 
 export function Field({
   label,
@@ -471,7 +493,7 @@ export function DataTable<Row>({
     right: "text-right",
     center: "text-center",
   };
-  const cellPadding = dense ? "px-4 py-2.5" : "px-5 py-3.5 sm:px-6";
+  const denseClass = dense ? "[&_td]:py-2.5 [&_th]:py-2.5" : undefined;
 
   if (rows.length === 0 && empty) {
     return <div className={className}>{empty}</div>;
@@ -479,17 +501,15 @@ export function DataTable<Row>({
 
   return (
     <div className={cn("uhms-scroll -mx-5 overflow-x-auto sm:-mx-6", className)}>
-      <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
+      <table className={cn("uhms-table min-w-[36rem]", denseClass)}>
         {caption ? <caption className="sr-only">{caption}</caption> : null}
         <thead>
-          <tr className="border-b border-white/60 bg-white/45 backdrop-blur-sm">
+          <tr>
             {columns.map((column) => (
               <th
                 key={column.key}
                 scope="col"
                 className={cn(
-                  "text-[11px] font-semibold tracking-[0.12em] whitespace-nowrap text-slate-500 uppercase",
-                  cellPadding,
                   alignment[column.align ?? "left"],
                   column.headerClassName,
                 )}
@@ -499,21 +519,13 @@ export function DataTable<Row>({
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-white/55">
+        <tbody>
           {rows.map((row) => (
-            <tr
-              key={getRowKey(row)}
-              className="text-slate-700 transition-colors duration-200 hover:bg-white/55"
-            >
+            <tr key={getRowKey(row)}>
               {columns.map((column) => (
                 <td
                   key={column.key}
-                  className={cn(
-                    cellPadding,
-                    "align-middle",
-                    alignment[column.align ?? "left"],
-                    column.className,
-                  )}
+                  className={cn(alignment[column.align ?? "left"], column.className)}
                 >
                   {column.cell(row)}
                 </td>
@@ -544,10 +556,12 @@ export function ProgressBar({
   const ceiling = Math.max(1, max ?? 100);
   const percentage = Math.min(100, Math.round((value / ceiling) * 100));
   const tones = {
-    blue: "bg-uhms-blue",
-    emerald: "bg-emerald-500",
-    amber: "bg-amber-500",
-    rose: "bg-rose-500",
+    blue: "bg-[linear-gradient(90deg,#60a5fa,#1d4ed8)] shadow-[0_0_14px_rgba(29,78,216,0.35)]",
+    emerald:
+      "bg-[linear-gradient(90deg,#6ee7b7,#059669)] shadow-[0_0_14px_rgba(5,150,105,0.28)]",
+    amber:
+      "bg-[linear-gradient(90deg,#fcd34d,#d97706)] shadow-[0_0_14px_rgba(217,119,6,0.28)]",
+    rose: "bg-[linear-gradient(90deg,#fda4af,#e11d48)] shadow-[0_0_14px_rgba(225,29,72,0.26)]",
   };
 
   return (
@@ -557,10 +571,13 @@ export function ProgressBar({
       aria-valuemin={0}
       aria-valuemax={ceiling}
       aria-label={label}
-      className="h-2 w-full overflow-hidden rounded-full bg-white/50 ring-1 ring-white/60 ring-inset"
+      className="h-2 w-full overflow-hidden rounded-full bg-white/45 ring-1 ring-white/65 ring-inset"
     >
       <div
-        className={cn("h-full rounded-full transition-[width] duration-500", tones[tone])}
+        className={cn(
+          "h-full rounded-full transition-[width] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          tones[tone],
+        )}
         style={{ width: `${percentage}%` }}
       />
     </div>
@@ -584,7 +601,7 @@ export function BarChart({
         <li key={item.label}>
           <div className="mb-1.5 flex items-baseline justify-between gap-3 text-sm">
             <span className="truncate text-slate-600">{formatLabel(item.label)}</span>
-            <span className="font-semibold text-slate-950 tabular-nums">
+            <span className="font-semibold text-slate-900 tabular-nums">
               {item.value}
               {valueSuffix}
             </span>
@@ -632,7 +649,7 @@ export function TrendChart({
     <figure className="w-full">
       <figcaption className="mb-3 flex items-baseline justify-between gap-3 text-sm">
         <span className="text-slate-600">{label}</span>
-        <span className="font-semibold text-slate-950 tabular-nums">
+        <span className="font-semibold text-slate-900 tabular-nums">
           {last.value}
         </span>
       </figcaption>
@@ -646,10 +663,15 @@ export function TrendChart({
       >
         <defs>
           <linearGradient id="uhms-trend-fill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="currentColor" stopOpacity="0.22" />
+            <stop offset="0%" stopColor="currentColor" stopOpacity="0.28" />
             <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
           </linearGradient>
         </defs>
+        <g stroke="rgba(148,163,184,0.16)" strokeWidth="0.4">
+          <line x1="0" y1="10" x2="100" y2="10" />
+          <line x1="0" y1="22" x2="100" y2="22" />
+          <line x1="0" y1="34" x2="100" y2="34" />
+        </g>
         <polyline
           points={area}
           fill="url(#uhms-trend-fill)"
@@ -664,7 +686,20 @@ export function TrendChart({
           strokeLinecap="round"
           strokeLinejoin="round"
           vectorEffect="non-scaling-stroke"
+          style={{ filter: "drop-shadow(0 2px 4px rgba(29,78,216,0.35))" }}
         />
+        {coordinates.map(({ x, y }, index) => (
+          <circle
+            key={index}
+            cx={x}
+            cy={y}
+            r={index === coordinates.length - 1 ? 1.4 : 0.8}
+            fill="#ffffff"
+            stroke="currentColor"
+            strokeWidth="1"
+            vectorEffect="non-scaling-stroke"
+          />
+        ))}
       </svg>
       <ul className="mt-2 flex justify-between text-[11px] text-slate-500">
         {points.map((point, index) => (

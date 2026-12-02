@@ -189,7 +189,7 @@ export default function NotificationCentre({
         </p>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-hairline bg-surface p-3 shadow-panel">
+      <div className="flex flex-wrap items-center justify-between gap-3 glass-panel glass-sheen rounded-3xl p-3">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
@@ -198,7 +198,7 @@ export default function NotificationCentre({
               "rounded-lg px-3 py-1.5 text-xs font-semibold transition",
               filter === "ALL"
                 ? "bg-uhms-blue text-white"
-                : "bg-slate-100 text-slate-600 hover:text-slate-900",
+                : "bg-white/45 text-slate-600 hover:bg-white/80 hover:text-slate-900",
             )}
           >
             All
@@ -212,7 +212,7 @@ export default function NotificationCentre({
                 "rounded-lg px-3 py-1.5 text-xs font-semibold transition",
                 filter === category
                   ? "bg-uhms-blue text-white"
-                  : "bg-slate-100 text-slate-600 hover:text-slate-900",
+                  : "bg-white/45 text-slate-600 hover:bg-white/80 hover:text-slate-900",
               )}
             >
               {formatLabel(category)}
@@ -255,7 +255,7 @@ export default function NotificationCentre({
               return (
                 <label
                   key={category}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-hairline px-4 py-3 text-sm"
+                  className="flex items-center justify-between gap-3 glass-tile rounded-2xl px-4 py-3 text-sm"
                 >
                   <span className="font-medium text-slate-800">
                     {formatLabel(category)}
@@ -291,7 +291,7 @@ export default function NotificationCentre({
         />
       ) : (
         <Panel>
-          <ul className="divide-y divide-hairline">
+          <ul className="divide-y divide-white/50">
             {visible.map((item) => (
               <li key={item.id} className="py-3 first:pt-0 last:pb-0">
                 <div className="flex items-start gap-3">
@@ -304,7 +304,7 @@ export default function NotificationCentre({
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="text-sm font-semibold text-slate-950">
+                      <p className="text-sm font-semibold text-slate-900">
                         {item.title}
                       </p>
                       <StatusBadge status={item.category} />

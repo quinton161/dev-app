@@ -146,7 +146,7 @@ export default function AccountActions({
             {pending === "archive" ? "Archiving…" : "Archive"}
           </button>
         ) : (
-          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600 uppercase">
+          <span className="glass-chip rounded-full px-2 py-0.5 text-[10px] font-semibold text-slate-600 uppercase">
             Archived
           </span>
         )}

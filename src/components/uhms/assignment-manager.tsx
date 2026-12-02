@@ -208,7 +208,7 @@ export default function AssignmentManager({
               header: "Assessment",
               cell: (assignment) => (
                 <div className="min-w-0">
-                  <p className="font-semibold text-slate-950">{assignment.title}</p>
+                  <p className="font-semibold text-slate-900">{assignment.title}</p>
                   <p className="mt-0.5 text-xs text-slate-500">
                     {assignment.kind === "WEEKLY_TEST"
                       ? "Weekly test"
@@ -265,7 +265,7 @@ export default function AssignmentManager({
               header: "Average",
               align: "right",
               cell: (assignment) => (
-                <span className="font-semibold text-slate-950 tabular-nums">
+                <span className="font-semibold text-slate-900 tabular-nums">
                   {assignment.average === null ? "—" : `${assignment.average}%`}
                 </span>
               ),

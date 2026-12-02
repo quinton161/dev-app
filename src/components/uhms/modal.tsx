@@ -99,7 +99,7 @@ export function Modal({
             }
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.98 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
               "glass-strong glass-sheen relative z-10 w-full overflow-hidden rounded-t-[1.75rem] outline-none sm:rounded-3xl",
               widths[size],
@@ -145,3 +145,5 @@ export function Modal({
     </AnimatePresence>
   );
 }
+
+export const GlassModal = Modal;

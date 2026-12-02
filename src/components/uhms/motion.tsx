@@ -100,10 +100,36 @@ export function StaggerItem({
     <motion.div
       className={className}
       variants={{
-        hidden: reduced ? { opacity: 1 } : { opacity: 0, y: 16, scale: 0.99 },
+        hidden: reduced ? { opacity: 1 } : { opacity: 0, y: 18, scale: 0.988 },
         visible: { opacity: 1, y: 0, scale: 1 },
       }}
-      transition={{ duration: 0.45, ease }}
+      transition={{ duration: 0.5, ease }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/** Generic revealed container used for sections that animate in on mount. */
+export function AnimatedContainer({
+  children,
+  className,
+  delay = 0,
+  y = 16,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+  y?: number;
+}) {
+  const reduced = useReducedMotion();
+
+  return (
+    <motion.div
+      className={className}
+      initial={reduced ? false : { opacity: 0, y }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.55, delay, ease }}
     >
       {children}
     </motion.div>
@@ -115,26 +141,37 @@ export function FloatingPanel({
   children,
   className,
   align = "right",
+  role,
 }: {
   children: ReactNode;
   className?: string;
   align?: "left" | "right";
+  role?: string;
 }) {
   const reduced = useReducedMotion();
 
   return (
     <motion.div
       className={className}
+      role={role}
       initial={
         reduced
           ? { opacity: 0 }
-          : { opacity: 0, y: -6, scale: 0.97, transformOrigin: align === "right" ? "top right" : "top left" }
+          : {
+              opacity: 0,
+              y: -8,
+              scale: 0.965,
+              transformOrigin:
+                align === "right" ? "top right" : "top left",
+            }
       }
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={reduced ? { opacity: 0 } : { opacity: 0, y: -4, scale: 0.98 }}
-      transition={{ duration: 0.24, ease }}
+      exit={reduced ? { opacity: 0 } : { opacity: 0, y: -5, scale: 0.978 }}
+      transition={{ type: "spring", stiffness: 460, damping: 36, mass: 0.7 }}
     >
       {children}
     </motion.div>
   );
 }
+
+export const GlassDropdown = FloatingPanel;

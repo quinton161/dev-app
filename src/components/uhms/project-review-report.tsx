@@ -33,18 +33,18 @@ const statusStyles: Record<
   },
   UNVERIFIABLE: {
     label: "Not checkable",
-    className: "bg-slate-100 text-slate-700 ring-slate-500/20",
+    className: "bg-slate-500/12 text-slate-700 ring-slate-400/25",
     icon: CircleHelp,
   },
 };
 
 function ScorePill({ label, value }: { label: string; value: number | null }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white px-3 py-2">
+    <div className="glass-tile rounded-2xl px-3 py-2">
       <p className="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">
         {label}
       </p>
-      <p className="mt-0.5 text-lg font-bold text-slate-950 tabular-nums">
+      <p className="mt-0.5 text-lg font-bold text-slate-900 tabular-nums">
         {value === null ? "—" : `${value}%`}
       </p>
     </div>
@@ -53,7 +53,7 @@ function ScorePill({ label, value }: { label: string; value: number | null }) {
 
 export function ProjectScopeBlock({ scope }: { scope: string }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+    <div className="glass-tile rounded-2xl p-4">
       <p className="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">
         Project scope submitted by the student
       </p>
@@ -81,7 +81,7 @@ export default function ProjectReviewReport({
         <ScorePill label="Functionality" value={review.functionality} />
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white p-4">
+      <div className="glass-tile rounded-2xl p-4">
         <p className="text-sm leading-6 text-slate-800">{review.summary}</p>
         {review.overview ? (
           <p className="mt-2 text-sm leading-6 text-slate-600">{review.overview}</p>
@@ -99,11 +99,11 @@ export default function ProjectReviewReport({
       </div>
 
       {review.requirements.length > 0 ? (
-        <div className="overflow-hidden rounded-xl border border-slate-200">
-          <p className="border-b border-slate-200 bg-slate-50 px-4 py-2.5 text-[11px] font-semibold tracking-wide text-slate-600 uppercase">
+        <div className="glass-tile overflow-hidden rounded-2xl">
+          <p className="border-b border-white/60 bg-white/40 px-4 py-2.5 text-[11px] font-semibold tracking-wide text-slate-600 uppercase">
             Scope checked against the code ({review.requirements.length})
           </p>
-          <ul className="divide-y divide-slate-100 bg-white">
+          <ul className="divide-y divide-white/55">
             {review.requirements.map((item, index) => {
               const style = statusStyles[item.status];
               const Icon = style.icon;
@@ -182,7 +182,7 @@ export default function ProjectReviewReport({
       </div>
 
       {review.feedback ? (
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
+        <div className="glass-tile rounded-2xl p-4">
           <p className="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">
             Reviewer notes
           </p>

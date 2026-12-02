@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
-import { Check, Sparkles } from "lucide-react";
+import { ArrowUpRight, Check, Sparkles } from "lucide-react";
 import { AmbientBackground } from "./ambient";
 import { cn } from "./cn";
 import { HubMark } from "./hub-mark";
@@ -16,7 +16,15 @@ export function UhmsMark({
   hub?: HubBrand;
   className?: string;
 }) {
-  return <HubMark hub={hub} className={cn("h-11 w-11", className)} />;
+  return (
+    <HubMark
+      hub={hub}
+      className={cn(
+        "h-11 w-11 shadow-[0_16px_30px_-14px_rgba(29,78,216,0.55),inset_0_1px_0_rgba(255,255,255,0.9)]",
+        className,
+      )}
+    />
+  );
 }
 
 export type AuthStep = {
@@ -26,9 +34,9 @@ export type AuthStep = {
 };
 
 /**
- * Split-screen shell shared by sign-in, registration and recovery.
- * Blue-to-cyan welcome panel on the left, clean white form on the right;
- * the panels stack on small screens.
+ * Immersive split-screen shell shared by sign-in, registration and recovery.
+ * A softly tinted glass welcome panel floats beside a brighter glass form
+ * surface; both stack gracefully on small screens.
  */
 export function AuthShell({
   eyebrow,
@@ -49,115 +57,129 @@ export function AuthShell({
 }) {
   return (
     <main
-      className="relative min-h-screen lg:grid lg:grid-cols-[1.02fr_1fr] lg:gap-6 lg:p-6"
+      className="relative flex min-h-screen items-center justify-center px-3 py-6 sm:px-5 sm:py-8 lg:px-8"
       style={hub.fontFamily ? { fontFamily: hub.fontFamily } : undefined}
     >
       <AmbientBackground />
-      <aside
-        className="enter glass-sheen relative isolate overflow-hidden rounded-b-[2rem] px-6 py-8 text-white shadow-[0_30px_70px_-40px_rgba(11,42,111,0.9)] backdrop-blur-xl sm:px-10 sm:py-10 lg:flex lg:flex-col lg:justify-between lg:rounded-[2rem] lg:px-14 lg:py-12"
-        style={{
-          backgroundImage: `linear-gradient(135deg, ${hub.accent.from} 0%, ${hub.accent.mid} 52%, ${hub.accent.to} 100%)`,
-        }}
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 opacity-[0.18]"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(255,255,255,.6) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.6) 1px, transparent 1px)",
-            backgroundSize: "56px 56px",
-            maskImage:
-              "radial-gradient(ellipse at 20% 0%, black 0%, transparent 72%)",
-            WebkitMaskImage:
-              "radial-gradient(ellipse at 20% 0%, black 0%, transparent 72%)",
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-24 -z-10 h-80 w-80 rounded-full bg-cyan-200/40 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-32 -left-20 -z-10 h-96 w-96 rounded-full bg-blue-500/50 blur-3xl"
-        />
 
-        <div className="relative">
-          <Link
-            href="/login"
-            className="inline-flex items-center gap-3 rounded-2xl focus-visible:outline-none"
-          >
-            <UhmsMark hub={hub} />
-            <span className="leading-tight">
-              <span className="block text-sm font-bold tracking-[0.18em] uppercase">
-                {hub.name}
+      <div
+        aria-hidden="true"
+        className="float-gentle pointer-events-none absolute top-10 left-[6%] hidden h-24 w-24 rounded-full border border-white/50 bg-white/20 backdrop-blur-md xl:block"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[5%] bottom-14 hidden h-16 w-16 rounded-full border border-white/60 bg-white/30 backdrop-blur-md xl:block"
+      />
+
+      <div className="glass-panel glass-sheen enter relative mx-auto grid w-full max-w-6xl overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] md:grid-cols-2">
+        <aside className="relative isolate flex flex-col justify-between overflow-hidden border-b border-white/60 px-6 py-8 sm:px-9 sm:py-10 md:border-r md:border-b-0 md:px-8 md:py-10 xl:px-12 xl:py-12">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10"
+            style={{
+              backgroundImage: `linear-gradient(150deg, ${hub.accent.from} 0%, ${hub.accent.mid} 44%, ${hub.accent.to} 100%)`,
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -left-20 -z-10 h-80 w-80 rounded-full bg-blue-400/25 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 bottom-4 -z-10 h-80 w-80 rounded-full bg-rose-300/25 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 opacity-40"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, rgba(255,255,255,.7) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.65) 1px, transparent 1px)",
+              backgroundSize: "64px 64px",
+              maskImage:
+                "radial-gradient(ellipse 90% 70% at 10% 0%, black 0%, transparent 74%)",
+              WebkitMaskImage:
+                "radial-gradient(ellipse 90% 70% at 10% 0%, black 0%, transparent 74%)",
+            }}
+          />
+
+          <div className="relative">
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-3 rounded-2xl focus-visible:outline-none"
+            >
+              <UhmsMark hub={hub} />
+              <span className="leading-tight">
+                <span className="block text-sm font-bold tracking-[0.16em] text-slate-900 uppercase">
+                  {hub.name}
+                </span>
+                <span className="block text-[11px] font-medium tracking-wide text-slate-500">
+                  {hub.subtitle}
+                </span>
               </span>
-              <span className="block text-[11px] font-medium tracking-wide text-blue-100">
-                {hub.subtitle}
-              </span>
-            </span>
-          </Link>
+            </Link>
 
-          <p className="mt-8 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[10px] font-semibold tracking-[0.16em] text-cyan-50 uppercase ring-1 ring-white/20">
-            <Sparkles size={12} aria-hidden="true" />
-            {eyebrow ?? hub.systemName.toUpperCase()}
-          </p>
-          <h1 className="mt-4 max-w-md text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
-            {title}
-          </h1>
-          <p className="mt-3 max-w-md text-sm leading-6 text-blue-50/90 sm:text-[0.95rem]">
-            {description}
-          </p>
+            <p className="glass-chip mt-8 flex w-fit items-center gap-2 rounded-full px-3 py-1 text-[10px] font-semibold tracking-[0.16em] text-uhms-blue uppercase">
+              <Sparkles size={12} aria-hidden="true" />
+              {eyebrow ?? hub.systemName.toUpperCase()}
+            </p>
+            <h1 className="title-gradient mt-4 max-w-md text-[1.9rem] leading-[1.08] font-semibold tracking-tight sm:text-[2.2rem] lg:text-[2.45rem] xl:text-[2.7rem]">
+              {title}
+            </h1>
+            <p className="mt-3 max-w-md text-sm leading-6 text-slate-600 sm:text-[0.95rem]">
+              {description}
+            </p>
 
-          <ol className="mt-8 space-y-4">
-            {steps.map((step, index) => {
-              const Icon = step.icon;
+            <ol className="mt-8 hidden space-y-2.5 sm:block">
+              {steps.map((step, index) => {
+                const Icon = step.icon;
 
-              return (
-                <li key={step.title} className="flex items-start gap-3">
-                  <span
-                    aria-hidden="true"
-                    className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/25 backdrop-blur"
+                return (
+                  <li
+                    key={step.title}
+                    className="glass-tile group flex items-start gap-3 rounded-2xl px-3.5 py-3 transition-transform duration-200 hover:translate-x-1"
                   >
-                    <Icon size={17} strokeWidth={2} />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="flex items-center gap-2 text-sm font-semibold">
-                      <span className="text-[11px] font-bold text-cyan-200 tabular-nums">
-                        0{index + 1}
+                    <span
+                      aria-hidden="true"
+                      className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/70 text-uhms-blue shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] ring-1 ring-white/70"
+                    >
+                      <Icon size={17} strokeWidth={2} />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+                        <span className="text-[10px] font-bold text-uhms-blue/80 tabular-nums">
+                          0{index + 1}
+                        </span>
+                        {step.title}
                       </span>
-                      {step.title}
+                      <span className="mt-0.5 block text-xs leading-5 text-slate-500">
+                        {step.description}
+                      </span>
                     </span>
-                    <span className="mt-0.5 block text-xs leading-5 text-blue-50/80">
-                      {step.description}
-                    </span>
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
-        </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
 
-        <WelcomeIllustration />
+          <WelcomeIllustration />
 
-        <div className="relative mt-8 hidden text-[11px] text-blue-100/80 lg:block">
-          {footnote ?? (
-            <span>
-              {hub.name} · {hub.tagline}
-            </span>
-          )}
-        </div>
-      </aside>
+          <div className="relative mt-8 hidden text-[11px] text-slate-500 lg:block">
+            {footnote ?? (
+              <span>
+                {hub.name} · {hub.tagline}
+              </span>
+            )}
+          </div>
+        </aside>
 
-      <section className="flex min-h-[60vh] items-center justify-center px-5 py-10 sm:px-8 lg:min-h-0 lg:px-6 lg:py-10">
-        <div
-          className={cn(
-            "enter glass-strong glass-sheen w-full rounded-[2rem] p-6 sm:p-8",
-            authPanelMaxWidth,
-          )}
-        >
-          {children}
-        </div>
-      </section>
+        <section className="relative flex items-center justify-center px-5 py-8 sm:px-8 sm:py-10 md:px-7 md:py-10 xl:px-10 xl:py-12">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/90 to-transparent"
+          />
+          <div className={cn("enter-soft w-full", authPanelMaxWidth)}>{children}</div>
+        </section>
+      </div>
     </main>
   );
 }
@@ -174,32 +196,35 @@ function WelcomeIllustration() {
   ];
 
   return (
-    <div aria-hidden="true" className="relative mt-10 hidden sm:block lg:mt-0">
-      <div className="max-w-sm rounded-2xl bg-white/12 p-4 ring-1 ring-white/25 backdrop-blur-md">
+    <div
+      aria-hidden="true"
+      className="relative mt-9 hidden max-w-sm lg:block xl:mt-0"
+    >
+      <div className="glass-tile rounded-2xl p-4">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold tracking-wide text-white">
+          <span className="text-xs font-semibold tracking-wide text-slate-800">
             Weekly teaching plan
           </span>
-          <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-semibold text-cyan-50">
+          <span className="rounded-full bg-white/70 px-2.5 py-0.5 text-[10px] font-semibold text-amber-700 ring-1 ring-amber-600/15 ring-inset">
             Draft
           </span>
         </div>
-        <div className="mt-3 space-y-2">
+        <div className="mt-3 space-y-1.5">
           {rows.map((row) => (
             <div
               key={row.day}
-              className="flex items-center gap-3 rounded-xl bg-white/10 px-3 py-2"
+              className="flex items-center gap-3 rounded-xl border border-white/60 bg-white/45 px-3 py-2 backdrop-blur-sm"
             >
-              <span className="w-8 text-[10px] font-bold tracking-wide text-cyan-100 uppercase">
+              <span className="w-8 text-[10px] font-bold tracking-wide text-uhms-blue/70 uppercase">
                 {row.day}
               </span>
-              <span className="flex-1 text-xs text-white">{row.topic}</span>
+              <span className="flex-1 text-xs text-slate-700">{row.topic}</span>
               <span
                 className={cn(
                   "flex h-5 w-5 items-center justify-center rounded-full ring-1",
                   row.done
-                    ? "bg-cyan-300/90 text-uhms-navy ring-cyan-200/60"
-                    : "bg-white/10 text-white/50 ring-white/25",
+                    ? "bg-[linear-gradient(135deg,#60a5fa,#1d4ed8)] text-white ring-white/50"
+                    : "bg-white/50 text-slate-400 ring-white/70",
                 )}
               >
                 <Check size={11} strokeWidth={3} />
@@ -207,13 +232,14 @@ function WelcomeIllustration() {
             </div>
           ))}
         </div>
-        <div className="mt-3 flex items-center justify-between border-t border-white/15 pt-2 text-[10px] text-blue-50/80">
+        <div className="mt-3 flex items-center justify-between border-t border-white/60 pt-2.5 text-[10px] text-slate-500">
           <span>Instructor review</span>
-          <span className="font-semibold text-white">Shared with cohort</span>
+          <span className="font-semibold text-slate-700">Shared with cohort</span>
         </div>
       </div>
-      <div className="absolute -right-2 -bottom-4 rounded-xl bg-white px-3 py-2 text-[10px] font-semibold text-uhms-navy shadow-lg ring-1 ring-white/40">
-        One approved plan · every dashboard
+      <div className="absolute -right-2 -bottom-4 flex items-center gap-1 rounded-xl border border-white/80 bg-white/85 px-3 py-2 text-[10px] font-semibold text-slate-700 shadow-lg backdrop-blur-md">
+        One approved plan
+        <ArrowUpRight size={11} className="text-uhms-blue" />
       </div>
     </div>
   );

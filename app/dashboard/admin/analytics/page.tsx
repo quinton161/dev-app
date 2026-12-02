@@ -307,7 +307,7 @@ export default async function AcademicAnalyticsPage() {
               <li key={item.id}>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <div>
-                    <p className="text-sm font-semibold text-slate-950">{item.name}</p>
+                    <p className="text-sm font-semibold text-slate-900">{item.name}</p>
                     <p className="text-xs text-slate-500">
                       {formatLabel(item.type)} · {item.modules} modules · {item.total} topics ·{" "}
                       {item.outcomes} module outcomes
@@ -359,7 +359,7 @@ export default async function AcademicAnalyticsPage() {
                   header: "Instructor",
                   cell: (row) => (
                     <>
-                      <span className="font-semibold text-slate-950">{row.name}</span>
+                      <span className="font-semibold text-slate-900">{row.name}</span>
                       <span className="mt-0.5 block text-xs text-slate-500">
                         {row.employeeCode}
                       </span>
@@ -398,7 +398,7 @@ export default async function AcademicAnalyticsPage() {
                   header: "Rate",
                   align: "right",
                   cell: (row) => (
-                    <span className="font-semibold tabular-nums text-slate-950">{row.rate}%</span>
+                    <span className="font-semibold tabular-nums text-slate-900">{row.rate}%</span>
                   ),
                 },
               ]}
@@ -417,12 +417,12 @@ export default async function AcademicAnalyticsPage() {
               description="Every published assessment has all expected submissions."
             />
           ) : (
-            <ul className="divide-y divide-hairline">
+            <ul className="divide-y divide-white/50">
               {outstanding.map((assignment) => {
                 const missing = Math.max(0, assignment.expected - assignment.submitted);
                 return (
                   <li key={assignment.id} className="py-3 first:pt-0 last:pb-0">
-                    <p className="text-sm font-semibold text-slate-950">{assignment.title}</p>
+                    <p className="text-sm font-semibold text-slate-900">{assignment.title}</p>
                     <p className="mt-0.5 text-xs text-slate-500">
                       {assignment.cohort} · due{" "}
                       {assignment.dueAt.toLocaleDateString("en-GB", {

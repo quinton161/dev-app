@@ -13,7 +13,7 @@ import {
 import { cn } from "./cn";
 
 export const authInputClass =
-  "w-full rounded-2xl border bg-white/60 py-3 text-sm text-slate-900 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md outline-none transition placeholder:text-slate-400 disabled:bg-white/40 disabled:text-slate-500";
+  "glass-field py-3 text-sm disabled:cursor-not-allowed disabled:bg-white/40 disabled:text-slate-500";
 
 export function AuthHeading({
   title,
@@ -27,7 +27,7 @@ export function AuthHeading({
   return (
     <div className="mb-7">
       {aside ? <div className="mb-4">{aside}</div> : null}
-      <h2 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-[1.75rem]">
+      <h2 className="text-2xl font-bold tracking-tight title-gradient sm:text-[1.75rem]">
         {title}
       </h2>
       <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
@@ -85,12 +85,10 @@ export function AuthInput({
           aria-describedby={describedBy}
           className={cn(
             authInputClass,
-            "px-3.5 focus:ring-4",
+            "px-3.5",
             Icon ? "pl-10.5" : undefined,
             suffix ? "pr-12" : undefined,
-            error
-              ? "border-rose-300 focus:border-rose-400 focus:ring-rose-200/60"
-              : "border-white/75 focus:border-uhms-blue/60 focus:bg-white/85 focus:ring-blue-500/15",
+            error ? "border-rose-300/80" : undefined,
             className,
           )}
           {...props}
@@ -157,7 +155,7 @@ export function AuthPasswordInput({
             onClick={() => setVisible((current) => !current)}
             aria-label={visible ? "Hide password" : "Show password"}
             aria-pressed={visible}
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
+            className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 transition hover:bg-white/70 hover:text-slate-800"
           >
             {visible ? <EyeOff size={17} /> : <Eye size={17} />}
           </button>
@@ -243,12 +241,10 @@ export function AuthSelect({
       <select
         id={id}
         aria-invalid={error ? true : undefined}
-                  className={cn(
-            authInputClass,
-            "px-3 focus:ring-4",
-            error
-              ? "border-rose-300 focus:border-rose-400 focus:ring-rose-200/60"
-              : "border-white/75 focus:border-uhms-blue/60 focus:bg-white/85 focus:ring-blue-500/15",
+        className={cn(
+          authInputClass,
+          "appearance-none bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E')] bg-[length:16px_16px] bg-[right_0.85rem_center] bg-no-repeat px-3 pr-9",
+          error ? "border-rose-300/80" : undefined,
           className,
         )}
         {...props}
@@ -306,9 +302,10 @@ export function AuthCheckbox({
 }
 
 const alertTones = {
-  error: "border-rose-200 bg-rose-50 text-rose-800",
-  success: "border-emerald-200 bg-emerald-50 text-emerald-800",
-  info: "border-blue-200 bg-blue-50 text-blue-900",
+  error: "border-rose-200/70 bg-rose-50/70 text-rose-800 backdrop-blur-md",
+  success:
+    "border-emerald-200/70 bg-emerald-50/70 text-emerald-800 backdrop-blur-md",
+  info: "border-blue-200/70 bg-blue-50/70 text-blue-900 backdrop-blur-md",
 } as const;
 
 export function AuthAlert({
@@ -353,10 +350,10 @@ export function AuthSubmitButton({
       type="submit"
       disabled={loading || disabled}
       className={cn(
-        "press inline-flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60",
+        "press sheen-hover inline-flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60",
         variant === "primary"
-          ? "border border-blue-400/40 bg-[linear-gradient(135deg,#2f6bff_0%,#1d4ed8_58%,#1739a8_100%)] text-white shadow-[0_16px_32px_-18px_rgba(29,78,216,0.95),inset_0_1px_0_rgba(255,255,255,0.35)] hover:brightness-[1.07]"
-          : "border border-white/75 bg-white/55 text-slate-700 backdrop-blur-md hover:bg-white/80",
+          ? "border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] text-white shadow-[0_20px_38px_-18px_rgba(29,78,216,0.95),inset_0_1px_0_rgba(255,255,255,0.45)] hover:brightness-[1.06]"
+          : "border border-white/80 bg-white/55 text-slate-700 backdrop-blur-md hover:bg-white/80",
       )}
     >
       {loading ? (

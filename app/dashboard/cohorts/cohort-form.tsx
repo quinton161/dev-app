@@ -96,15 +96,15 @@ export default function CohortForm({
     }
   }
 
-  const inputClass =
-    "w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-950 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-100";
+  const inputClass = "glass-field px-4 py-3";
+  const labelClass = "mb-2 block text-sm font-medium text-slate-700";
 
   return (
     <form onSubmit={handleSubmit} className="grid gap-5 md:grid-cols-2">
       <div>
         <label
           htmlFor={`${cohortId ?? "new"}-cohort-name`}
-          className="mb-2 block text-sm font-medium text-slate-700"
+          className={labelClass}
         >
           Cohort name
         </label>
@@ -122,7 +122,7 @@ export default function CohortForm({
       <div>
         <label
           htmlFor={`${cohortId ?? "new"}-cohort-code`}
-          className="mb-2 block text-sm font-medium text-slate-700"
+          className={labelClass}
         >
           Cohort code
         </label>
@@ -142,7 +142,7 @@ export default function CohortForm({
       <div>
         <label
           htmlFor={`${cohortId ?? "new"}-start-date`}
-          className="mb-2 block text-sm font-medium text-slate-700"
+          className={labelClass}
         >
           Start date
         </label>
@@ -159,7 +159,7 @@ export default function CohortForm({
       <div>
         <label
           htmlFor={`${cohortId ?? "new"}-end-date`}
-          className="mb-2 block text-sm font-medium text-slate-700"
+          className={labelClass}
         >
           End date (optional)
         </label>
@@ -175,7 +175,7 @@ export default function CohortForm({
       <div>
         <label
           htmlFor={`${cohortId ?? "new"}-cohort-status`}
-          className="mb-2 block text-sm font-medium text-slate-700"
+          className={labelClass}
         >
           Status
         </label>
@@ -198,7 +198,7 @@ export default function CohortForm({
       <div>
         <label
           htmlFor={`${cohortId ?? "new"}-instructor`}
-          className="mb-2 block text-sm font-medium text-slate-700"
+          className={labelClass}
         >
           Instructor
         </label>
@@ -223,8 +223,10 @@ export default function CohortForm({
       {message && (
         <p
           role={isError ? "alert" : "status"}
-          className={`rounded-lg p-3 text-sm md:col-span-2 ${
-            isError ? "bg-red-50 text-red-700" : "bg-green-50 text-green-700"
+          className={`rounded-2xl border p-3 text-sm backdrop-blur-md md:col-span-2 ${
+            isError
+              ? "border-rose-200/70 bg-rose-50/70 text-rose-700"
+              : "border-emerald-200/70 bg-emerald-50/70 text-emerald-700"
           }`}
         >
           {message}
@@ -235,7 +237,7 @@ export default function CohortForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
+          className="press sheen-hover rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] px-5 py-3 font-semibold text-white shadow-[0_20px_38px_-18px_rgba(29,78,216,0.95),inset_0_1px_0_rgba(255,255,255,0.45)] transition hover:brightness-[1.06] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isSubmitting
             ? "Saving..."

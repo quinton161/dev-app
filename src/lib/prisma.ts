@@ -7,12 +7,12 @@ const globalForPrisma = globalThis as typeof globalThis & {
 
 /**
  * Hosting integrations create the connection string under several names. Use
- * DATABASE_URL first, then the aliases a Neon/Vercel Postgres integration
- * stores, so a deployment is not broken by which name it happened to pick.
+ * Prefer the pooled URL supplied by Vercel's Prisma Postgres integration for
+ * serverless connections, then fall back to manually configured aliases.
  */
 const CONNECTION_STRING_VARIABLES = [
-  "DATABASE_URL",
   "DATABASE_URL_POOLED",
+  "DATABASE_URL",
   "POSTGRES_URL",
   "PRISMA_DATABASE_URL",
 ] as const;

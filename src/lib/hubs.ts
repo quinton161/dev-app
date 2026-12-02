@@ -20,7 +20,7 @@ export type HubBrand = {
   tagline: string;
   /** Path to the logo, relative to the site root. */
   logo: string;
-  /** Brand accent, used for the sign-in panel gradient. */
+  /** Brand tint, used for the sign-in panel gradient. Keep these light. */
   accent: { from: string; mid: string; to: string };
   /** Optional font stack; omit to use the app's default fonts. */
   fontFamily?: string;
@@ -38,9 +38,9 @@ export const UNCOMMON_HUB: HubBrand = {
   tagline: "Academic operations, curriculum, cohorts and assessment in one system.",
   logo: "/logo.svg",
   accent: {
-    from: "rgba(11,42,111,0.94)",
-    mid: "rgba(29,78,216,0.92)",
-    to: "rgba(34,211,238,0.82)",
+    from: "rgba(213,229,255,0.78)",
+    mid: "rgba(240,246,255,0.62)",
+    to: "rgba(255,231,222,0.55)",
   },
 };
 

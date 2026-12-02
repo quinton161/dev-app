@@ -126,7 +126,7 @@ export default function EnrollmentManager({
               id="student-to-enroll"
               value={studentId}
               onChange={(event) => setStudentId(event.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-950 outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100"
+              className="glass-field px-4 py-3 disabled:cursor-not-allowed disabled:bg-white/40"
               disabled={students.length === 0 || isSubmitting}
             >
               <option value="">Choose a student</option>
@@ -145,7 +145,7 @@ export default function EnrollmentManager({
           <button
             type="submit"
             disabled={!studentId || isSubmitting}
-            className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
+            className="press sheen-hover rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] px-5 py-3 font-semibold text-white shadow-[0_18px_34px_-18px_rgba(29,78,216,0.95)] transition hover:brightness-[1.06] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isSubmitting ? "Enrolling..." : "Enroll student"}
           </button>
@@ -155,8 +155,10 @@ export default function EnrollmentManager({
       {message && (
         <p
           role={isError ? "alert" : "status"}
-          className={`rounded-lg p-3 text-sm ${
-            isError ? "bg-red-50 text-red-700" : "bg-green-50 text-green-700"
+          className={`rounded-2xl border p-3 text-sm backdrop-blur-md ${
+            isError
+              ? "border-rose-200/70 bg-rose-50/70 text-rose-700"
+              : "border-emerald-200/70 bg-emerald-50/70 text-emerald-700"
           }`}
         >
           {message}
@@ -164,48 +166,37 @@ export default function EnrollmentManager({
       )}
 
       {enrollments.length === 0 ? (
-        <p className="rounded-lg bg-slate-50 p-5 text-sm text-slate-600">
+        <p className="glass-tile rounded-2xl p-5 text-sm text-slate-600">
           No students are currently enrolled in this cohort.
         </p>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-slate-50 text-slate-600">
+        <div className="uhms-scroll -mx-5 overflow-x-auto sm:-mx-6">
+          <table className="uhms-table min-w-[40rem]">
+            <thead>
               <tr>
-                <th scope="col" className="px-4 py-3">
-                  Student
-                </th>
-                <th scope="col" className="px-4 py-3">
-                  Email
-                </th>
-                <th scope="col" className="px-4 py-3">
-                  Enrolled
-                </th>
-                <th scope="col" className="px-4 py-3">
-                  Action
-                </th>
+                <th scope="col">Student</th>
+                <th scope="col">Email</th>
+                <th scope="col">Enrolled</th>
+                <th scope="col">Action</th>
               </tr>
             </thead>
             <tbody>
               {enrollments.map((enrollment) => (
-                <tr
-                  key={enrollment.studentId}
-                  className="border-t border-slate-100"
-                >
-                  <td className="px-4 py-3">
+                <tr key={enrollment.studentId}>
+                  <td>
                     <Link
                       href={`/dashboard/students/${enrollment.studentId}`}
-                      className="font-semibold text-blue-700 hover:text-blue-900"
+                      className="font-semibold text-uhms-blue underline-offset-4 hover:underline"
                     >
                       {enrollment.studentCode} - {enrollment.firstName}{" "}
                       {enrollment.lastName}
                     </Link>
                   </td>
-                  <td className="px-4 py-3">{enrollment.email}</td>
-                  <td className="px-4 py-3">
+                  <td>{enrollment.email}</td>
+                  <td className="whitespace-nowrap">
                     {new Date(enrollment.enrolledAt).toLocaleDateString()}
                   </td>
-                  <td className="px-4 py-3">
+                  <td>
                     {canManage ? (
                       <div className="flex flex-wrap gap-2">
                         <button
@@ -216,7 +207,7 @@ export default function EnrollmentManager({
                               EnrollmentStatus.COMPLETED,
                             )
                           }
-                          className="rounded border border-green-300 px-2 py-1 text-xs font-medium text-green-800 hover:bg-green-50"
+                          className="press-soft rounded-xl border border-emerald-300/60 bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-500/18"
                         >
                           Complete
                         </button>
@@ -228,7 +219,7 @@ export default function EnrollmentManager({
                               EnrollmentStatus.WITHDRAWN,
                             )
                           }
-                          className="rounded border border-red-300 px-2 py-1 text-xs font-medium text-red-800 hover:bg-red-50"
+                          className="press-soft rounded-xl border border-rose-300/60 bg-rose-500/10 px-2.5 py-1 text-xs font-semibold text-rose-800 transition hover:bg-rose-500/18"
                         >
                           Withdraw
                         </button>

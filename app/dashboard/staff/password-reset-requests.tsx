@@ -76,7 +76,7 @@ export function PasswordResetRequests({
       ) : null}
 
       {requests.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-5 py-8 text-center">
+        <div className="glass-tile rounded-2xl border-dashed px-5 py-8 text-center">
           <KeyRound
             aria-hidden="true"
             className="mx-auto mb-2 text-uhms-blue"
@@ -88,12 +88,12 @@ export function PasswordResetRequests({
           </p>
         </div>
       ) : (
-        <ul className="divide-y divide-hairline">
+        <ul className="divide-y divide-white/50">
           {requests.map((request) => (
             <li key={request.id} className="py-3 first:pt-0 last:pb-0">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="font-semibold text-slate-950">{request.name}</p>
+                  <p className="font-semibold text-slate-900">{request.name}</p>
                   <p className="text-sm text-slate-600">{request.email}</p>
                   <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500">
                     <span
@@ -113,7 +113,7 @@ export function PasswordResetRequests({
                   type="button"
                   onClick={() => void issueLink(request.id)}
                   disabled={busyId === request.id}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-uhms-blue px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-800 disabled:opacity-60"
+                  className="press sheen-hover rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] font-semibold text-white shadow-[0_18px_34px_-18px_rgba(29,78,216,0.95),inset_0_1px_0_rgba(255,255,255,0.45)] transition hover:brightness-[1.06] disabled:cursor-not-allowed inline-flex shrink-0 items-center gap-1.5 px-3 py-1.5 text-xs disabled:opacity-60"
                 >
                   <KeyRound size={13} aria-hidden="true" />
                   {busyId === request.id

@@ -189,7 +189,7 @@ export function InviteStaff({ allowedRoles }: { allowedRoles: InviteRole[] }) {
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex items-center gap-2 rounded-xl bg-uhms-blue px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-800 disabled:opacity-60"
+        className="press sheen-hover rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] font-semibold text-white shadow-[0_18px_34px_-18px_rgba(29,78,216,0.95),inset_0_1px_0_rgba(255,255,255,0.45)] transition hover:brightness-[1.06] disabled:cursor-not-allowed inline-flex items-center gap-2 px-4 py-2.5 text-sm disabled:opacity-60"
       >
         <Send size={15} aria-hidden="true" />
         {submitting ? "Creating invitation..." : "Create invitation"}

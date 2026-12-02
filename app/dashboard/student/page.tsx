@@ -375,7 +375,7 @@ export default async function StudentDashboardPage() {
               }
             />
           ) : (
-            <ul className="divide-y divide-hairline">
+            <ul className="divide-y divide-white/50">
               {todaySchedule.map((lesson) => {
                 const checkIn = lesson.attendance.find(
                   (entry) => entry.checkedInAt !== null,
@@ -408,7 +408,7 @@ export default async function StudentDashboardPage() {
                 return (
                   <li key={lesson.id} className="py-4 first:pt-0 last:pb-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-sm font-semibold text-slate-950">
+                      <h3 className="text-sm font-semibold text-slate-900">
                         {lesson.title}
                       </h3>
                       <span className="rounded-full bg-uhms-blue-soft px-2 py-0.5 text-[11px] font-semibold text-uhms-blue">
@@ -462,7 +462,7 @@ export default async function StudentDashboardPage() {
           {currentModule ? (
             <div>
               <div className="flex items-baseline justify-between gap-3">
-                <p className="text-sm font-semibold text-slate-950">
+                <p className="text-sm font-semibold text-slate-900">
                   Module {currentModule.number}: {currentModule.title}
                 </p>
                 <span className="shrink-0 text-sm font-semibold text-uhms-blue tabular-nums">
@@ -549,7 +549,7 @@ export default async function StudentDashboardPage() {
               description="New lessons appear here as soon as your instructor schedules them."
             />
           ) : (
-            <ul className="divide-y divide-hairline">
+            <ul className="divide-y divide-white/50">
               {upcomingSchedule.map((lesson) => (
                 <li
                   key={lesson.id}
@@ -567,7 +567,7 @@ export default async function StudentDashboardPage() {
                     </span>
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-slate-950">
+                    <p className="truncate text-sm font-semibold text-slate-900">
                       {lesson.title}
                     </p>
                     <p className="mt-0.5 truncate text-xs text-slate-500">
@@ -600,7 +600,7 @@ export default async function StudentDashboardPage() {
               description="You have submitted every assessment currently open to you."
             />
           ) : (
-            <ul className="divide-y divide-hairline">
+            <ul className="divide-y divide-white/50">
               {pendingAssignments.slice(0, 5).map((assignment) => {
                 const isOverdue =
                   assignment.dueAt.getTime() < today.getTime();
@@ -610,7 +610,7 @@ export default async function StudentDashboardPage() {
                     className="flex items-start gap-3 py-3 first:pt-0 last:pb-0"
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-slate-950">
+                      <p className="truncate text-sm font-semibold text-slate-900">
                         {assignment.title}
                       </p>
                       <p className="mt-0.5 text-xs text-slate-500">
@@ -658,7 +658,7 @@ export default async function StudentDashboardPage() {
                 <p className="font-semibold text-amber-950">
                   {fridayTest.title}
                 </p>
-                <span className="ml-auto rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-amber-800 ring-1 ring-amber-200 ring-inset">
+                <span className="ml-auto rounded-full bg-white/60 px-2.5 py-1 text-xs font-semibold text-amber-800 ring-1 ring-amber-500/25 ring-inset backdrop-blur-md">
                   {formatDate(fridayTest.dueAt)}
                 </span>
               </div>
@@ -708,12 +708,12 @@ export default async function StudentDashboardPage() {
               description="Marks appear here as soon as your instructor grades your work."
             />
           ) : (
-            <ul className="divide-y divide-hairline">
+            <ul className="divide-y divide-white/50">
               {recentMarks.map((mark) => (
                 <li key={mark.id} className="py-3 first:pt-0 last:pb-0">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-slate-950">
+                      <p className="truncate text-sm font-semibold text-slate-900">
                         {mark.submission.assignment.title}
                       </p>
                       <p className="mt-0.5 text-xs text-slate-500">
@@ -759,7 +759,7 @@ export default async function StudentDashboardPage() {
               description="Keep submitting work and attending lessons — achievements are recorded as you progress."
             />
           ) : (
-            <ul className="divide-y divide-hairline">
+            <ul className="divide-y divide-white/50">
               {achievements.map((achievement) => (
                 <li
                   key={achievement.id}
@@ -772,7 +772,7 @@ export default async function StudentDashboardPage() {
                     <Award size={17} />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-slate-950">
+                    <p className="text-sm font-semibold text-slate-900">
                       {achievement.title}
                     </p>
                     <p className="mt-0.5 text-xs text-slate-500">
@@ -836,7 +836,7 @@ export default async function StudentDashboardPage() {
               </Link>
             </div>
           ) : (
-            <ul className="divide-y divide-hairline">
+            <ul className="divide-y divide-white/50">
               {projects.map((project) => (
                 <li
                   key={project.id}
@@ -882,7 +882,7 @@ export default async function StudentDashboardPage() {
                 header: "Cohort",
                 cell: (enrollment) => (
                   <div>
-                    <p className="font-semibold text-slate-950">
+                    <p className="font-semibold text-slate-900">
                       {enrollment.cohort.name}
                     </p>
                     <p className="mt-0.5 text-xs text-slate-500">

@@ -68,7 +68,7 @@ export default async function VerifyEmailPage({
       steps={steps}
     >
       <div className="mb-7">
-        <h2 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-[1.75rem]">
+        <h2 className="title-gradient text-2xl font-bold tracking-tight sm:text-[1.75rem]">
           Account verification
         </h2>
         <p className="mt-2 text-sm leading-6 text-slate-600">
@@ -96,7 +96,7 @@ export default async function VerifyEmailPage({
           />
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-uhms-blue px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-800"
+            className="press sheen-hover inline-flex items-center justify-center gap-2 rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_18px_34px_-18px_rgba(29,78,216,0.95)] transition hover:brightness-[1.06]"
           >
             <Search size={15} aria-hidden="true" />
             Check status
@@ -122,7 +122,7 @@ export default async function VerifyEmailPage({
           submittedAt={registration.createdAt}
         />
       ) : !hasReference ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-5 py-6 text-sm leading-6 text-slate-600">
+        <div className="glass-tile rounded-2xl border-dashed px-5 py-6 text-sm leading-6 text-slate-600">
           <p className="font-semibold text-slate-800">Where is my reference?</p>
           <p className="mt-1">
             It is shown once, right after you create your account, and you can
@@ -157,8 +157,8 @@ function StatusCard({
 }) {
   if (status === "APPROVED") {
     return (
-      <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5">
-        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-emerald-600 ring-1 ring-emerald-200">
+      <div className="rounded-2xl border border-emerald-500/25 bg-emerald-500/10 p-5 backdrop-blur-md">
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/75 text-emerald-600 ring-1 ring-emerald-500/25">
           <BadgeCheck size={22} aria-hidden="true" />
         </span>
         <h3 className="mt-3 font-semibold text-emerald-900">
@@ -170,7 +170,7 @@ function StatusCard({
         </p>
         <Link
           href="/login"
-          className="mt-4 inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700"
+          className="press mt-4 inline-flex items-center justify-center rounded-2xl border border-emerald-300/50 bg-[linear-gradient(135deg,#34d399,#059669)] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_16px_30px_-16px_rgba(5,150,105,0.9)] transition hover:brightness-105"
         >
           Sign in
         </Link>
@@ -180,8 +180,8 @@ function StatusCard({
 
   if (status === "REJECTED") {
     return (
-      <div className="rounded-2xl border border-rose-200 bg-rose-50/70 p-5">
-        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-rose-600 ring-1 ring-rose-200">
+      <div className="rounded-2xl border border-rose-500/25 bg-rose-500/10 p-5 backdrop-blur-md">
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/75 text-rose-600 ring-1 ring-rose-500/25">
           <XCircle size={22} aria-hidden="true" />
         </span>
         <h3 className="mt-3 font-semibold text-rose-900">Registration declined</h3>
@@ -192,7 +192,7 @@ function StatusCard({
         </p>
         <Link
           href="/register"
-          className="mt-4 inline-flex items-center justify-center rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-rose-800 ring-1 ring-rose-200 ring-inset transition hover:bg-rose-100"
+          className="press mt-4 inline-flex items-center justify-center rounded-2xl border border-white/80 bg-white/70 px-4 py-2.5 text-sm font-semibold text-rose-800 shadow-sm backdrop-blur-md transition hover:bg-white/90"
         >
           Start a new registration
         </Link>
@@ -201,8 +201,8 @@ function StatusCard({
   }
 
   return (
-    <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-5">
-      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-amber-600 ring-1 ring-amber-200">
+    <div className="rounded-2xl border border-amber-500/25 bg-amber-500/10 p-5 backdrop-blur-md">
+      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/75 text-amber-600 ring-1 ring-amber-500/25">
         <Clock3 size={22} aria-hidden="true" />
       </span>
       <h3 className="mt-3 font-semibold text-amber-900">
@@ -216,7 +216,7 @@ function StatusCard({
       <div className="mt-4 flex flex-wrap gap-2">
         <Link
           href="/verify-email"
-          className="inline-flex items-center gap-2 rounded-xl bg-white px-3.5 py-2 text-sm font-semibold text-amber-900 ring-1 ring-amber-200 ring-inset transition hover:bg-amber-100"
+          className="press inline-flex items-center gap-2 rounded-2xl border border-white/80 bg-white/70 px-3.5 py-2 text-sm font-semibold text-amber-900 shadow-sm backdrop-blur-md transition hover:bg-white/90"
         >
           <Search size={14} aria-hidden="true" />
           Check again

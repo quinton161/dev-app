@@ -61,13 +61,15 @@ export default function StudentForm() {
     }
   }
 
-  const inputClass =
-    "w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-950 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-100";
+  const inputClass = "glass-field px-4 py-3";
+  const labelClass = "mb-2 block text-sm font-medium text-slate-700";
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h2 className="text-xl font-bold text-slate-950">Register a student</h2>
-      <p className="mb-6 mt-2 text-sm text-slate-600">
+    <section className="glass-panel glass-sheen rounded-3xl p-5 sm:p-6">
+      <h2 className="text-xl font-bold tracking-tight text-slate-900">
+        Register a student
+      </h2>
+      <p className="mt-2 mb-6 text-sm text-slate-600">
         Create a student profile and linked login account.
       </p>
 
@@ -75,7 +77,7 @@ export default function StudentForm() {
         <div>
           <label
             htmlFor="student-first-name"
-            className="mb-2 block text-sm font-medium text-slate-700"
+            className={labelClass}
           >
             First name
           </label>
@@ -94,7 +96,7 @@ export default function StudentForm() {
         <div>
           <label
             htmlFor="student-last-name"
-            className="mb-2 block text-sm font-medium text-slate-700"
+            className={labelClass}
           >
             Last name
           </label>
@@ -113,7 +115,7 @@ export default function StudentForm() {
         <div>
           <label
             htmlFor="student-email"
-            className="mb-2 block text-sm font-medium text-slate-700"
+            className={labelClass}
           >
             Email address
           </label>
@@ -132,7 +134,7 @@ export default function StudentForm() {
         <div>
           <label
             htmlFor="student-code"
-            className="mb-2 block text-sm font-medium text-slate-700"
+            className={labelClass}
           >
             Student number
           </label>
@@ -152,7 +154,7 @@ export default function StudentForm() {
         <div className="md:col-span-2">
           <label
             htmlFor="student-password"
-            className="mb-2 block text-sm font-medium text-slate-700"
+            className={labelClass}
           >
             Temporary password
           </label>
@@ -177,8 +179,10 @@ export default function StudentForm() {
         {message && (
           <p
             role={isError ? "alert" : "status"}
-            className={`rounded-lg p-3 text-sm md:col-span-2 ${
-              isError ? "bg-red-50 text-red-700" : "bg-green-50 text-green-700"
+            className={`rounded-2xl border p-3 text-sm backdrop-blur-md md:col-span-2 ${
+              isError
+                ? "border-rose-200/70 bg-rose-50/70 text-rose-700"
+                : "border-emerald-200/70 bg-emerald-50/70 text-emerald-700"
             }`}
           >
             {message}
@@ -189,7 +193,7 @@ export default function StudentForm() {
           <button
             type="submit"
             disabled={loading}
-            className="rounded-lg bg-blue-700 px-6 py-3 font-semibold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
+            className="press sheen-hover rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] px-6 py-3 font-semibold text-white shadow-[0_20px_38px_-18px_rgba(29,78,216,0.95),inset_0_1px_0_rgba(255,255,255,0.45)] transition hover:brightness-[1.06] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? "Registering..." : "Register student"}
           </button>

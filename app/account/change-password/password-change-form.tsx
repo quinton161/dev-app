@@ -51,8 +51,7 @@ export default function PasswordChangeForm() {
     }
   }
 
-  const inputClass =
-    "w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-950 outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100";
+  const inputClass = "glass-field px-4 py-3";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
@@ -115,8 +114,10 @@ export default function PasswordChangeForm() {
       {message && (
         <p
           role={isError ? "alert" : "status"}
-          className={`rounded-lg p-3 text-sm ${
-            isError ? "bg-red-50 text-red-700" : "bg-green-50 text-green-700"
+          className={`rounded-2xl border p-3 text-sm backdrop-blur-md ${
+            isError
+              ? "border-rose-200/70 bg-rose-50/70 text-rose-700"
+              : "border-emerald-200/70 bg-emerald-50/70 text-emerald-700"
           }`}
         >
           {message}
@@ -125,7 +126,7 @@ export default function PasswordChangeForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full rounded-lg bg-blue-700 px-4 py-3 font-semibold text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
+        className="press sheen-hover w-full rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] px-4 py-3 font-semibold text-white shadow-[0_20px_38px_-18px_rgba(29,78,216,0.95),inset_0_1px_0_rgba(255,255,255,0.45)] hover:brightness-[1.06] disabled:cursor-not-allowed disabled:opacity-50"
       >
         {isSubmitting ? "Updating..." : "Change password"}
       </button>

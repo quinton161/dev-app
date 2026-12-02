@@ -210,7 +210,7 @@ export default async function AdminGradesPage() {
                 cell: (row) => (
                   <Link
                     href={`/dashboard/students/${row.id}`}
-                    className="font-semibold text-slate-950 hover:text-uhms-blue"
+                    className="font-semibold text-slate-900 hover:text-uhms-blue"
                   >
                     {row.name}
                     <span className="mt-0.5 block text-xs font-normal text-slate-500">
@@ -268,7 +268,7 @@ export default async function AdminGradesPage() {
                 cell: (row) => (
                   <Link
                     href={`/dashboard/students/${row.studentId}`}
-                    className="font-medium text-slate-950 hover:text-uhms-blue"
+                    className="font-medium text-slate-900 hover:text-uhms-blue"
                   >
                     {row.studentName}
                     <span className="mt-0.5 block text-xs font-normal text-slate-500">
@@ -294,7 +294,7 @@ export default async function AdminGradesPage() {
                 header: "Score",
                 align: "right",
                 cell: (row) => (
-                  <span className="font-semibold text-slate-950 tabular-nums">
+                  <span className="font-semibold text-slate-900 tabular-nums">
                     {row.score}
                   </span>
                 ),
@@ -347,14 +347,14 @@ export default async function AdminGradesPage() {
               description="Repository reviews appear here when students submit GitHub projects."
             />
           ) : (
-            <ul className="divide-y divide-hairline">
+            <ul className="divide-y divide-white/50">
               {projectAssessments.map((assessment) => (
                 <li
                   key={assessment.id}
                   className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-slate-950">
+                    <p className="text-sm font-semibold text-slate-900">
                       {assessment.student.user.firstName}{" "}
                       {assessment.student.user.lastName}
                       <span className="ml-2 text-xs font-normal text-slate-500">

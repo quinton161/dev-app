@@ -191,7 +191,7 @@ export default function StudentFolder({
     <div className="space-y-4">
       <nav
         aria-label="Academic folder sections"
-        className="uhms-scroll flex gap-1 overflow-x-auto rounded-2xl border border-hairline bg-surface p-2 shadow-panel"
+        className="glass-panel glass-sheen uhms-scroll flex gap-1 overflow-x-auto rounded-3xl p-2"
       >
         {sections.map((item) => {
           const Icon = item.icon;
@@ -206,7 +206,7 @@ export default function StudentFolder({
                 "inline-flex shrink-0 items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition",
                 active
                   ? "bg-uhms-blue text-white shadow-sm"
-                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
+                  : "text-slate-600 hover:bg-white/60 hover:text-slate-900",
               )}
             >
               <Icon size={14} aria-hidden="true" />
@@ -267,7 +267,7 @@ export default function StudentFolder({
                 description="Enrol this student in a cohort so lessons, assignments and attendance appear in the folder."
               />
             ) : (
-              <ul className="divide-y divide-hairline">
+              <ul className="divide-y divide-white/50">
                 {record.student.cohorts.map((cohort) => (
                   <li key={cohort.id} className="py-3 first:pt-0 last:pb-0">
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -308,7 +308,7 @@ export default function StudentFolder({
                 {record.modules.map((module) => (
                   <li key={module.id}>
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <p className="font-semibold text-slate-950">
+                      <p className="font-semibold text-slate-900">
                         Module {module.number}: {module.title}
                       </p>
                       <p className="text-xs text-slate-500">
@@ -377,7 +377,7 @@ export default function StudentFolder({
                 <ul className="space-y-3">
                   {record.achievements.map((achievement) => (
                     <li key={achievement.id}>
-                      <p className="text-sm font-semibold text-slate-950">
+                      <p className="text-sm font-semibold text-slate-900">
                         {achievement.title}
                       </p>
                       <p className="text-xs text-slate-500">
@@ -406,14 +406,14 @@ export default function StudentFolder({
                 description="Lessons appear once a teaching plan for this cohort is published."
               />
             ) : (
-              <ul className="divide-y divide-hairline">
+              <ul className="divide-y divide-white/50">
                 {record.upcoming.map((lesson) => (
                   <li
                     key={lesson.id}
                     className="flex flex-wrap items-center justify-between gap-2 py-3 first:pt-0 last:pb-0"
                   >
                     <div>
-                      <p className="text-sm font-semibold text-slate-950">
+                      <p className="text-sm font-semibold text-slate-900">
                         {lesson.title}
                       </p>
                       <p className="text-xs text-slate-500">
@@ -448,7 +448,7 @@ export default function StudentFolder({
               <div className="uhms-scroll -mx-5 overflow-x-auto sm:-mx-6">
                 <table className="w-full min-w-[44rem] text-left text-sm">
                   <thead>
-                    <tr className="border-b border-hairline text-[11px] tracking-[0.12em] text-slate-500 uppercase">
+                    <tr className="border-b border-white/50 text-[11px] tracking-[0.12em] text-slate-500 uppercase">
                       <th className="px-5 py-3">Date</th>
                       <th className="px-5 py-3">Lesson</th>
                       <th className="px-5 py-3">Attendance</th>
@@ -456,7 +456,7 @@ export default function StudentFolder({
                       <th className="px-5 py-3">Notes</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-hairline">
+                  <tbody className="divide-y divide-white/50">
                     {record.lessons.map((lesson) => (
                       <tr key={lesson.id}>
                         <td className="px-5 py-3 whitespace-nowrap text-slate-600">
@@ -595,7 +595,7 @@ export default function StudentFolder({
             <div className="uhms-scroll -mx-5 overflow-x-auto sm:-mx-6">
               <table className="w-full min-w-[44rem] text-left text-sm">
                 <thead>
-                  <tr className="border-b border-hairline text-[11px] tracking-[0.12em] text-slate-500 uppercase">
+                  <tr className="border-b border-white/50 text-[11px] tracking-[0.12em] text-slate-500 uppercase">
                     <th className="px-5 py-3">Assessment</th>
                     <th className="px-5 py-3">Due</th>
                     <th className="px-5 py-3">Status</th>
@@ -603,7 +603,7 @@ export default function StudentFolder({
                     <th className="px-5 py-3">Feedback</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-hairline">
+                <tbody className="divide-y divide-white/50">
                   {record.assignments.map((assignment) => (
                     <tr key={assignment.id}>
                       <td className="px-5 py-3">
@@ -621,7 +621,7 @@ export default function StudentFolder({
                           status={assignmentStatus(assignment.state, assignment.overdue)}
                         />
                       </td>
-                      <td className="px-5 py-3 font-semibold text-slate-950 tabular-nums">
+                      <td className="px-5 py-3 font-semibold text-slate-900 tabular-nums">
                         {assignment.score === null
                           ? "—"
                           : `${assignment.score}/${assignment.maxScore}`}
@@ -647,7 +647,7 @@ export default function StudentFolder({
             {record.feedback.length === 0 ? (
               <p className="text-sm text-slate-600">No feedback recorded yet.</p>
             ) : (
-              <ul className="divide-y divide-hairline">
+              <ul className="divide-y divide-white/50">
                 {record.feedback.map((entry) => (
                   <li key={entry.id} className="py-3 first:pt-0 last:pb-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -735,7 +735,7 @@ export default function StudentFolder({
             {record.interventions.length === 0 ? (
               <p className="text-sm text-slate-600">No support records yet.</p>
             ) : (
-              <ul className="divide-y divide-hairline">
+              <ul className="divide-y divide-white/50">
                 {record.interventions.map((intervention) => (
                   <li key={intervention.id} className="py-3 first:pt-0 last:pb-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -773,7 +773,7 @@ export default function StudentFolder({
             )}
 
             {canWrite && !isOwnProfile ? (
-              <form className="mt-4 space-y-3 border-t border-hairline pt-4" onSubmit={openIntervention}>
+              <form className="mt-4 space-y-3 border-t border-white/50 pt-4" onSubmit={openIntervention}>
                 <Field label="Concern" htmlFor="intervention-reason">
                   <textarea
                     id="intervention-reason"
@@ -820,14 +820,14 @@ export default function StudentFolder({
                 description="Upload certificates, reports or transcripts so the student's academic history is complete."
               />
             ) : (
-              <ul className="divide-y divide-hairline">
+              <ul className="divide-y divide-white/50">
                 {record.documents.map((document) => (
                   <li
                     key={document.id}
                     className="flex flex-wrap items-center justify-between gap-2 py-3 first:pt-0 last:pb-0"
                   >
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-slate-950">
+                      <p className="text-sm font-semibold text-slate-900">
                         {document.title}
                       </p>
                       <p className="text-xs text-slate-500">
@@ -931,11 +931,11 @@ function Panel({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border border-hairline bg-surface shadow-panel">
+    <section className="glass-panel glass-sheen rounded-3xl">
       {title ? (
-        <div className="flex flex-col gap-2 border-b border-hairline px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2 border-b border-white/50 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-base font-semibold text-slate-950">{title}</h2>
+            <h2 className="text-base font-semibold text-slate-900">{title}</h2>
             {description ? (
               <p className="mt-1 text-sm text-slate-600">{description}</p>
             ) : null}

@@ -243,8 +243,8 @@ export default function MarkingWorkspace({
         </p>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-hairline bg-surface p-3 shadow-panel">
-        <div className="flex rounded-xl bg-slate-100 p-1" role="tablist" aria-label="Marking view">
+      <div className="flex flex-wrap items-center justify-between gap-3 glass-panel glass-sheen rounded-3xl p-3">
+        <div className="glass-inset flex rounded-xl p-1" role="tablist" aria-label="Marking view">
           <button
             type="button"
             role="tab"
@@ -253,7 +253,7 @@ export default function MarkingWorkspace({
             className={cn(
               "rounded-lg px-3 py-1.5 text-xs font-semibold transition",
               tab === "submissions"
-                ? "bg-white text-uhms-navy shadow-sm"
+                ? "glass-strong text-uhms-navy"
                 : "text-slate-600 hover:text-slate-900",
             )}
           >
@@ -267,7 +267,7 @@ export default function MarkingWorkspace({
             className={cn(
               "rounded-lg px-3 py-1.5 text-xs font-semibold transition",
               tab === "projects"
-                ? "bg-white text-uhms-navy shadow-sm"
+                ? "glass-strong text-uhms-navy"
                 : "text-slate-600 hover:text-slate-900",
             )}
           >
@@ -280,9 +280,9 @@ export default function MarkingWorkspace({
       </div>
 
       {tab === "submissions" ? (
-        <section className="rounded-2xl border border-hairline bg-surface shadow-panel">
-          <div className="border-b border-hairline px-5 py-4">
-            <h2 className="text-base font-semibold text-slate-950">Student submissions</h2>
+        <section className="glass-panel glass-sheen rounded-3xl">
+          <div className="border-b border-white/50 px-5 py-4">
+            <h2 className="text-base font-semibold text-slate-900">Student submissions</h2>
             <p className="mt-1 text-sm text-slate-600">
               Ungraded work first. Scores above zero are saved with your feedback.
             </p>
@@ -306,7 +306,7 @@ export default function MarkingWorkspace({
                   cell: (row) => (
                     <Link
                       href={`/dashboard/students/${row.student.id}`}
-                      className="font-semibold text-slate-950 hover:text-uhms-blue"
+                      className="font-semibold text-slate-900 hover:text-uhms-blue"
                     >
                       {row.student.name}
                       <span className="mt-0.5 block text-xs font-normal text-slate-500">
@@ -354,7 +354,7 @@ export default function MarkingWorkspace({
                   header: "Score",
                   align: "right",
                   cell: (row) => (
-                    <span className="font-semibold text-slate-950 tabular-nums">
+                    <span className="font-semibold text-slate-900 tabular-nums">
                       {row.grade ? `${row.grade.score}/${row.grade.maxScore}` : "—"}
                     </span>
                   ),
@@ -405,11 +405,11 @@ export default function MarkingWorkspace({
             projects.map((item) => (
               <section
                 key={item.id}
-                className="rounded-2xl border border-hairline bg-surface p-5 shadow-panel"
+                className="glass-panel glass-sheen rounded-3xl p-5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="font-semibold text-slate-950">{item.student.name}</p>
+                    <p className="font-semibold text-slate-900">{item.student.name}</p>
                     <p className="mt-0.5 text-xs text-slate-500">
                       {item.student.studentCode} · {item.cohort?.name ?? "No cohort"} · submitted{" "}
                       {new Date(item.createdAt).toLocaleDateString("en-GB", {
@@ -488,7 +488,7 @@ export default function MarkingWorkspace({
                         }))
                       }
                       placeholder="What the project does, its main features and the data it stores."
-                      className={cn(inputClass, "mt-2 bg-white")}
+                      className={cn(inputClass, "mt-2 bg-white/70")}
                     />
                     <button
                       type="button"
@@ -570,7 +570,7 @@ export default function MarkingWorkspace({
       >
         <form id="grade-form" className="space-y-4" onSubmit={handleGrade}>
           {selected?.content ? (
-            <div className="rounded-xl bg-slate-50 p-3 text-sm whitespace-pre-wrap text-slate-700">
+            <div className="glass-tile rounded-2xl p-3 text-sm whitespace-pre-wrap text-slate-700">
               {selected.content}
             </div>
           ) : null}
@@ -634,7 +634,7 @@ export default function MarkingWorkspace({
       >
         {project?.scope ? <ProjectScopeBlock scope={project.scope} /> : null}
         {project?.assessment ? (
-          <div className="mt-3 max-h-80 overflow-y-auto rounded-xl border border-slate-200 p-3">
+          <div className="glass-tile mt-3 max-h-80 overflow-y-auto rounded-2xl p-3">
             <ProjectReviewReport review={project.assessment} />
           </div>
         ) : null}

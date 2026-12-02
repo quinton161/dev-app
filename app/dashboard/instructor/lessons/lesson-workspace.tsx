@@ -182,8 +182,8 @@ export default function LessonWorkspace({
         </p>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-hairline bg-surface p-3 shadow-panel">
-        <div className="flex rounded-xl bg-slate-100 p-1" role="tablist" aria-label="Lesson filter">
+      <div className="flex flex-wrap items-center justify-between gap-3 glass-panel glass-sheen rounded-3xl p-3">
+        <div className="glass-inset flex rounded-xl p-1" role="tablist" aria-label="Lesson filter">
           {(
             [
               { key: "upcoming", label: "Upcoming" },
@@ -200,7 +200,7 @@ export default function LessonWorkspace({
               className={cn(
                 "rounded-lg px-3 py-1.5 text-xs font-semibold transition",
                 filter === option.key
-                  ? "bg-white text-uhms-navy shadow-sm"
+                  ? "glass-strong text-uhms-navy"
                   : "text-slate-600 hover:text-slate-900",
               )}
             >
@@ -227,7 +227,7 @@ export default function LessonWorkspace({
             return (
               <li
                 key={item.id}
-                className="rounded-2xl border border-hairline bg-surface p-5 shadow-panel"
+                className="glass-panel glass-sheen rounded-3xl p-5"
               >
                 <div className="flex items-start gap-3">
                   <span
@@ -247,7 +247,7 @@ export default function LessonWorkspace({
                     </span>
                   </span>
                   <div className="min-w-0">
-                    <p className="font-semibold text-slate-950">{item.title}</p>
+                    <p className="font-semibold text-slate-900">{item.title}</p>
                     <p className="mt-0.5 text-xs text-slate-500">
                       {item.cohort.name} ({item.cohort.code}) · {item.planTitle}
                     </p>
@@ -272,7 +272,7 @@ export default function LessonWorkspace({
                 ) : null}
 
                 {item.record ? (
-                  <div className="mt-3 rounded-xl bg-slate-50 px-3 py-2 text-xs text-slate-600">
+                  <div className="glass-tile mt-3 rounded-2xl px-3 py-2 text-xs text-slate-600">
                     <p className="font-semibold text-slate-800">Recorded</p>
                     {item.record.topicsCovered.length > 0 ? (
                       <p className="mt-1">Covered: {item.record.topicsCovered.join(", ")}</p>
@@ -408,7 +408,7 @@ export default function LessonWorkspace({
           </Field>
 
           {studentsForSelected.length > 0 ? (
-            <fieldset className="rounded-xl border border-hairline p-3">
+            <fieldset className="glass-tile rounded-2xl p-3">
               <legend className="px-1 text-sm font-medium text-slate-700">Attendance</legend>
               <p className="mt-1 text-xs text-slate-500">
                 Students check themselves in from 15 minutes before the 09:30 start.
@@ -423,7 +423,7 @@ export default function LessonWorkspace({
                   return (
                     <li
                       key={student.id}
-                      className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2"
+                      className="glass-tile flex flex-wrap items-center justify-between gap-2 rounded-2xl px-3 py-2"
                     >
                       <span className="text-sm text-slate-800">
                         {student.name}
@@ -446,7 +446,7 @@ export default function LessonWorkspace({
                             [student.id]: event.target.value,
                           }))
                         }
-                        className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-800"
+                        className="glass-field rounded-xl px-2 py-1 text-xs font-medium text-slate-800"
                       >
                         <option value="">Not marked</option>
                         {attendanceOptions.map((option) => (
@@ -461,7 +461,7 @@ export default function LessonWorkspace({
               </ul>
             </fieldset>
           ) : (
-            <p className="rounded-xl bg-slate-50 px-3 py-2 text-xs text-slate-500">
+            <p className="glass-tile rounded-2xl px-3 py-2 text-xs text-slate-500">
               No active students are enrolled in this cohort yet.
             </p>
           )}
