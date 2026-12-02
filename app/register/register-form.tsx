@@ -17,6 +17,7 @@ import {
   UserPlus,
 } from "lucide-react";
 import { AuthShell, type AuthStep } from "@/src/components/uhms/auth-shell";
+import { HubPicker } from "@/src/components/uhms/hub-picker";
 import {
   AuthAlert,
   AuthCheckbox,
@@ -27,6 +28,7 @@ import {
   AuthSelect,
   AuthSubmitButton,
 } from "@/src/components/uhms/auth-fields";
+import type { HubBrand } from "@/src/lib/hubs";
 import { DIAL_CODES } from "@/src/lib/registration";
 
 const steps: AuthStep[] = [
@@ -68,7 +70,13 @@ type RegistrationResult = {
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-export function RegisterForm({ invite = "" }: { invite?: string }) {
+export function RegisterForm({
+  invite = "",
+  hub,
+}: {
+  invite?: string;
+  hub: HubBrand;
+}) {
   const inviteFromLink = invite;
 
   const [values, setValues] = useState<FormValues>({
@@ -215,14 +223,16 @@ export function RegisterForm({ invite = "" }: { invite?: string }) {
 
   return (
     <AuthShell
+      hub={hub}
       title="Start Your Journey"
-      description="Join Uncommon Hub and keep your programme, cohort and assessments together in one place."
+      description={`Join ${hub.name} and keep your programme, cohort and assessments together in one place.`}
       steps={steps}
     >
       {result ? (
         <RegistrationOutcome result={result} />
       ) : (
         <>
+          <HubPicker current={hub} prompt="Joining which hub?" />
           <AuthHeading
             title="Create your account"
             description="Student registration is open. Instructors and staff join with an invitation code issued by an administrator."
@@ -334,7 +344,7 @@ export function RegisterForm({ invite = "" }: { invite?: string }) {
               onChange={setTerms}
               error={errors.terms}
             >
-              I agree to the Uncommon Hub terms of use and privacy policy, and I
+              I agree to the {hub.name} terms of use and privacy policy, and I
               confirm that the details I have entered are accurate.
             </AuthCheckbox>
 

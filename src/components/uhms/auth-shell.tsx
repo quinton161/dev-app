@@ -4,21 +4,19 @@ import type { LucideIcon } from "lucide-react";
 import { Check, Sparkles } from "lucide-react";
 import { AmbientBackground } from "./ambient";
 import { cn } from "./cn";
+import { HubMark } from "./hub-mark";
+import { DEFAULT_HUB, type HubBrand } from "@/src/lib/hubs";
 
 export const authPanelMaxWidth = "max-w-[27rem]";
 
-export function UhmsMark({ className }: { className?: string }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={cn(
-        "flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15 text-lg font-black tracking-tight text-white ring-1 ring-white/30 backdrop-blur",
-        className,
-      )}
-    >
-      U
-    </span>
-  );
+export function UhmsMark({
+  hub = DEFAULT_HUB,
+  className,
+}: {
+  hub?: HubBrand;
+  className?: string;
+}) {
+  return <HubMark hub={hub} className={cn("h-11 w-11", className)} />;
 }
 
 export type AuthStep = {
@@ -33,11 +31,12 @@ export type AuthStep = {
  * the panels stack on small screens.
  */
 export function AuthShell({
-  eyebrow = "UNCOMMON HUB MANAGEMENT SYSTEM",
+  eyebrow,
   title,
   description,
   steps,
   footnote,
+  hub = DEFAULT_HUB,
   children,
 }: {
   eyebrow?: string;
@@ -45,12 +44,21 @@ export function AuthShell({
   description: string;
   steps: AuthStep[];
   footnote?: ReactNode;
+  hub?: HubBrand;
   children: ReactNode;
 }) {
   return (
-    <main className="relative min-h-screen lg:grid lg:grid-cols-[1.02fr_1fr] lg:gap-6 lg:p-6">
+    <main
+      className="relative min-h-screen lg:grid lg:grid-cols-[1.02fr_1fr] lg:gap-6 lg:p-6"
+      style={hub.fontFamily ? { fontFamily: hub.fontFamily } : undefined}
+    >
       <AmbientBackground />
-      <aside className="enter glass-sheen relative isolate overflow-hidden rounded-b-[2rem] bg-[linear-gradient(135deg,rgba(11,42,111,0.94)_0%,rgba(29,78,216,0.92)_52%,rgba(34,211,238,0.82)_100%)] px-6 py-8 text-white shadow-[0_30px_70px_-40px_rgba(11,42,111,0.9)] backdrop-blur-xl sm:px-10 sm:py-10 lg:flex lg:flex-col lg:justify-between lg:rounded-[2rem] lg:px-14 lg:py-12">
+      <aside
+        className="enter glass-sheen relative isolate overflow-hidden rounded-b-[2rem] px-6 py-8 text-white shadow-[0_30px_70px_-40px_rgba(11,42,111,0.9)] backdrop-blur-xl sm:px-10 sm:py-10 lg:flex lg:flex-col lg:justify-between lg:rounded-[2rem] lg:px-14 lg:py-12"
+        style={{
+          backgroundImage: `linear-gradient(135deg, ${hub.accent.from} 0%, ${hub.accent.mid} 52%, ${hub.accent.to} 100%)`,
+        }}
+      >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 opacity-[0.18]"
@@ -78,20 +86,20 @@ export function AuthShell({
             href="/login"
             className="inline-flex items-center gap-3 rounded-2xl focus-visible:outline-none"
           >
-            <UhmsMark />
+            <UhmsMark hub={hub} />
             <span className="leading-tight">
               <span className="block text-sm font-bold tracking-[0.18em] uppercase">
-                Uncommon Hub
+                {hub.name}
               </span>
               <span className="block text-[11px] font-medium tracking-wide text-blue-100">
-                Management System
+                {hub.subtitle}
               </span>
             </span>
           </Link>
 
           <p className="mt-8 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[10px] font-semibold tracking-[0.16em] text-cyan-50 uppercase ring-1 ring-white/20">
             <Sparkles size={12} aria-hidden="true" />
-            {eyebrow}
+            {eyebrow ?? hub.systemName.toUpperCase()}
           </p>
           <h1 className="mt-4 max-w-md text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
             {title}
@@ -134,8 +142,7 @@ export function AuthShell({
         <div className="relative mt-8 hidden text-[11px] text-blue-100/80 lg:block">
           {footnote ?? (
             <span>
-              Uncommon Hub · Academic operations, curriculum, cohorts and
-              assessment in one system.
+              {hub.name} · {hub.tagline}
             </span>
           )}
         </div>

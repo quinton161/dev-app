@@ -18,7 +18,9 @@ import { UserRole } from "@/src/generated/prisma/enums";
 import { cn } from "@/src/components/uhms/cn";
 import { formatLabel } from "@/src/components/uhms/primitives";
 import { AmbientBackground } from "@/src/components/uhms/ambient";
+import { HubMark } from "@/src/components/uhms/hub-mark";
 import { FloatingPanel, PageTransition } from "@/src/components/uhms/motion";
+import type { HubBrand } from "@/src/lib/hubs";
 import { flattenNav, isNavActive, navForRole } from "./dashboard-nav";
 import AssistantPanel from "./assistant-panel";
 
@@ -26,11 +28,13 @@ export default function DashboardShell({
   role,
   userName,
   userEmail,
+  hub,
   children,
 }: {
   role: UserRole;
   userName: string;
   userEmail: string;
+  hub: HubBrand;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
@@ -189,15 +193,17 @@ export default function DashboardShell({
             className="group flex items-center gap-3"
             onClick={() => setSidebarOpen(false)}
           >
-            <span className="relative flex h-9 w-9 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#3b82f6,#1d4ed8)] text-sm font-extrabold text-white shadow-[0_14px_26px_-14px_rgba(29,78,216,0.95),inset_0_1px_0_rgba(255,255,255,0.4)] transition-transform duration-200 group-hover:scale-[1.04]">
-              U
-            </span>
+            <HubMark
+              hub={hub}
+              size={36}
+              className="h-9 w-9 rounded-2xl shadow-[0_14px_26px_-14px_rgba(29,78,216,0.75)] transition-transform duration-200 group-hover:scale-[1.04]"
+            />
             <span className="leading-tight">
               <span className="block text-base font-semibold tracking-tight text-slate-900">
-                UHMS
+                {hub.name}
               </span>
               <span className="block text-[11px] font-medium tracking-wide text-slate-500">
-                Uncommon Hub
+                {hub.subtitle}
               </span>
             </span>
           </Link>
