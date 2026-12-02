@@ -6,6 +6,7 @@ import {
 } from "@/src/lib/instructor-access";
 import { parseStoredReview } from "@/src/lib/lesson-plan-draft";
 import { prisma } from "@/src/lib/prisma";
+import { activeHubFilter } from "@/src/lib/hub-access";
 import {
   INSTITUTION_TIME_ZONE,
   TIME_ZONE_OPTIONS,
@@ -15,12 +16,16 @@ import { LessonPlanWorkspace } from "./lesson-plan-workspace";
 
 export default async function LessonPlanUploadPage() {
   const session = await requireRole(teachingRoles);
+  const hubFilter = await activeHubFilter(session);
   const instructor =
     session.user.role === UserRole.INSTRUCTOR
       ? await instructorProfileFor(session.user.id)
       : null;
 
-  const cohortWhere = instructor ? { instructorId: instructor.id } : {};
+  const cohortWhere = {
+    ...hubFilter,
+    ...(instructor ? { instructorId: instructor.id } : {}),
+  };
 
   const [cohorts, curricula, uploads, account] = await Promise.all([
     prisma.cohort.findMany({
@@ -29,19 +34,41 @@ export default async function LessonPlanUploadPage() {
       select: { id: true, name: true, code: true, timeZone: true },
     }),
     prisma.curriculum.findMany({
-      where: { isActive: true },
+      where: { ...hubFilter, isActive: true },
       orderBy: { name: "asc" },
       select: { id: true, name: true, code: true, type: true },
     }),
     prisma.lessonPlanUpload.findMany({
-      where: instructor
+      where: Object.keys(hubFilter).length
         ? {
-            OR: [
-              { uploadedById: session.user.id },
-              { cohort: { instructorId: instructor.id } },
+            AND: [
+              {
+                OR: [
+                  { cohort: hubFilter },
+                  { curriculum: hubFilter },
+                  { uploadedBy: hubFilter },
+                ],
+              },
+              ...(instructor
+                ? [
+                    {
+                      OR: [
+                        { uploadedById: session.user.id },
+                        { cohort: { instructorId: instructor.id } },
+                      ],
+                    },
+                  ]
+                : []),
             ],
           }
-        : {},
+        : instructor
+          ? {
+              OR: [
+                { uploadedById: session.user.id },
+                { cohort: { instructorId: instructor.id } },
+              ],
+            }
+          : {},
       orderBy: { createdAt: "desc" },
       take: 30,
       select: {

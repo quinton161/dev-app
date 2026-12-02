@@ -9,6 +9,7 @@ import {
 } from "@/src/lib/student-record-access";
 import { recordAudit } from "@/src/lib/audit-log";
 import { createNotification } from "@/src/lib/notifications";
+import { activeHubId } from "@/src/lib/hub-access";
 
 const schema = z.object({
   kind: z.enum(["COMMENT", "ACHIEVEMENT", "SUPPORT"]).default("COMMENT"),
@@ -41,6 +42,7 @@ export async function POST(
   const allowed = await canAccessStudentRecord(
     { id: session.user.id, role: session.user.role },
     studentId,
+    await activeHubId(session),
   );
 
   if (!allowed) {

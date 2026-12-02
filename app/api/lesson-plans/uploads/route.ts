@@ -8,6 +8,7 @@ import {
   canManageLessonPlanCohort,
   requireLessonPlanStaff,
 } from "@/src/lib/lesson-plan-access";
+import { activeHubFilter } from "@/src/lib/hub-access";
 import {
   MAX_LESSON_PLAN_BYTES,
   inspectLessonPlan,
@@ -163,14 +164,15 @@ export async function POST(request: Request) {
   }
 
   try {
+    const hubFilter = await activeHubFilter(session);
     const [cohort, curriculum] = await Promise.all([
-      prisma.cohort.findUnique({
-        where: { id: cohortId },
-        select: { id: true, instructorId: true, timeZone: true },
+      prisma.cohort.findFirst({
+        where: { id: cohortId, ...hubFilter },
+        select: { id: true, hubId: true, instructorId: true, timeZone: true },
       }),
-      prisma.curriculum.findUnique({
-        where: { id: curriculumId },
-        select: { id: true, isActive: true },
+      prisma.curriculum.findFirst({
+        where: { id: curriculumId, ...hubFilter },
+        select: { id: true, hubId: true, isActive: true },
       }),
     ]);
 
@@ -184,6 +186,12 @@ export async function POST(request: Request) {
     if (!curriculum || !curriculum.isActive) {
       return NextResponse.json(
         { message: "Choose an active curriculum to match this plan against." },
+        { status: 400 },
+      );
+    }
+    if (curriculum.hubId !== cohort.hubId) {
+      return NextResponse.json(
+        { message: "Choose a curriculum from the cohort's hub." },
         { status: 400 },
       );
     }

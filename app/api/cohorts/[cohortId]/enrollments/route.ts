@@ -4,6 +4,7 @@ import { auth } from "../../../../../auth";
 import { prisma } from "@/src/lib/prisma";
 import { canManageCohorts } from "@/src/lib/cohort-access";
 import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
+import { activeHubFilter } from "@/src/lib/hub-access";
 
 const enrollmentSchema = z.object({
   studentId: z.string().trim().min(1).max(191),
@@ -56,16 +57,20 @@ export async function POST(
 
   try {
     const [cohort, student] = await Promise.all([
-      prisma.cohort.findUnique({
-        where: { id: cohortId },
-        select: { id: true },
+      prisma.cohort.findFirst({
+        where: { id: cohortId, ...(await activeHubFilter(session)) },
+        select: { id: true, hubId: true },
       }),
       prisma.student.findFirst({
         where: {
           id: studentId,
-          user: { isActive: true, role: "STUDENT" },
+          user: {
+            isActive: true,
+            role: "STUDENT",
+            ...(await activeHubFilter(session)),
+          },
         },
-        select: { id: true },
+        select: { id: true, user: { select: { hubId: true } } },
       }),
     ]);
 
@@ -76,7 +81,7 @@ export async function POST(
       );
     }
 
-    if (!student) {
+    if (!student || student.user.hubId !== cohort.hubId) {
       return NextResponse.json(
         { message: "Choose an active student account." },
         { status: 400 },

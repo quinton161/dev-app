@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { HUB_COOKIE, findHub } from "@/src/lib/hubs";
+import { APP_NAME, HUB_COOKIE, findHub } from "@/src/lib/hubs";
 import { RegisterForm } from "./register-form";
 
 export const metadata: Metadata = {
-  title: "Create your account · Uncommon Hub",
+  title: `Create your account · ${APP_NAME}`,
 };
 
 // The invite code and hub choice arrive per request, so render dynamically

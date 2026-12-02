@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import { cookies } from "next/headers";
 import { UserRole } from "@/src/generated/prisma/enums";
 import { requireRole } from "@/src/lib/authorization";
-import { HUB_COOKIE, findHub } from "@/src/lib/hubs";
+import { activeHubId } from "@/src/lib/hub-access";
+import { findHub } from "@/src/lib/hubs";
 import DashboardShell from "./dashboard-shell";
 
 export default async function DashboardLayout({
@@ -13,8 +13,8 @@ export default async function DashboardLayout({
   const session = await requireRole(Object.values(UserRole));
   const role = session.user.role;
   const userName = session.user.name ?? session.user.email ?? "User";
-  const cookieStore = await cookies();
-  const hub = findHub(cookieStore.get(HUB_COOKIE)?.value);
+  const selectedHubId = await activeHubId(session);
+  const hub = findHub(selectedHubId ?? session.user.hubId);
 
   return (
     <DashboardShell
@@ -22,6 +22,9 @@ export default async function DashboardLayout({
       userName={userName}
       userEmail={session.user.email ?? ""}
       hub={hub}
+      selectedHubId={
+        role === UserRole.SUPER_ADMIN ? selectedHubId : undefined
+      }
     >
       {children}
     </DashboardShell>

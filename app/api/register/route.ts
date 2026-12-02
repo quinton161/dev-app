@@ -6,6 +6,7 @@ import { Prisma } from "@/src/generated/prisma/client";
 import { RegistrationStatus, UserRole } from "@/src/generated/prisma/enums";
 import { passwordSchema } from "@/src/lib/password-policy";
 import { prisma } from "@/src/lib/prisma";
+import { isHubId } from "@/src/lib/hubs";
 import { clientIdentifier, consumeRateLimit } from "@/src/lib/rate-limit";
 import {
   generateCode,
@@ -41,6 +42,7 @@ const registerSchema = z
       message: "Accept the terms and privacy policy to continue.",
     }),
     invitationCode: optionalText,
+    hubId: z.string().refine(isHubId, "Choose a valid hub."),
   })
   .strict();
 
@@ -141,6 +143,7 @@ export async function POST(request: Request) {
   }
 
   const invitationCode = data.invitationCode;
+  const hubId = data.hubId;
 
   // Role always comes from the invitation record or the student default,
   // never from anything the browser posts.
@@ -170,6 +173,16 @@ export async function POST(request: Request) {
         {
           message: "This invitation was issued to a different email address.",
           errors: { invitationCode: ["Invitation code is not valid."] },
+        },
+        { status: 400 },
+      );
+    }
+
+    if (invitation.hubId !== hubId) {
+      return NextResponse.json(
+        {
+          message: "This invitation was issued for a different hub.",
+          errors: { invitationCode: ["Choose the hub named in your invitation."] },
         },
         { status: 400 },
       );
@@ -238,6 +251,7 @@ export async function POST(request: Request) {
 
       const created = await tx.user.create({
         data: {
+          hubId,
           firstName,
           lastName,
           email: data.email,

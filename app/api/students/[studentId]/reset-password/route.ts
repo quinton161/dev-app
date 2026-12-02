@@ -5,6 +5,7 @@ import { auth } from "../../../../../auth";
 import { prisma } from "@/src/lib/prisma";
 import { canManageStudentAccounts } from "@/src/lib/student-access";
 import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
+import { activeHubFilter } from "@/src/lib/hub-access";
 
 export async function POST(
   _request: Request,
@@ -32,7 +33,10 @@ export async function POST(
 
   try {
     const student = await prisma.student.findFirst({
-      where: { id: studentId, user: { isActive: true } },
+      where: {
+        id: studentId,
+        user: { isActive: true, ...(await activeHubFilter(session)) },
+      },
       select: { userId: true },
     });
 

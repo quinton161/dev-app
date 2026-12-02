@@ -397,6 +397,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 
 export const ModelName = {
+  Hub: 'Hub',
   User: 'User',
   Student: 'Student',
   Instructor: 'Instructor',
@@ -441,10 +442,84 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "student" | "instructor" | "cohort" | "enrollment" | "curriculum" | "curriculumDocument" | "curriculumModule" | "curriculumTopic" | "teachingPlan" | "teachingPlanItem" | "projectAssessment" | "lessonRecord" | "attendance" | "teachingReport" | "achievement" | "assignment" | "submission" | "registrationInvitation" | "passwordReset" | "authAttempt" | "lessonPlanUpload" | "grade" | "notification" | "notificationPreference" | "auditLog" | "studentDocument" | "instructorFeedback" | "academicIntervention"
+    modelProps: "hub" | "user" | "student" | "instructor" | "cohort" | "enrollment" | "curriculum" | "curriculumDocument" | "curriculumModule" | "curriculumTopic" | "teachingPlan" | "teachingPlanItem" | "projectAssessment" | "lessonRecord" | "attendance" | "teachingReport" | "achievement" | "assignment" | "submission" | "registrationInvitation" | "passwordReset" | "authAttempt" | "lessonPlanUpload" | "grade" | "notification" | "notificationPreference" | "auditLog" | "studentDocument" | "instructorFeedback" | "academicIntervention"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
+    Hub: {
+      payload: Prisma.$HubPayload<ExtArgs>
+      fields: Prisma.HubFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.HubFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HubPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.HubFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HubPayload>
+        }
+        findFirst: {
+          args: Prisma.HubFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HubPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.HubFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HubPayload>
+        }
+        findMany: {
+          args: Prisma.HubFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HubPayload>[]
+        }
+        create: {
+          args: Prisma.HubCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HubPayload>
+        }
+        createMany: {
+          args: Prisma.HubCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.HubCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HubPayload>[]
+        }
+        delete: {
+          args: Prisma.HubDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HubPayload>
+        }
+        update: {
+          args: Prisma.HubUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HubPayload>
+        }
+        deleteMany: {
+          args: Prisma.HubDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.HubUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.HubUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HubPayload>[]
+        }
+        upsert: {
+          args: Prisma.HubUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HubPayload>
+        }
+        aggregate: {
+          args: Prisma.HubAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateHub>
+        }
+        groupBy: {
+          args: Prisma.HubGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HubGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.HubCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HubCountAggregateOutputType> | number
+        }
+      }
+    }
     User: {
       payload: Prisma.$UserPayload<ExtArgs>
       fields: Prisma.UserFieldRefs
@@ -2630,8 +2705,20 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
+export const HubScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  city: 'city',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type HubScalarFieldEnum = (typeof HubScalarFieldEnum)[keyof typeof HubScalarFieldEnum]
+
+
 export const UserScalarFieldEnum = {
   id: 'id',
+  hubId: 'hubId',
   firstName: 'firstName',
   lastName: 'lastName',
   email: 'email',
@@ -2682,6 +2769,7 @@ export type InstructorScalarFieldEnum = (typeof InstructorScalarFieldEnum)[keyof
 
 export const CohortScalarFieldEnum = {
   id: 'id',
+  hubId: 'hubId',
   name: 'name',
   code: 'code',
   startDate: 'startDate',
@@ -2709,6 +2797,7 @@ export type EnrollmentScalarFieldEnum = (typeof EnrollmentScalarFieldEnum)[keyof
 
 export const CurriculumScalarFieldEnum = {
   id: 'id',
+  hubId: 'hubId',
   code: 'code',
   name: 'name',
   type: 'type',
@@ -2944,6 +3033,7 @@ export type SubmissionScalarFieldEnum = (typeof SubmissionScalarFieldEnum)[keyof
 
 export const RegistrationInvitationScalarFieldEnum = {
   id: 'id',
+  hubId: 'hubId',
   email: 'email',
   role: 'role',
   employeeCode: 'employeeCode',
@@ -3177,6 +3267,20 @@ export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMod
 
 
 /**
+ * Reference to a field of type 'DateTime'
+ */
+export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
+    
+
+
+/**
+ * Reference to a field of type 'DateTime[]'
+ */
+export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
  * Reference to a field of type 'Boolean'
  */
 export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
@@ -3194,20 +3298,6 @@ export type EnumUserRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
  * Reference to a field of type 'UserRole[]'
  */
 export type ListEnumUserRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserRole[]'>
-    
-
-
-/**
- * Reference to a field of type 'DateTime'
- */
-export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
-    
-
-
-/**
- * Reference to a field of type 'DateTime[]'
- */
-export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
     
 
 
@@ -3585,6 +3675,7 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
  */
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
+  hub?: Prisma.HubOmit
   user?: Prisma.UserOmit
   student?: Prisma.StudentOmit
   instructor?: Prisma.InstructorOmit

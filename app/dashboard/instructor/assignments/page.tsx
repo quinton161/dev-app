@@ -1,6 +1,7 @@
 import { UserRole } from "@/src/generated/prisma/enums";
 import { prisma } from "@/src/lib/prisma";
 import { requireRole } from "@/src/lib/authorization";
+import { activeHubFilter } from "@/src/lib/hub-access";
 import { EmptyState, PageFrame, PageHeader } from "@/src/components/uhms/primitives";
 import AssignmentManager, {
   type ManagedAssignment,
@@ -10,6 +11,7 @@ export const dynamic = "force-dynamic";
 
 export default async function InstructorAssignmentsPage() {
   const session = await requireRole([UserRole.INSTRUCTOR]);
+  const hubFilter = await activeHubFilter(session);
   const instructor = await prisma.instructor.findUnique({
     where: { userId: session.user.id },
     select: { id: true },
@@ -29,7 +31,11 @@ export default async function InstructorAssignmentsPage() {
 
   const [cohorts, curricula, assignments] = await Promise.all([
     prisma.cohort.findMany({
-      where: { instructorId: instructor.id, status: { in: ["ACTIVE", "PLANNED"] } },
+      where: {
+        ...hubFilter,
+        instructorId: instructor.id,
+        status: { in: ["ACTIVE", "PLANNED"] },
+      },
       orderBy: { name: "asc" },
       select: {
         id: true,
@@ -39,12 +45,12 @@ export default async function InstructorAssignmentsPage() {
       },
     }),
     prisma.curriculum.findMany({
-      where: { isActive: true },
+      where: { ...hubFilter, isActive: true },
       orderBy: { name: "asc" },
       select: { id: true, name: true, code: true, type: true },
     }),
     prisma.assignment.findMany({
-      where: { cohort: { instructorId: instructor.id } },
+      where: { cohort: { ...hubFilter, instructorId: instructor.id } },
       orderBy: { dueAt: "desc" },
       include: {
         cohort: { select: { id: true, name: true, code: true } },

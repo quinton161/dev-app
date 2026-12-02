@@ -3,6 +3,7 @@ import { UserRole } from "@/src/generated/prisma/enums";
 import { prisma } from "@/src/lib/prisma";
 import { requireRole } from "@/src/lib/authorization";
 import { academicTrackingSummary } from "@/src/lib/academic-alerts";
+import { activeHubFilter } from "@/src/lib/hub-access";
 import {
   MetricCard,
   PageFrame,
@@ -24,19 +25,22 @@ export default async function AcademicTrackingPage({
 }: {
   searchParams: Promise<{ cohort?: string; instructor?: string }>;
 }) {
-  await requireRole([
+  const session = await requireRole([
     UserRole.SUPER_ADMIN,
     UserRole.ADMIN,
     UserRole.ACADEMIC_COORDINATOR,
   ]);
+  const hubFilter = await activeHubFilter(session);
   const filters = await searchParams;
 
   const [cohorts, instructors] = await Promise.all([
     prisma.cohort.findMany({
+      where: hubFilter,
       orderBy: { name: "asc" },
       select: { id: true, name: true, code: true },
     }),
     prisma.instructor.findMany({
+      where: { user: hubFilter },
       orderBy: { user: { lastName: "asc" } },
       select: {
         id: true,
@@ -53,19 +57,17 @@ export default async function AcademicTrackingPage({
     : null;
 
   const cohortFilter = selectedCohort
-    ? { id: selectedCohort.id }
+    ? { ...hubFilter, id: selectedCohort.id }
     : selectedInstructor
-      ? { instructorId: selectedInstructor.id }
-      : {};
+      ? { ...hubFilter, instructorId: selectedInstructor.id }
+      : hubFilter;
 
-  const cohortIds = selectedCohort || selectedInstructor
-    ? (
-        await prisma.cohort.findMany({
-          where: cohortFilter,
-          select: { id: true },
-        })
-      ).map((cohort) => cohort.id)
-    : null;
+  const cohortIds = (
+    await prisma.cohort.findMany({
+      where: cohortFilter,
+      select: { id: true },
+    })
+  ).map((cohort) => cohort.id);
 
   const today = startOfToday();
   const weekAhead = new Date(today.getTime() + 7 * 86_400_000);
@@ -76,15 +78,13 @@ export default async function AcademicTrackingPage({
       prisma.submission.count({
         where: {
           status: "SUBMITTED",
-          ...(cohortIds ? { assignment: { cohortId: { in: cohortIds } } } : {}),
+          assignment: { cohortId: { in: cohortIds } },
         },
       }),
       prisma.projectAssessment.count({
         where: {
           status: { not: "REVIEWED" },
-          ...(cohortIds
-            ? { student: { enrollments: { some: { cohortId: { in: cohortIds } } } } }
-            : {}),
+          student: { enrollments: { some: { cohortId: { in: cohortIds } } } },
         },
       }),
       prisma.assignment.count({
@@ -92,18 +92,21 @@ export default async function AcademicTrackingPage({
           kind: "WEEKLY_TEST",
           status: "PUBLISHED",
           dueAt: { gte: today, lte: weekAhead },
-          ...(cohortIds ? { cohortId: { in: cohortIds } } : {}),
+          cohortId: { in: cohortIds },
         },
       }),
       prisma.teachingPlanItem.count({
         where: {
           date: { lt: today },
           record: { is: null },
-          ...(cohortIds ? { plan: { cohortId: { in: cohortIds } } } : {}),
+          plan: { cohortId: { in: cohortIds } },
         },
       }),
-      prisma.curriculumTopic.count({ where: { archivedAt: null } }),
+      prisma.curriculumTopic.count({
+        where: { archivedAt: null, module: { curriculum: hubFilter } },
+      }),
       prisma.auditLog.findMany({
+        where: { actor: hubFilter },
         orderBy: { createdAt: "desc" },
         take: 12,
         select: {
@@ -117,7 +120,11 @@ export default async function AcademicTrackingPage({
     ]);
 
   const deliveredTopics = await prisma.teachingPlanItem.findMany({
-    where: { topicId: { not: null }, record: { status: "COMPLETED" } },
+    where: {
+      topicId: { not: null },
+      record: { status: "COMPLETED" },
+      plan: { cohortId: { in: cohortIds } },
+    },
     distinct: ["topicId"],
     select: { topicId: true },
   });

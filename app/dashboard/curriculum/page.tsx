@@ -2,6 +2,7 @@ import { CurriculumType, UserRole } from "@/src/generated/prisma/enums";
 import { prisma } from "@/src/lib/prisma";
 import { canManageCurriculum } from "@/src/lib/curriculum-access";
 import { requireRole } from "@/src/lib/authorization";
+import { activeHubFilter } from "@/src/lib/hub-access";
 import CurriculumDocuments, {
   type CurriculumDocumentRow,
 } from "./curriculum-documents";
@@ -25,17 +26,21 @@ const allowedRoles: UserRole[] = [
 export default async function CurriculumPage() {
   const session = await requireRole(allowedRoles);
   const canManage = canManageCurriculum(session.user.role);
+  const hubFilter = await activeHubFilter(session);
   const [curriculumRecords, studentRecords, documentRecords] = await Promise.all([
     prisma.curriculum.findMany({
-      where: canManage
-        ? {}
-        : {
+      where: {
+        ...hubFilter,
+        ...(canManage
+          ? {}
+          : {
             isActive: true,
             OR: [
               { type: CurriculumType.CRASH_COURSE },
               { students: { some: { userId: session.user.id } } },
             ],
-          },
+          }),
+      },
       orderBy: [{ type: "asc" }, { name: "asc" }],
       select: {
         id: true,
@@ -71,6 +76,7 @@ export default async function CurriculumPage() {
     }),
     canManage
       ? prisma.student.findMany({
+          where: { user: hubFilter },
           orderBy: [
             { user: { lastName: "asc" } },
             { studentCode: "asc" },
@@ -86,6 +92,7 @@ export default async function CurriculumPage() {
       : Promise.resolve([]),
     canManage
       ? prisma.curriculumDocument.findMany({
+          where: { uploadedBy: hubFilter },
           orderBy: { createdAt: "desc" },
           select: {
             id: true,

@@ -11,6 +11,7 @@ import {
   readGeminiText,
   requestGeminiContent,
 } from "@/src/lib/gemini";
+import { activeHubFilter } from "@/src/lib/hub-access";
 
 const generateSchema = z.object({
   cohortId: z.string().trim().min(1),
@@ -42,17 +43,19 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   const cohortId = url.searchParams.get("cohortId");
   try {
+    const hubFilter = await activeHubFilter(authorization.session);
     const where =
       authorization.session.user.role === UserRole.INSTRUCTOR
         ? {
             cohort: {
+              ...hubFilter,
               instructor: { userId: authorization.session.user.id },
               ...(cohortId ? { id: cohortId } : {}),
             },
           }
         : cohortId
-          ? { cohortId }
-          : {};
+          ? { cohortId, cohort: hubFilter }
+          : { cohort: hubFilter };
     const plans = await prisma.teachingPlan.findMany({
       where,
       orderBy: { weekStart: "desc" },
@@ -122,11 +125,19 @@ export async function POST(request: Request) {
   }
 
   try {
+    const hubFilter = await activeHubFilter(authorization.session);
     const [cohort, curriculum] = await Promise.all([
-      prisma.cohort.findUnique({
-        where: { id: cohortId },
+      prisma.cohort.findFirst({
+        where: {
+          id: cohortId,
+          ...hubFilter,
+          ...(authorization.session.user.role === UserRole.INSTRUCTOR
+            ? { instructor: { userId: authorization.session.user.id } }
+            : {}),
+        },
         select: {
           id: true,
+          hubId: true,
           name: true,
           code: true,
           timeZone: true,
@@ -134,10 +145,11 @@ export async function POST(request: Request) {
           instructor: { select: { userId: true } },
         },
       }),
-      prisma.curriculum.findUnique({
-        where: { id: curriculumId },
+      prisma.curriculum.findFirst({
+        where: { id: curriculumId, ...hubFilter },
         select: {
           id: true,
+          hubId: true,
           name: true,
           type: true,
           modules: {
@@ -183,6 +195,12 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { message: "Curriculum not found." },
         { status: 404 },
+      );
+    }
+    if (curriculum.hubId !== cohort.hubId) {
+      return NextResponse.json(
+        { message: "Choose a curriculum from the cohort's hub." },
+        { status: 400 },
       );
     }
 

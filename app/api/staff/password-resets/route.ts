@@ -3,6 +3,7 @@ import { auth } from "../../../../auth";
 import { PasswordResetStatus, UserRole } from "@/src/generated/prisma/enums";
 import { prisma } from "@/src/lib/prisma";
 import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
+import { activeHubFilter } from "@/src/lib/hub-access";
 
 const resetRoles: UserRole[] = [UserRole.SUPER_ADMIN, UserRole.ADMIN];
 
@@ -28,6 +29,7 @@ export async function GET() {
   try {
     const requests = await prisma.passwordReset.findMany({
       where: {
+        user: await activeHubFilter(session),
         status: {
           in: [PasswordResetStatus.REQUESTED, PasswordResetStatus.ISSUED],
         },

@@ -5,6 +5,7 @@ import { auth } from "../../../auth";
 import { Prisma } from "@/src/generated/prisma/client";
 import { UserRole } from "@/src/generated/prisma/enums";
 import { prisma } from "@/src/lib/prisma";
+import { activeHubFilter, activeHubId } from "@/src/lib/hub-access";
 import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
 
 const staffRoles = [
@@ -89,7 +90,10 @@ export async function GET() {
 
   try {
     const staff = await prisma.user.findMany({
-      where: { role: { in: [...staffRoles] } },
+      where: {
+        role: { in: [...staffRoles] },
+        ...(await activeHubFilter(session)),
+      },
       orderBy: { createdAt: "desc" },
       select: {
         id: true,
@@ -171,9 +175,18 @@ export async function POST(request: Request) {
   }
 
   try {
+    const hubId = await activeHubId(session);
+    if (!hubId) {
+      return NextResponse.json(
+        { message: "Choose a hub before creating a staff account." },
+        { status: 400 },
+      );
+    }
+
     const passwordHash = await bcrypt.hash(data.password, 12);
     const user = await prisma.user.create({
       data: {
+        hubId,
         firstName: data.firstName,
         lastName: data.lastName,
         email: data.email,

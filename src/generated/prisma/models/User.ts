@@ -26,6 +26,7 @@ export type AggregateUser = {
 
 export type UserMinAggregateOutputType = {
   id: string | null
+  hubId: string | null
   firstName: string | null
   lastName: string | null
   email: string | null
@@ -50,6 +51,7 @@ export type UserMinAggregateOutputType = {
 
 export type UserMaxAggregateOutputType = {
   id: string | null
+  hubId: string | null
   firstName: string | null
   lastName: string | null
   email: string | null
@@ -74,6 +76,7 @@ export type UserMaxAggregateOutputType = {
 
 export type UserCountAggregateOutputType = {
   id: number
+  hubId: number
   firstName: number
   lastName: number
   email: number
@@ -100,6 +103,7 @@ export type UserCountAggregateOutputType = {
 
 export type UserMinAggregateInputType = {
   id?: true
+  hubId?: true
   firstName?: true
   lastName?: true
   email?: true
@@ -124,6 +128,7 @@ export type UserMinAggregateInputType = {
 
 export type UserMaxAggregateInputType = {
   id?: true
+  hubId?: true
   firstName?: true
   lastName?: true
   email?: true
@@ -148,6 +153,7 @@ export type UserMaxAggregateInputType = {
 
 export type UserCountAggregateInputType = {
   id?: true
+  hubId?: true
   firstName?: true
   lastName?: true
   email?: true
@@ -245,6 +251,7 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 
 export type UserGroupByOutputType = {
   id: string
+  hubId: string
   firstName: string
   lastName: string
   email: string
@@ -290,6 +297,7 @@ export type UserWhereInput = {
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   id?: Prisma.StringFilter<"User"> | string
+  hubId?: Prisma.StringFilter<"User"> | string
   firstName?: Prisma.StringFilter<"User"> | string
   lastName?: Prisma.StringFilter<"User"> | string
   email?: Prisma.StringFilter<"User"> | string
@@ -310,6 +318,7 @@ export type UserWhereInput = {
   deactivationReason?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  hub?: Prisma.XOR<Prisma.HubScalarRelationFilter, Prisma.HubWhereInput>
   student?: Prisma.XOR<Prisma.StudentNullableScalarRelationFilter, Prisma.StudentWhereInput> | null
   instructor?: Prisma.XOR<Prisma.InstructorNullableScalarRelationFilter, Prisma.InstructorWhereInput> | null
   curriculumDocuments?: Prisma.CurriculumDocumentListRelationFilter
@@ -332,6 +341,7 @@ export type UserWhereInput = {
 
 export type UserOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  hubId?: Prisma.SortOrder
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   email?: Prisma.SortOrder
@@ -352,6 +362,7 @@ export type UserOrderByWithRelationInput = {
   deactivationReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  hub?: Prisma.HubOrderByWithRelationInput
   student?: Prisma.StudentOrderByWithRelationInput
   instructor?: Prisma.InstructorOrderByWithRelationInput
   curriculumDocuments?: Prisma.CurriculumDocumentOrderByRelationAggregateInput
@@ -380,6 +391,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
+  hubId?: Prisma.StringFilter<"User"> | string
   firstName?: Prisma.StringFilter<"User"> | string
   lastName?: Prisma.StringFilter<"User"> | string
   passwordHash?: Prisma.StringFilter<"User"> | string
@@ -397,6 +409,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   deactivationReason?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  hub?: Prisma.XOR<Prisma.HubScalarRelationFilter, Prisma.HubWhereInput>
   student?: Prisma.XOR<Prisma.StudentNullableScalarRelationFilter, Prisma.StudentWhereInput> | null
   instructor?: Prisma.XOR<Prisma.InstructorNullableScalarRelationFilter, Prisma.InstructorWhereInput> | null
   curriculumDocuments?: Prisma.CurriculumDocumentListRelationFilter
@@ -419,6 +432,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
 
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  hubId?: Prisma.SortOrder
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   email?: Prisma.SortOrder
@@ -449,6 +463,7 @@ export type UserScalarWhereWithAggregatesInput = {
   OR?: Prisma.UserScalarWhereWithAggregatesInput[]
   NOT?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"User"> | string
+  hubId?: Prisma.StringWithAggregatesFilter<"User"> | string
   firstName?: Prisma.StringWithAggregatesFilter<"User"> | string
   lastName?: Prisma.StringWithAggregatesFilter<"User"> | string
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
@@ -493,6 +508,7 @@ export type UserCreateInput = {
   deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutUsersInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   instructor?: Prisma.InstructorCreateNestedOneWithoutUserInput
   curriculumDocuments?: Prisma.CurriculumDocumentCreateNestedManyWithoutUploadedByInput
@@ -515,6 +531,7 @@ export type UserCreateInput = {
 
 export type UserUncheckedCreateInput = {
   id?: string
+  hubId: string
   firstName: string
   lastName: string
   email: string
@@ -577,6 +594,7 @@ export type UserUpdateInput = {
   deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutUsersNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   instructor?: Prisma.InstructorUpdateOneWithoutUserNestedInput
   curriculumDocuments?: Prisma.CurriculumDocumentUpdateManyWithoutUploadedByNestedInput
@@ -599,6 +617,7 @@ export type UserUpdateInput = {
 
 export type UserUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -641,6 +660,7 @@ export type UserUncheckedUpdateInput = {
 
 export type UserCreateManyInput = {
   id?: string
+  hubId: string
   firstName: string
   lastName: string
   email: string
@@ -689,6 +709,7 @@ export type UserUpdateManyMutationInput = {
 
 export type UserUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -711,8 +732,19 @@ export type UserUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type UserListRelationFilter = {
+  every?: Prisma.UserWhereInput
+  some?: Prisma.UserWhereInput
+  none?: Prisma.UserWhereInput
+}
+
+export type UserOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
 export type UserCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  hubId?: Prisma.SortOrder
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   email?: Prisma.SortOrder
@@ -737,6 +769,7 @@ export type UserCountOrderByAggregateInput = {
 
 export type UserMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  hubId?: Prisma.SortOrder
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   email?: Prisma.SortOrder
@@ -761,6 +794,7 @@ export type UserMaxOrderByAggregateInput = {
 
 export type UserMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  hubId?: Prisma.SortOrder
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   email?: Prisma.SortOrder
@@ -793,8 +827,46 @@ export type UserNullableScalarRelationFilter = {
   isNot?: Prisma.UserWhereInput | null
 }
 
-export type StringFieldUpdateOperationsInput = {
-  set?: string
+export type UserCreateNestedManyWithoutHubInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutHubInput, Prisma.UserUncheckedCreateWithoutHubInput> | Prisma.UserCreateWithoutHubInput[] | Prisma.UserUncheckedCreateWithoutHubInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutHubInput | Prisma.UserCreateOrConnectWithoutHubInput[]
+  createMany?: Prisma.UserCreateManyHubInputEnvelope
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+}
+
+export type UserUncheckedCreateNestedManyWithoutHubInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutHubInput, Prisma.UserUncheckedCreateWithoutHubInput> | Prisma.UserCreateWithoutHubInput[] | Prisma.UserUncheckedCreateWithoutHubInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutHubInput | Prisma.UserCreateOrConnectWithoutHubInput[]
+  createMany?: Prisma.UserCreateManyHubInputEnvelope
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+}
+
+export type UserUpdateManyWithoutHubNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutHubInput, Prisma.UserUncheckedCreateWithoutHubInput> | Prisma.UserCreateWithoutHubInput[] | Prisma.UserUncheckedCreateWithoutHubInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutHubInput | Prisma.UserCreateOrConnectWithoutHubInput[]
+  upsert?: Prisma.UserUpsertWithWhereUniqueWithoutHubInput | Prisma.UserUpsertWithWhereUniqueWithoutHubInput[]
+  createMany?: Prisma.UserCreateManyHubInputEnvelope
+  set?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  disconnect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  delete?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  update?: Prisma.UserUpdateWithWhereUniqueWithoutHubInput | Prisma.UserUpdateWithWhereUniqueWithoutHubInput[]
+  updateMany?: Prisma.UserUpdateManyWithWhereWithoutHubInput | Prisma.UserUpdateManyWithWhereWithoutHubInput[]
+  deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+}
+
+export type UserUncheckedUpdateManyWithoutHubNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutHubInput, Prisma.UserUncheckedCreateWithoutHubInput> | Prisma.UserCreateWithoutHubInput[] | Prisma.UserUncheckedCreateWithoutHubInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutHubInput | Prisma.UserCreateOrConnectWithoutHubInput[]
+  upsert?: Prisma.UserUpsertWithWhereUniqueWithoutHubInput | Prisma.UserUpsertWithWhereUniqueWithoutHubInput[]
+  createMany?: Prisma.UserCreateManyHubInputEnvelope
+  set?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  disconnect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  delete?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  update?: Prisma.UserUpdateWithWhereUniqueWithoutHubInput | Prisma.UserUpdateWithWhereUniqueWithoutHubInput[]
+  updateMany?: Prisma.UserUpdateManyWithWhereWithoutHubInput | Prisma.UserUpdateManyWithWhereWithoutHubInput[]
+  deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
 }
 
 export type BoolFieldUpdateOperationsInput = {
@@ -815,10 +887,6 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
 
 export type EnumRegistrationStatusFieldUpdateOperationsInput = {
   set?: $Enums.RegistrationStatus
-}
-
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
 }
 
 export type UserCreateNestedOneWithoutStudentInput = {
@@ -1079,6 +1147,144 @@ export type UserUpdateOneRequiredWithoutInterventionsOpenedNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutInterventionsOpenedInput, Prisma.UserUpdateWithoutInterventionsOpenedInput>, Prisma.UserUncheckedUpdateWithoutInterventionsOpenedInput>
 }
 
+export type UserCreateWithoutHubInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  mustChangePassword?: boolean
+  role?: $Enums.UserRole
+  isActive?: boolean
+  phone?: string | null
+  phoneCountry?: string | null
+  username?: string | null
+  emailVerifiedAt?: Date | string | null
+  termsAcceptedAt?: Date | string | null
+  registrationStatus?: $Enums.RegistrationStatus
+  registrationRef?: string | null
+  reviewedAt?: Date | string | null
+  timeZone?: string | null
+  deletedAt?: Date | string | null
+  deactivationReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  student?: Prisma.StudentCreateNestedOneWithoutUserInput
+  instructor?: Prisma.InstructorCreateNestedOneWithoutUserInput
+  curriculumDocuments?: Prisma.CurriculumDocumentCreateNestedManyWithoutUploadedByInput
+  authoredAssignments?: Prisma.AssignmentCreateNestedManyWithoutCreatedByInput
+  gradedSubmissions?: Prisma.GradeCreateNestedManyWithoutGradedByInput
+  lessonRecords?: Prisma.LessonRecordCreateNestedManyWithoutRecordedByInput
+  achievementsAwarded?: Prisma.AchievementCreateNestedManyWithoutAwardedByInput
+  projectReviews?: Prisma.ProjectAssessmentCreateNestedManyWithoutReviewedByInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  invitationsIssued?: Prisma.RegistrationInvitationCreateNestedManyWithoutCreatedByInput
+  invitationsAccepted?: Prisma.RegistrationInvitationCreateNestedManyWithoutAcceptedByInput
+  lessonPlanUploads?: Prisma.LessonPlanUploadCreateNestedManyWithoutUploadedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  auditEntries?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  uploadedDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutUploadedByInput
+  feedbackAuthored?: Prisma.InstructorFeedbackCreateNestedManyWithoutAuthorInput
+  interventionsOpened?: Prisma.AcademicInterventionCreateNestedManyWithoutOpenedByInput
+}
+
+export type UserUncheckedCreateWithoutHubInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  mustChangePassword?: boolean
+  role?: $Enums.UserRole
+  isActive?: boolean
+  phone?: string | null
+  phoneCountry?: string | null
+  username?: string | null
+  emailVerifiedAt?: Date | string | null
+  termsAcceptedAt?: Date | string | null
+  registrationStatus?: $Enums.RegistrationStatus
+  registrationRef?: string | null
+  reviewedAt?: Date | string | null
+  timeZone?: string | null
+  deletedAt?: Date | string | null
+  deactivationReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  student?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
+  instructor?: Prisma.InstructorUncheckedCreateNestedOneWithoutUserInput
+  curriculumDocuments?: Prisma.CurriculumDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  authoredAssignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutCreatedByInput
+  gradedSubmissions?: Prisma.GradeUncheckedCreateNestedManyWithoutGradedByInput
+  lessonRecords?: Prisma.LessonRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  achievementsAwarded?: Prisma.AchievementUncheckedCreateNestedManyWithoutAwardedByInput
+  projectReviews?: Prisma.ProjectAssessmentUncheckedCreateNestedManyWithoutReviewedByInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  invitationsIssued?: Prisma.RegistrationInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  invitationsAccepted?: Prisma.RegistrationInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  lessonPlanUploads?: Prisma.LessonPlanUploadUncheckedCreateNestedManyWithoutUploadedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  auditEntries?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  uploadedDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  feedbackAuthored?: Prisma.InstructorFeedbackUncheckedCreateNestedManyWithoutAuthorInput
+  interventionsOpened?: Prisma.AcademicInterventionUncheckedCreateNestedManyWithoutOpenedByInput
+}
+
+export type UserCreateOrConnectWithoutHubInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutHubInput, Prisma.UserUncheckedCreateWithoutHubInput>
+}
+
+export type UserCreateManyHubInputEnvelope = {
+  data: Prisma.UserCreateManyHubInput | Prisma.UserCreateManyHubInput[]
+  skipDuplicates?: boolean
+}
+
+export type UserUpsertWithWhereUniqueWithoutHubInput = {
+  where: Prisma.UserWhereUniqueInput
+  update: Prisma.XOR<Prisma.UserUpdateWithoutHubInput, Prisma.UserUncheckedUpdateWithoutHubInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutHubInput, Prisma.UserUncheckedCreateWithoutHubInput>
+}
+
+export type UserUpdateWithWhereUniqueWithoutHubInput = {
+  where: Prisma.UserWhereUniqueInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutHubInput, Prisma.UserUncheckedUpdateWithoutHubInput>
+}
+
+export type UserUpdateManyWithWhereWithoutHubInput = {
+  where: Prisma.UserScalarWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateManyMutationInput, Prisma.UserUncheckedUpdateManyWithoutHubInput>
+}
+
+export type UserScalarWhereInput = {
+  AND?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+  OR?: Prisma.UserScalarWhereInput[]
+  NOT?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+  id?: Prisma.StringFilter<"User"> | string
+  hubId?: Prisma.StringFilter<"User"> | string
+  firstName?: Prisma.StringFilter<"User"> | string
+  lastName?: Prisma.StringFilter<"User"> | string
+  email?: Prisma.StringFilter<"User"> | string
+  passwordHash?: Prisma.StringFilter<"User"> | string
+  mustChangePassword?: Prisma.BoolFilter<"User"> | boolean
+  role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
+  isActive?: Prisma.BoolFilter<"User"> | boolean
+  phone?: Prisma.StringNullableFilter<"User"> | string | null
+  phoneCountry?: Prisma.StringNullableFilter<"User"> | string | null
+  username?: Prisma.StringNullableFilter<"User"> | string | null
+  emailVerifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  termsAcceptedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  registrationStatus?: Prisma.EnumRegistrationStatusFilter<"User"> | $Enums.RegistrationStatus
+  registrationRef?: Prisma.StringNullableFilter<"User"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  timeZone?: Prisma.StringNullableFilter<"User"> | string | null
+  deletedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  deactivationReason?: Prisma.StringNullableFilter<"User"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+}
+
 export type UserCreateWithoutStudentInput = {
   id?: string
   firstName: string
@@ -1101,6 +1307,7 @@ export type UserCreateWithoutStudentInput = {
   deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutUsersInput
   instructor?: Prisma.InstructorCreateNestedOneWithoutUserInput
   curriculumDocuments?: Prisma.CurriculumDocumentCreateNestedManyWithoutUploadedByInput
   authoredAssignments?: Prisma.AssignmentCreateNestedManyWithoutCreatedByInput
@@ -1122,6 +1329,7 @@ export type UserCreateWithoutStudentInput = {
 
 export type UserUncheckedCreateWithoutStudentInput = {
   id?: string
+  hubId: string
   firstName: string
   lastName: string
   email: string
@@ -1199,6 +1407,7 @@ export type UserUpdateWithoutStudentInput = {
   deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutUsersNestedInput
   instructor?: Prisma.InstructorUpdateOneWithoutUserNestedInput
   curriculumDocuments?: Prisma.CurriculumDocumentUpdateManyWithoutUploadedByNestedInput
   authoredAssignments?: Prisma.AssignmentUpdateManyWithoutCreatedByNestedInput
@@ -1220,6 +1429,7 @@ export type UserUpdateWithoutStudentInput = {
 
 export type UserUncheckedUpdateWithoutStudentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1281,6 +1491,7 @@ export type UserCreateWithoutInstructorInput = {
   deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutUsersInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   curriculumDocuments?: Prisma.CurriculumDocumentCreateNestedManyWithoutUploadedByInput
   authoredAssignments?: Prisma.AssignmentCreateNestedManyWithoutCreatedByInput
@@ -1302,6 +1513,7 @@ export type UserCreateWithoutInstructorInput = {
 
 export type UserUncheckedCreateWithoutInstructorInput = {
   id?: string
+  hubId: string
   firstName: string
   lastName: string
   email: string
@@ -1379,6 +1591,7 @@ export type UserUpdateWithoutInstructorInput = {
   deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutUsersNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   curriculumDocuments?: Prisma.CurriculumDocumentUpdateManyWithoutUploadedByNestedInput
   authoredAssignments?: Prisma.AssignmentUpdateManyWithoutCreatedByNestedInput
@@ -1400,6 +1613,7 @@ export type UserUpdateWithoutInstructorInput = {
 
 export type UserUncheckedUpdateWithoutInstructorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1461,6 +1675,7 @@ export type UserCreateWithoutCurriculumDocumentsInput = {
   deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutUsersInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   instructor?: Prisma.InstructorCreateNestedOneWithoutUserInput
   authoredAssignments?: Prisma.AssignmentCreateNestedManyWithoutCreatedByInput
@@ -1482,6 +1697,7 @@ export type UserCreateWithoutCurriculumDocumentsInput = {
 
 export type UserUncheckedCreateWithoutCurriculumDocumentsInput = {
   id?: string
+  hubId: string
   firstName: string
   lastName: string
   email: string
@@ -1559,6 +1775,7 @@ export type UserUpdateWithoutCurriculumDocumentsInput = {
   deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutUsersNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   instructor?: Prisma.InstructorUpdateOneWithoutUserNestedInput
   authoredAssignments?: Prisma.AssignmentUpdateManyWithoutCreatedByNestedInput
@@ -1580,6 +1797,7 @@ export type UserUpdateWithoutCurriculumDocumentsInput = {
 
 export type UserUncheckedUpdateWithoutCurriculumDocumentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1641,6 +1859,7 @@ export type UserCreateWithoutProjectReviewsInput = {
   deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutUsersInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   instructor?: Prisma.InstructorCreateNestedOneWithoutUserInput
   curriculumDocuments?: Prisma.CurriculumDocumentCreateNestedManyWithoutUploadedByInput
@@ -1662,6 +1881,7 @@ export type UserCreateWithoutProjectReviewsInput = {
 
 export type UserUncheckedCreateWithoutProjectReviewsInput = {
   id?: string
+  hubId: string
   firstName: string
   lastName: string
   email: string
@@ -1739,6 +1959,7 @@ export type UserUpdateWithoutProjectReviewsInput = {
   deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutUsersNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   instructor?: Prisma.InstructorUpdateOneWithoutUserNestedInput
   curriculumDocuments?: Prisma.CurriculumDocumentUpdateManyWithoutUploadedByNestedInput
@@ -1760,6 +1981,7 @@ export type UserUpdateWithoutProjectReviewsInput = {
 
 export type UserUncheckedUpdateWithoutProjectReviewsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1821,6 +2043,7 @@ export type UserCreateWithoutLessonRecordsInput = {
   deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutUsersInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   instructor?: Prisma.InstructorCreateNestedOneWithoutUserInput
   curriculumDocuments?: Prisma.CurriculumDocumentCreateNestedManyWithoutUploadedByInput
@@ -1842,6 +2065,7 @@ export type UserCreateWithoutLessonRecordsInput = {
 
 export type UserUncheckedCreateWithoutLessonRecordsInput = {
   id?: string
+  hubId: string
   firstName: string
   lastName: string
   email: string
@@ -1919,6 +2143,7 @@ export type UserUpdateWithoutLessonRecordsInput = {
   deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutUsersNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   instructor?: Prisma.InstructorUpdateOneWithoutUserNestedInput
   curriculumDocuments?: Prisma.CurriculumDocumentUpdateManyWithoutUploadedByNestedInput
@@ -1940,6 +2165,7 @@ export type UserUpdateWithoutLessonRecordsInput = {
 
 export type UserUncheckedUpdateWithoutLessonRecordsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2001,6 +2227,7 @@ export type UserCreateWithoutAchievementsAwardedInput = {
   deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutUsersInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   instructor?: Prisma.InstructorCreateNestedOneWithoutUserInput
   curriculumDocuments?: Prisma.CurriculumDocumentCreateNestedManyWithoutUploadedByInput
@@ -2022,6 +2249,7 @@ export type UserCreateWithoutAchievementsAwardedInput = {
 
 export type UserUncheckedCreateWithoutAchievementsAwardedInput = {
   id?: string
+  hubId: string
   firstName: string
   lastName: string
   email: string
@@ -2099,6 +2327,7 @@ export type UserUpdateWithoutAchievementsAwardedInput = {
   deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutUsersNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   instructor?: Prisma.InstructorUpdateOneWithoutUserNestedInput
   curriculumDocuments?: Prisma.CurriculumDocumentUpdateManyWithoutUploadedByNestedInput
@@ -2120,6 +2349,7 @@ export type UserUpdateWithoutAchievementsAwardedInput = {
 
 export type UserUncheckedUpdateWithoutAchievementsAwardedInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2181,6 +2411,7 @@ export type UserCreateWithoutAuthoredAssignmentsInput = {
   deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutUsersInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   instructor?: Prisma.InstructorCreateNestedOneWithoutUserInput
   curriculumDocuments?: Prisma.CurriculumDocumentCreateNestedManyWithoutUploadedByInput
@@ -2202,6 +2433,7 @@ export type UserCreateWithoutAuthoredAssignmentsInput = {
 
 export type UserUncheckedCreateWithoutAuthoredAssignmentsInput = {
   id?: string
+  hubId: string
   firstName: string
   lastName: string
   email: string
@@ -2279,6 +2511,7 @@ export type UserUpdateWithoutAuthoredAssignmentsInput = {
   deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutUsersNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   instructor?: Prisma.InstructorUpdateOneWithoutUserNestedInput
   curriculumDocuments?: Prisma.CurriculumDocumentUpdateManyWithoutUploadedByNestedInput
@@ -2300,6 +2533,7 @@ export type UserUpdateWithoutAuthoredAssignmentsInput = {
 
 export type UserUncheckedUpdateWithoutAuthoredAssignmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2361,6 +2595,7 @@ export type UserCreateWithoutInvitationsIssuedInput = {
   deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutUsersInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   instructor?: Prisma.InstructorCreateNestedOneWithoutUserInput
   curriculumDocuments?: Prisma.CurriculumDocumentCreateNestedManyWithoutUploadedByInput
@@ -2382,6 +2617,7 @@ export type UserCreateWithoutInvitationsIssuedInput = {
 
 export type UserUncheckedCreateWithoutInvitationsIssuedInput = {
   id?: string
+  hubId: string
   firstName: string
   lastName: string
   email: string
@@ -2448,6 +2684,7 @@ export type UserCreateWithoutInvitationsAcceptedInput = {
   deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutUsersInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   instructor?: Prisma.InstructorCreateNestedOneWithoutUserInput
   curriculumDocuments?: Prisma.CurriculumDocumentCreateNestedManyWithoutUploadedByInput
@@ -2469,6 +2706,7 @@ export type UserCreateWithoutInvitationsAcceptedInput = {
 
 export type UserUncheckedCreateWithoutInvitationsAcceptedInput = {
   id?: string
+  hubId: string
   firstName: string
   lastName: string
   email: string
@@ -2546,6 +2784,7 @@ export type UserUpdateWithoutInvitationsIssuedInput = {
   deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutUsersNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   instructor?: Prisma.InstructorUpdateOneWithoutUserNestedInput
   curriculumDocuments?: Prisma.CurriculumDocumentUpdateManyWithoutUploadedByNestedInput
@@ -2567,6 +2806,7 @@ export type UserUpdateWithoutInvitationsIssuedInput = {
 
 export type UserUncheckedUpdateWithoutInvitationsIssuedInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2639,6 +2879,7 @@ export type UserUpdateWithoutInvitationsAcceptedInput = {
   deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutUsersNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   instructor?: Prisma.InstructorUpdateOneWithoutUserNestedInput
   curriculumDocuments?: Prisma.CurriculumDocumentUpdateManyWithoutUploadedByNestedInput
@@ -2660,6 +2901,7 @@ export type UserUpdateWithoutInvitationsAcceptedInput = {
 
 export type UserUncheckedUpdateWithoutInvitationsAcceptedInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2721,6 +2963,7 @@ export type UserCreateWithoutPasswordResetsInput = {
   deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutUsersInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   instructor?: Prisma.InstructorCreateNestedOneWithoutUserInput
   curriculumDocuments?: Prisma.CurriculumDocumentCreateNestedManyWithoutUploadedByInput
@@ -2742,6 +2985,7 @@ export type UserCreateWithoutPasswordResetsInput = {
 
 export type UserUncheckedCreateWithoutPasswordResetsInput = {
   id?: string
+  hubId: string
   firstName: string
   lastName: string
   email: string
@@ -2819,6 +3063,7 @@ export type UserUpdateWithoutPasswordResetsInput = {
   deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutUsersNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   instructor?: Prisma.InstructorUpdateOneWithoutUserNestedInput
   curriculumDocuments?: Prisma.CurriculumDocumentUpdateManyWithoutUploadedByNestedInput
@@ -2840,6 +3085,7 @@ export type UserUpdateWithoutPasswordResetsInput = {
 
 export type UserUncheckedUpdateWithoutPasswordResetsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2901,6 +3147,7 @@ export type UserCreateWithoutLessonPlanUploadsInput = {
   deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutUsersInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   instructor?: Prisma.InstructorCreateNestedOneWithoutUserInput
   curriculumDocuments?: Prisma.CurriculumDocumentCreateNestedManyWithoutUploadedByInput
@@ -2922,6 +3169,7 @@ export type UserCreateWithoutLessonPlanUploadsInput = {
 
 export type UserUncheckedCreateWithoutLessonPlanUploadsInput = {
   id?: string
+  hubId: string
   firstName: string
   lastName: string
   email: string
@@ -2999,6 +3247,7 @@ export type UserUpdateWithoutLessonPlanUploadsInput = {
   deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutUsersNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   instructor?: Prisma.InstructorUpdateOneWithoutUserNestedInput
   curriculumDocuments?: Prisma.CurriculumDocumentUpdateManyWithoutUploadedByNestedInput
@@ -3020,6 +3269,7 @@ export type UserUpdateWithoutLessonPlanUploadsInput = {
 
 export type UserUncheckedUpdateWithoutLessonPlanUploadsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3081,6 +3331,7 @@ export type UserCreateWithoutGradedSubmissionsInput = {
   deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutUsersInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   instructor?: Prisma.InstructorCreateNestedOneWithoutUserInput
   curriculumDocuments?: Prisma.CurriculumDocumentCreateNestedManyWithoutUploadedByInput
@@ -3102,6 +3353,7 @@ export type UserCreateWithoutGradedSubmissionsInput = {
 
 export type UserUncheckedCreateWithoutGradedSubmissionsInput = {
   id?: string
+  hubId: string
   firstName: string
   lastName: string
   email: string
@@ -3179,6 +3431,7 @@ export type UserUpdateWithoutGradedSubmissionsInput = {
   deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutUsersNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   instructor?: Prisma.InstructorUpdateOneWithoutUserNestedInput
   curriculumDocuments?: Prisma.CurriculumDocumentUpdateManyWithoutUploadedByNestedInput
@@ -3200,6 +3453,7 @@ export type UserUpdateWithoutGradedSubmissionsInput = {
 
 export type UserUncheckedUpdateWithoutGradedSubmissionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3261,6 +3515,7 @@ export type UserCreateWithoutNotificationsInput = {
   deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutUsersInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   instructor?: Prisma.InstructorCreateNestedOneWithoutUserInput
   curriculumDocuments?: Prisma.CurriculumDocumentCreateNestedManyWithoutUploadedByInput
@@ -3282,6 +3537,7 @@ export type UserCreateWithoutNotificationsInput = {
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
   id?: string
+  hubId: string
   firstName: string
   lastName: string
   email: string
@@ -3359,6 +3615,7 @@ export type UserUpdateWithoutNotificationsInput = {
   deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutUsersNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   instructor?: Prisma.InstructorUpdateOneWithoutUserNestedInput
   curriculumDocuments?: Prisma.CurriculumDocumentUpdateManyWithoutUploadedByNestedInput
@@ -3380,6 +3637,7 @@ export type UserUpdateWithoutNotificationsInput = {
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3441,6 +3699,7 @@ export type UserCreateWithoutNotificationPreferenceInput = {
   deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutUsersInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   instructor?: Prisma.InstructorCreateNestedOneWithoutUserInput
   curriculumDocuments?: Prisma.CurriculumDocumentCreateNestedManyWithoutUploadedByInput
@@ -3462,6 +3721,7 @@ export type UserCreateWithoutNotificationPreferenceInput = {
 
 export type UserUncheckedCreateWithoutNotificationPreferenceInput = {
   id?: string
+  hubId: string
   firstName: string
   lastName: string
   email: string
@@ -3539,6 +3799,7 @@ export type UserUpdateWithoutNotificationPreferenceInput = {
   deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutUsersNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   instructor?: Prisma.InstructorUpdateOneWithoutUserNestedInput
   curriculumDocuments?: Prisma.CurriculumDocumentUpdateManyWithoutUploadedByNestedInput
@@ -3560,6 +3821,7 @@ export type UserUpdateWithoutNotificationPreferenceInput = {
 
 export type UserUncheckedUpdateWithoutNotificationPreferenceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3621,6 +3883,7 @@ export type UserCreateWithoutAuditEntriesInput = {
   deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutUsersInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   instructor?: Prisma.InstructorCreateNestedOneWithoutUserInput
   curriculumDocuments?: Prisma.CurriculumDocumentCreateNestedManyWithoutUploadedByInput
@@ -3642,6 +3905,7 @@ export type UserCreateWithoutAuditEntriesInput = {
 
 export type UserUncheckedCreateWithoutAuditEntriesInput = {
   id?: string
+  hubId: string
   firstName: string
   lastName: string
   email: string
@@ -3719,6 +3983,7 @@ export type UserUpdateWithoutAuditEntriesInput = {
   deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutUsersNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   instructor?: Prisma.InstructorUpdateOneWithoutUserNestedInput
   curriculumDocuments?: Prisma.CurriculumDocumentUpdateManyWithoutUploadedByNestedInput
@@ -3740,6 +4005,7 @@ export type UserUpdateWithoutAuditEntriesInput = {
 
 export type UserUncheckedUpdateWithoutAuditEntriesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3801,6 +4067,7 @@ export type UserCreateWithoutUploadedDocumentsInput = {
   deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutUsersInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   instructor?: Prisma.InstructorCreateNestedOneWithoutUserInput
   curriculumDocuments?: Prisma.CurriculumDocumentCreateNestedManyWithoutUploadedByInput
@@ -3822,6 +4089,7 @@ export type UserCreateWithoutUploadedDocumentsInput = {
 
 export type UserUncheckedCreateWithoutUploadedDocumentsInput = {
   id?: string
+  hubId: string
   firstName: string
   lastName: string
   email: string
@@ -3899,6 +4167,7 @@ export type UserUpdateWithoutUploadedDocumentsInput = {
   deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutUsersNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   instructor?: Prisma.InstructorUpdateOneWithoutUserNestedInput
   curriculumDocuments?: Prisma.CurriculumDocumentUpdateManyWithoutUploadedByNestedInput
@@ -3920,6 +4189,7 @@ export type UserUpdateWithoutUploadedDocumentsInput = {
 
 export type UserUncheckedUpdateWithoutUploadedDocumentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3981,6 +4251,7 @@ export type UserCreateWithoutFeedbackAuthoredInput = {
   deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutUsersInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   instructor?: Prisma.InstructorCreateNestedOneWithoutUserInput
   curriculumDocuments?: Prisma.CurriculumDocumentCreateNestedManyWithoutUploadedByInput
@@ -4002,6 +4273,7 @@ export type UserCreateWithoutFeedbackAuthoredInput = {
 
 export type UserUncheckedCreateWithoutFeedbackAuthoredInput = {
   id?: string
+  hubId: string
   firstName: string
   lastName: string
   email: string
@@ -4079,6 +4351,7 @@ export type UserUpdateWithoutFeedbackAuthoredInput = {
   deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutUsersNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   instructor?: Prisma.InstructorUpdateOneWithoutUserNestedInput
   curriculumDocuments?: Prisma.CurriculumDocumentUpdateManyWithoutUploadedByNestedInput
@@ -4100,6 +4373,7 @@ export type UserUpdateWithoutFeedbackAuthoredInput = {
 
 export type UserUncheckedUpdateWithoutFeedbackAuthoredInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -4161,6 +4435,7 @@ export type UserCreateWithoutInterventionsOpenedInput = {
   deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hub: Prisma.HubCreateNestedOneWithoutUsersInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   instructor?: Prisma.InstructorCreateNestedOneWithoutUserInput
   curriculumDocuments?: Prisma.CurriculumDocumentCreateNestedManyWithoutUploadedByInput
@@ -4182,6 +4457,7 @@ export type UserCreateWithoutInterventionsOpenedInput = {
 
 export type UserUncheckedCreateWithoutInterventionsOpenedInput = {
   id?: string
+  hubId: string
   firstName: string
   lastName: string
   email: string
@@ -4259,6 +4535,7 @@ export type UserUpdateWithoutInterventionsOpenedInput = {
   deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hub?: Prisma.HubUpdateOneRequiredWithoutUsersNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   instructor?: Prisma.InstructorUpdateOneWithoutUserNestedInput
   curriculumDocuments?: Prisma.CurriculumDocumentUpdateManyWithoutUploadedByNestedInput
@@ -4279,6 +4556,114 @@ export type UserUpdateWithoutInterventionsOpenedInput = {
 }
 
 export type UserUncheckedUpdateWithoutInterventionsOpenedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  hubId?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneCountry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationStatus?: Prisma.EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
+  registrationRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  student?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
+  instructor?: Prisma.InstructorUncheckedUpdateOneWithoutUserNestedInput
+  curriculumDocuments?: Prisma.CurriculumDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  authoredAssignments?: Prisma.AssignmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  gradedSubmissions?: Prisma.GradeUncheckedUpdateManyWithoutGradedByNestedInput
+  lessonRecords?: Prisma.LessonRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  achievementsAwarded?: Prisma.AchievementUncheckedUpdateManyWithoutAwardedByNestedInput
+  projectReviews?: Prisma.ProjectAssessmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  invitationsIssued?: Prisma.RegistrationInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  invitationsAccepted?: Prisma.RegistrationInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  lessonPlanUploads?: Prisma.LessonPlanUploadUncheckedUpdateManyWithoutUploadedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  auditEntries?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  uploadedDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  feedbackAuthored?: Prisma.InstructorFeedbackUncheckedUpdateManyWithoutAuthorNestedInput
+}
+
+export type UserCreateManyHubInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  mustChangePassword?: boolean
+  role?: $Enums.UserRole
+  isActive?: boolean
+  phone?: string | null
+  phoneCountry?: string | null
+  username?: string | null
+  emailVerifiedAt?: Date | string | null
+  termsAcceptedAt?: Date | string | null
+  registrationStatus?: $Enums.RegistrationStatus
+  registrationRef?: string | null
+  reviewedAt?: Date | string | null
+  timeZone?: string | null
+  deletedAt?: Date | string | null
+  deactivationReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type UserUpdateWithoutHubInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneCountry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationStatus?: Prisma.EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
+  registrationRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  student?: Prisma.StudentUpdateOneWithoutUserNestedInput
+  instructor?: Prisma.InstructorUpdateOneWithoutUserNestedInput
+  curriculumDocuments?: Prisma.CurriculumDocumentUpdateManyWithoutUploadedByNestedInput
+  authoredAssignments?: Prisma.AssignmentUpdateManyWithoutCreatedByNestedInput
+  gradedSubmissions?: Prisma.GradeUpdateManyWithoutGradedByNestedInput
+  lessonRecords?: Prisma.LessonRecordUpdateManyWithoutRecordedByNestedInput
+  achievementsAwarded?: Prisma.AchievementUpdateManyWithoutAwardedByNestedInput
+  projectReviews?: Prisma.ProjectAssessmentUpdateManyWithoutReviewedByNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  invitationsIssued?: Prisma.RegistrationInvitationUpdateManyWithoutCreatedByNestedInput
+  invitationsAccepted?: Prisma.RegistrationInvitationUpdateManyWithoutAcceptedByNestedInput
+  lessonPlanUploads?: Prisma.LessonPlanUploadUpdateManyWithoutUploadedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  auditEntries?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  uploadedDocuments?: Prisma.StudentDocumentUpdateManyWithoutUploadedByNestedInput
+  feedbackAuthored?: Prisma.InstructorFeedbackUpdateManyWithoutAuthorNestedInput
+  interventionsOpened?: Prisma.AcademicInterventionUpdateManyWithoutOpenedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutHubInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -4317,6 +4702,31 @@ export type UserUncheckedUpdateWithoutInterventionsOpenedInput = {
   auditEntries?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   uploadedDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   feedbackAuthored?: Prisma.InstructorFeedbackUncheckedUpdateManyWithoutAuthorNestedInput
+  interventionsOpened?: Prisma.AcademicInterventionUncheckedUpdateManyWithoutOpenedByNestedInput
+}
+
+export type UserUncheckedUpdateManyWithoutHubInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneCountry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationStatus?: Prisma.EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
+  registrationRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -4478,6 +4888,7 @@ export type UserCountOutputTypeCountInterventionsOpenedArgs<ExtArgs extends runt
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  hubId?: boolean
   firstName?: boolean
   lastName?: boolean
   email?: boolean
@@ -4498,6 +4909,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   deactivationReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  hub?: boolean | Prisma.HubDefaultArgs<ExtArgs>
   student?: boolean | Prisma.User$studentArgs<ExtArgs>
   instructor?: boolean | Prisma.User$instructorArgs<ExtArgs>
   curriculumDocuments?: boolean | Prisma.User$curriculumDocumentsArgs<ExtArgs>
@@ -4521,6 +4933,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 
 export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  hubId?: boolean
   firstName?: boolean
   lastName?: boolean
   email?: boolean
@@ -4541,10 +4954,12 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   deactivationReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  hub?: boolean | Prisma.HubDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  hubId?: boolean
   firstName?: boolean
   lastName?: boolean
   email?: boolean
@@ -4565,10 +4980,12 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   deactivationReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  hub?: boolean | Prisma.HubDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
   id?: boolean
+  hubId?: boolean
   firstName?: boolean
   lastName?: boolean
   email?: boolean
@@ -4591,8 +5008,9 @@ export type UserSelectScalar = {
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "firstName" | "lastName" | "email" | "passwordHash" | "mustChangePassword" | "role" | "isActive" | "phone" | "phoneCountry" | "username" | "emailVerifiedAt" | "termsAcceptedAt" | "registrationStatus" | "registrationRef" | "reviewedAt" | "timeZone" | "deletedAt" | "deactivationReason" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "hubId" | "firstName" | "lastName" | "email" | "passwordHash" | "mustChangePassword" | "role" | "isActive" | "phone" | "phoneCountry" | "username" | "emailVerifiedAt" | "termsAcceptedAt" | "registrationStatus" | "registrationRef" | "reviewedAt" | "timeZone" | "deletedAt" | "deactivationReason" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  hub?: boolean | Prisma.HubDefaultArgs<ExtArgs>
   student?: boolean | Prisma.User$studentArgs<ExtArgs>
   instructor?: boolean | Prisma.User$instructorArgs<ExtArgs>
   curriculumDocuments?: boolean | Prisma.User$curriculumDocumentsArgs<ExtArgs>
@@ -4613,12 +5031,17 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   interventionsOpened?: boolean | Prisma.User$interventionsOpenedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  hub?: boolean | Prisma.HubDefaultArgs<ExtArgs>
+}
+export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  hub?: boolean | Prisma.HubDefaultArgs<ExtArgs>
+}
 
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
+    hub: Prisma.$HubPayload<ExtArgs>
     student: Prisma.$StudentPayload<ExtArgs> | null
     instructor: Prisma.$InstructorPayload<ExtArgs> | null
     curriculumDocuments: Prisma.$CurriculumDocumentPayload<ExtArgs>[]
@@ -4640,6 +5063,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    hubId: string
     firstName: string
     lastName: string
     email: string
@@ -5054,6 +5478,7 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  hub<T extends Prisma.HubDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.HubDefaultArgs<ExtArgs>>): Prisma.Prisma__HubClient<runtime.Types.Result.GetResult<Prisma.$HubPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   student<T extends Prisma.User$studentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$studentArgs<ExtArgs>>): Prisma.Prisma__StudentClient<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   instructor<T extends Prisma.User$instructorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$instructorArgs<ExtArgs>>): Prisma.Prisma__InstructorClient<runtime.Types.Result.GetResult<Prisma.$InstructorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   curriculumDocuments<T extends Prisma.User$curriculumDocumentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$curriculumDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CurriculumDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5102,6 +5527,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
  */
 export interface UserFieldRefs {
   readonly id: Prisma.FieldRef<"User", 'String'>
+  readonly hubId: Prisma.FieldRef<"User", 'String'>
   readonly firstName: Prisma.FieldRef<"User", 'String'>
   readonly lastName: Prisma.FieldRef<"User", 'String'>
   readonly email: Prisma.FieldRef<"User", 'String'>
@@ -5376,6 +5802,10 @@ export type UserCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    */
   data: Prisma.UserCreateManyInput | Prisma.UserCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -5446,6 +5876,10 @@ export type UserUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many Users to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

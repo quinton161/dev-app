@@ -2,6 +2,7 @@ import Link from "next/link";
 import { UserRole } from "@/src/generated/prisma/enums";
 import { prisma } from "@/src/lib/prisma";
 import { requireRole } from "@/src/lib/authorization";
+import { activeHubFilter } from "@/src/lib/hub-access";
 import { academicTrackingSummary } from "@/src/lib/academic-alerts";
 import {
   EmptyState,
@@ -18,6 +19,7 @@ export const dynamic = "force-dynamic";
 
 export default async function InstructorStudentsPage() {
   const session = await requireRole([UserRole.INSTRUCTOR]);
+  const hubFilter = await activeHubFilter(session);
   const instructor = await prisma.instructor.findUnique({
     where: { userId: session.user.id },
     select: { id: true },
@@ -36,7 +38,7 @@ export default async function InstructorStudentsPage() {
   }
 
   const cohorts = await prisma.cohort.findMany({
-    where: { instructorId: instructor.id },
+    where: { ...hubFilter, instructorId: instructor.id },
     select: { id: true },
   });
 
@@ -44,7 +46,13 @@ export default async function InstructorStudentsPage() {
     academicTrackingSummary(cohorts.map((cohort) => cohort.id)),
     prisma.achievement.findMany({
       where: {
-        student: { enrollments: { some: { cohort: { instructorId: instructor.id } } } },
+        student: {
+          enrollments: {
+            some: {
+              cohort: { ...hubFilter, instructorId: instructor.id },
+            },
+          },
+        },
       },
       orderBy: { awardedAt: "desc" },
       take: 10,

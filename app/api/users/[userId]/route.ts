@@ -6,6 +6,7 @@ import { auth } from "../../../../auth";
 import { prisma } from "@/src/lib/prisma";
 import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
 import { recordAudit } from "@/src/lib/audit-log";
+import { activeHubFilter } from "@/src/lib/hub-access";
 
 const managerRoles: UserRole[] = [UserRole.SUPER_ADMIN, UserRole.ADMIN];
 
@@ -91,8 +92,8 @@ export async function PATCH(
   }
 
   try {
-    const target = await prisma.user.findUnique({
-      where: { id: userId },
+    const target = await prisma.user.findFirst({
+      where: { id: userId, ...(await activeHubFilter(actor.session)) },
       select: {
         id: true,
         role: true,
@@ -221,8 +222,8 @@ export async function DELETE(
   const permanent = new URL(request.url).searchParams.get("permanent") === "true";
 
   try {
-    const target = await prisma.user.findUnique({
-      where: { id: userId },
+    const target = await prisma.user.findFirst({
+      where: { id: userId, ...(await activeHubFilter(actor.session)) },
       select: {
         id: true,
         role: true,

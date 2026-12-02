@@ -1,6 +1,7 @@
 import { UserRole } from "@/src/generated/prisma/enums";
 import { prisma } from "@/src/lib/prisma";
 import { requireRole } from "@/src/lib/authorization";
+import { activeHubFilter } from "@/src/lib/hub-access";
 import { EmptyState, PageFrame, PageHeader } from "@/src/components/uhms/primitives";
 import LessonWorkspace, { type LessonItem } from "./lesson-workspace";
 
@@ -14,6 +15,7 @@ function utcDay(date = new Date()) {
 
 export default async function InstructorLessonsPage() {
   const session = await requireRole([UserRole.INSTRUCTOR]);
+  const hubFilter = await activeHubFilter(session);
   const instructor = await prisma.instructor.findUnique({
     where: { userId: session.user.id },
     select: { id: true },
@@ -37,7 +39,7 @@ export default async function InstructorLessonsPage() {
 
   const [cohorts, items] = await Promise.all([
     prisma.cohort.findMany({
-      where: { instructorId: instructor.id },
+      where: { ...hubFilter, instructorId: instructor.id },
       orderBy: { name: "asc" },
       select: {
         id: true,
@@ -60,7 +62,9 @@ export default async function InstructorLessonsPage() {
     prisma.teachingPlanItem.findMany({
       where: {
         date: { gte: rangeStart, lte: rangeEnd },
-        plan: { cohort: { instructorId: instructor.id } },
+        plan: {
+          cohort: { ...hubFilter, instructorId: instructor.id },
+        },
       },
       orderBy: [{ date: "asc" }, { title: "asc" }],
       include: {

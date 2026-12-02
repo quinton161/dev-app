@@ -86,7 +86,10 @@ export async function POST(request: Request) {
       select: {
         id: true,
         enrollments: {
-          where: { status: "ACTIVE" },
+          where: {
+            status: "ACTIVE",
+            cohort: { hubId: session.user.hubId },
+          },
           orderBy: { enrolledAt: "desc" },
           take: 1,
           select: { cohortId: true },

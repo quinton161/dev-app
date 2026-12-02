@@ -3,6 +3,7 @@ import { auth } from "../../../../auth";
 import { UserRole } from "@/src/generated/prisma/enums";
 import { prisma } from "@/src/lib/prisma";
 import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
+import { activeHubFilter } from "@/src/lib/hub-access";
 
 export const registrationReviewRoles: UserRole[] = [
   UserRole.SUPER_ADMIN,
@@ -30,7 +31,10 @@ export async function GET() {
 
   try {
     const registrations = await prisma.user.findMany({
-      where: { registrationStatus: "PENDING" },
+      where: {
+        registrationStatus: "PENDING",
+        ...(await activeHubFilter(session)),
+      },
       orderBy: { createdAt: "asc" },
       select: {
         id: true,

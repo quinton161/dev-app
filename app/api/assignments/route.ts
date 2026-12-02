@@ -9,6 +9,7 @@ import {
   visibleAssignmentWhere,
 } from "@/src/lib/assignment-access";
 import { notifyAssignmentPublished } from "@/src/lib/notifications";
+import { activeHubId } from "@/src/lib/hub-access";
 
 const createSchema = z.object({
   cohortId: z.string().trim().min(1),
@@ -34,7 +35,11 @@ export async function GET() {
 
   try {
     const assignments = await prisma.assignment.findMany({
-      where: visibleAssignmentWhere(session.user.role, session.user.id),
+      where: visibleAssignmentWhere(
+        session.user.role,
+        session.user.id,
+        await activeHubId(session),
+      ),
       orderBy: [{ dueAt: "asc" }],
       include: {
         cohort: { select: { id: true, name: true, code: true } },
@@ -119,9 +124,13 @@ export async function POST(request: Request) {
   }
 
   try {
-    const cohort = await prisma.cohort.findUnique({
-      where: { id: cohortId },
-      select: { id: true, instructorId: true, instructor: { select: { userId: true } } },
+    const selectedHubId = await activeHubId(session);
+    const cohort = await prisma.cohort.findFirst({
+      where: {
+        id: cohortId,
+        ...(selectedHubId ? { hubId: selectedHubId } : {}),
+      },
+      select: { id: true, hubId: true, instructorId: true, instructor: { select: { userId: true } } },
     });
 
     if (!cohort) {
@@ -139,8 +148,8 @@ export async function POST(request: Request) {
     }
 
     if (curriculumId) {
-      const curriculum = await prisma.curriculum.findUnique({
-        where: { id: curriculumId },
+      const curriculum = await prisma.curriculum.findFirst({
+        where: { id: curriculumId, hubId: cohort.hubId },
         select: { id: true, isActive: true },
       });
       if (!curriculum) {

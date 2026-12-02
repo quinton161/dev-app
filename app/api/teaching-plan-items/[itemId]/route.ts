@@ -5,6 +5,7 @@ import { prisma } from "@/src/lib/prisma";
 import { UserRole } from "@/src/generated/prisma/enums";
 import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
 import { canActOnCohort, isAcademicStaff } from "@/src/lib/instructor-access";
+import { activeHubFilter, activeHubId } from "@/src/lib/hub-access";
 
 const attendanceSchema = z.object({
   studentId: z.string().trim().min(1),
@@ -106,6 +107,7 @@ export async function PATCH(
       session.user.role,
       session.user.id,
       item.plan.cohortId,
+      await activeHubId(session),
     );
     if (!allowed) {
       return NextResponse.json(
@@ -219,6 +221,29 @@ export async function GET(
   }
 
   const { itemId } = await params;
+
+  const item = await prisma.teachingPlanItem.findFirst({
+    where: {
+      id: itemId,
+      plan: { cohort: await activeHubFilter(session) },
+    },
+    select: { plan: { select: { cohortId: true } } },
+  });
+  if (!item) {
+    return NextResponse.json({ message: "Lesson not found." }, { status: 404 });
+  }
+  const allowed = await canActOnCohort(
+    session.user.role,
+    session.user.id,
+    item.plan.cohortId,
+    await activeHubId(session),
+  );
+  if (!allowed) {
+    return NextResponse.json(
+      { message: "You are not allowed to view this lesson." },
+      { status: 403 },
+    );
+  }
 
   const record = await prisma.lessonRecord.findUnique({
     where: { planItemId: itemId },

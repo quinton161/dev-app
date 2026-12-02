@@ -4,6 +4,7 @@ import { CurriculumType } from "@/src/generated/prisma/enums";
 import { z } from "zod";
 import { prisma } from "@/src/lib/prisma";
 import { requireCurriculumManager } from "@/src/lib/curriculum-access";
+import { activeHubId, activeHubFilter } from "@/src/lib/hub-access";
 
 const curriculumSchema = z.object({
   code: z
@@ -46,9 +47,20 @@ export async function POST(request: Request) {
   }
 
   try {
+    const hubId = await activeHubId(authorization.session);
+    if (!hubId) {
+      return NextResponse.json(
+        { message: "Choose a hub before creating a curriculum." },
+        { status: 400 },
+      );
+    }
+
     if (validation.data.type === CurriculumType.CRASH_COURSE) {
       const existingCore = await prisma.curriculum.findFirst({
-        where: { type: CurriculumType.CRASH_COURSE },
+        where: {
+          type: CurriculumType.CRASH_COURSE,
+          ...(await activeHubFilter(authorization.session)),
+        },
         select: { id: true },
       });
       if (existingCore) {
@@ -60,7 +72,7 @@ export async function POST(request: Request) {
     }
 
     const curriculum = await prisma.curriculum.create({
-      data: validation.data,
+      data: { ...validation.data, hubId },
       select: { id: true, code: true, name: true, type: true },
     });
 

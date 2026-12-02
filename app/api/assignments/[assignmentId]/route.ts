@@ -5,6 +5,7 @@ import { prisma } from "@/src/lib/prisma";
 import { UserRole } from "@/src/generated/prisma/enums";
 import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
 import { canManageAssignments } from "@/src/lib/assignment-access";
+import { activeHubFilter } from "@/src/lib/hub-access";
 
 const updateSchema = z.object({
   status: z.enum(["DRAFT", "PUBLISHED", "CLOSED"]),
@@ -52,8 +53,11 @@ export async function PATCH(
   }
 
   try {
-    const assignment = await prisma.assignment.findUnique({
-      where: { id: assignmentId },
+    const assignment = await prisma.assignment.findFirst({
+      where: {
+        id: assignmentId,
+        cohort: await activeHubFilter(session),
+      },
       select: {
         id: true,
         cohort: {
@@ -127,8 +131,11 @@ export async function DELETE(
   const { assignmentId } = await params;
 
   try {
-    const assignment = await prisma.assignment.findUnique({
-      where: { id: assignmentId },
+    const assignment = await prisma.assignment.findFirst({
+      where: {
+        id: assignmentId,
+        cohort: await activeHubFilter(session),
+      },
       select: {
         id: true,
         _count: { select: { submissions: true } },

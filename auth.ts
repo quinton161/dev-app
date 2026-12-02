@@ -3,6 +3,7 @@ import Credentials from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 
 import { UserRole } from "@/src/generated/prisma/enums";
+import { DEFAULT_HUB, isHubId } from "@/src/lib/hubs";
 import { prisma } from "@/src/lib/prisma";
 
 function isUserRole(value: unknown): value is UserRole {
@@ -45,6 +46,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       credentials: {
         email: { label: "Email", type: "email" },
         password: { label: "Password", type: "password" },
+        hubId: { label: "Hub", type: "text" },
       },
       async authorize(credentials) {
         const identifier =
@@ -55,6 +57,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           typeof credentials?.password === "string"
             ? credentials.password
             : "";
+        const hubId =
+          typeof credentials?.hubId === "string" &&
+          isHubId(credentials.hubId)
+            ? credentials.hubId
+            : DEFAULT_HUB.id;
         if (!identifier || !password) {
           return null;
         }
@@ -69,7 +76,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         if (
           !user ||
           !user.isActive ||
-          user.registrationStatus === "REJECTED"
+          user.registrationStatus === "REJECTED" ||
+          (user.hubId !== hubId && user.role !== UserRole.SUPER_ADMIN)
         ) {
           return null;
         }
@@ -88,6 +96,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           name: `${user.firstName} ${user.lastName}`,
           email: user.email,
           role: user.role,
+          hubId: user.hubId,
           mustChangePassword: user.mustChangePassword,
         };
       },
@@ -112,6 +121,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           firstName: string;
           lastName: string;
           email: string;
+          hubId: string;
           role: string;
           isActive: boolean;
           mustChangePassword: boolean;
@@ -122,6 +132,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           "firstName",
           "lastName",
           "email",
+          "hubId",
           "role",
           "isActive",
           "mustChangePassword"
@@ -137,6 +148,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       token.id = currentUser.id;
       token.name = `${currentUser.firstName} ${currentUser.lastName}`;
       token.email = currentUser.email;
+      token.hubId = currentUser.hubId;
       token.role = currentUser.role;
       token.mustChangePassword = currentUser.mustChangePassword;
 
@@ -146,6 +158,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       if (
         !session.user ||
         typeof token.id !== "string" ||
+        typeof token.hubId !== "string" ||
         !isUserRole(token.role) ||
         typeof token.mustChangePassword !== "boolean"
       ) {
@@ -153,6 +166,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       }
 
       session.user.id = token.id;
+      session.user.hubId = token.hubId;
       session.user.role = token.role;
       session.user.mustChangePassword = token.mustChangePassword;
       return session;

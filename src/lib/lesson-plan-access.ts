@@ -5,6 +5,7 @@ import { UserRole } from "@/src/generated/prisma/enums";
 import { rejectPendingPasswordChange } from "./password-policy";
 import { isAcademicStaff } from "./instructor-access";
 import { prisma } from "./prisma";
+import { activeHubFilter } from "./hub-access";
 
 /** Staff-only access to lesson-plan uploads and their generated drafts. */
 export async function requireLessonPlanStaff(): Promise<
@@ -49,12 +50,14 @@ export async function canManageLessonPlanCohort(
   session: Session,
   cohortId: string,
 ) {
-  if (session.user.role !== UserRole.INSTRUCTOR) {
-    return true;
-  }
-
   const cohort = await prisma.cohort.findFirst({
-    where: { id: cohortId, instructor: { userId: session.user.id } },
+    where: {
+      id: cohortId,
+      ...(await activeHubFilter(session)),
+      ...(session.user.role === UserRole.INSTRUCTOR
+        ? { instructor: { userId: session.user.id } }
+        : {}),
+    },
     select: { id: true },
   });
 
@@ -62,8 +65,20 @@ export async function canManageLessonPlanCohort(
 }
 
 export async function uploadForSession(uploadId: string, session: Session) {
-  const upload = await prisma.lessonPlanUpload.findUnique({
-    where: { id: uploadId },
+  const hubFilter = await activeHubFilter(session);
+  const upload = await prisma.lessonPlanUpload.findFirst({
+    where: {
+      id: uploadId,
+      ...(Object.keys(hubFilter).length
+        ? {
+            OR: [
+              { cohort: hubFilter },
+              { curriculum: hubFilter },
+              { uploadedBy: hubFilter },
+            ],
+          }
+        : {}),
+    },
     include: {
       cohort: {
         select: {

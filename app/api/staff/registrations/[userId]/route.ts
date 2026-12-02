@@ -5,6 +5,7 @@ import { Prisma } from "@/src/generated/prisma/client";
 import { RegistrationStatus, UserRole } from "@/src/generated/prisma/enums";
 import { prisma } from "@/src/lib/prisma";
 import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
+import { activeHubFilter } from "@/src/lib/hub-access";
 
 const reviewRoles: UserRole[] = [UserRole.SUPER_ADMIN, UserRole.ADMIN];
 
@@ -64,6 +65,7 @@ export async function PATCH(
         id: userId,
         role: UserRole.STUDENT,
         registrationStatus: RegistrationStatus.PENDING,
+        ...(await activeHubFilter(session)),
       },
       select: { id: true },
     });

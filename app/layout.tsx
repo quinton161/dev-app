@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { APP_NAME } from "@/src/lib/hubs";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Uncommon Hub Management System",
-  description: "Academic and cohort management for Uncommon Hub.",
+  title: APP_NAME,
+  description: "Academic, cohort and assessment management across innovation hubs.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

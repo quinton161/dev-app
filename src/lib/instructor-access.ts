@@ -28,11 +28,26 @@ export async function canActOnCohort(
   role: UserRole,
   userId: string,
   cohortId: string,
+  hubId?: string | null,
 ) {
   if (role !== UserRole.INSTRUCTOR) {
-    return role === UserRole.SUPER_ADMIN ||
-      role === UserRole.ADMIN ||
-      role === UserRole.ACADEMIC_COORDINATOR;
+    if (
+      role !== UserRole.SUPER_ADMIN &&
+      role !== UserRole.ADMIN &&
+      role !== UserRole.ACADEMIC_COORDINATOR
+    ) {
+      return false;
+    }
+
+    if (!hubId) {
+      return true;
+    }
+
+    const cohort = await prisma.cohort.findFirst({
+      where: { id: cohortId, hubId },
+      select: { id: true },
+    });
+    return Boolean(cohort);
   }
 
   const instructor = await instructorProfileFor(userId);
@@ -41,7 +56,11 @@ export async function canActOnCohort(
   }
 
   const cohort = await prisma.cohort.findFirst({
-    where: { id: cohortId, instructorId: instructor.id },
+    where: {
+      id: cohortId,
+      instructorId: instructor.id,
+      ...(hubId ? { hubId } : {}),
+    },
     select: { id: true },
   });
 
@@ -52,18 +71,21 @@ export async function canActOnCohort(
 export async function scopedCohortIds(
   role: UserRole,
   userId: string,
+  hubId?: string | null,
 ): Promise<string[] | null> {
-  if (role !== UserRole.INSTRUCTOR) {
+  if (role !== UserRole.INSTRUCTOR && !hubId) {
     return null;
   }
 
-  const instructor = await instructorProfileFor(userId);
-  if (!instructor) {
-    return [];
-  }
+  const instructor =
+    role === UserRole.INSTRUCTOR ? await instructorProfileFor(userId) : null;
+  if (role === UserRole.INSTRUCTOR && !instructor) return [];
 
   const cohorts = await prisma.cohort.findMany({
-    where: { instructorId: instructor.id },
+    where: {
+      ...(instructor ? { instructorId: instructor.id } : {}),
+      ...(hubId ? { hubId } : {}),
+    },
     select: { id: true },
   });
 

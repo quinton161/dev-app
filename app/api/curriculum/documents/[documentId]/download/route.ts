@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/src/lib/prisma";
 import { getCurriculumUploadDirectory } from "@/src/lib/curriculum-document-storage";
 import { requireCurriculumManager } from "@/src/lib/curriculum-access";
+import { activeHubFilter } from "@/src/lib/hub-access";
 
 export async function GET(
   _request: Request,
@@ -16,8 +17,11 @@ export async function GET(
 
   const { documentId } = await params;
   try {
-    const document = await prisma.curriculumDocument.findUnique({
-      where: { id: documentId },
+    const document = await prisma.curriculumDocument.findFirst({
+      where: {
+        id: documentId,
+        uploadedBy: await activeHubFilter(authorization.session),
+      },
       select: { originalName: true, storageKey: true, mimeType: true },
     });
 

@@ -2,6 +2,7 @@ import { ClipboardCheck, FileCheck2, ListChecks, Percent } from "lucide-react";
 import { UserRole } from "@/src/generated/prisma/enums";
 import { prisma } from "@/src/lib/prisma";
 import { requireRole } from "@/src/lib/authorization";
+import { activeHubFilter } from "@/src/lib/hub-access";
 import {
   MetricCard,
   PageFrame,
@@ -15,15 +16,16 @@ import AssignmentManager, {
 export const dynamic = "force-dynamic";
 
 export default async function AdminAssessmentsPage() {
-  await requireRole([
+  const session = await requireRole([
     UserRole.SUPER_ADMIN,
     UserRole.ADMIN,
     UserRole.ACADEMIC_COORDINATOR,
   ]);
+  const hubFilter = await activeHubFilter(session);
 
   const [cohorts, curricula, assignments] = await Promise.all([
     prisma.cohort.findMany({
-      where: { status: { in: ["ACTIVE", "PLANNED"] } },
+      where: { ...hubFilter, status: { in: ["ACTIVE", "PLANNED"] } },
       orderBy: { name: "asc" },
       select: {
         id: true,
@@ -34,11 +36,12 @@ export default async function AdminAssessmentsPage() {
       },
     }),
     prisma.curriculum.findMany({
-      where: { isActive: true },
+      where: { ...hubFilter, isActive: true },
       orderBy: { name: "asc" },
       select: { id: true, name: true, code: true, type: true },
     }),
     prisma.assignment.findMany({
+      where: { cohort: hubFilter },
       orderBy: [{ dueAt: "desc" }],
       include: {
         cohort: { select: { id: true, name: true, code: true } },

@@ -18,6 +18,7 @@ import {
   readGeminiText,
   requestGeminiContent,
 } from "@/src/lib/gemini";
+import { activeHubFilter } from "@/src/lib/hub-access";
 
 type RouteContext = { params: Promise<{ documentId: string }> };
 const staleAnalysisMilliseconds = 10 * 60 * 1_000;
@@ -51,8 +52,11 @@ export async function POST(_request: Request, { params }: RouteContext) {
   let claimedForAnalysis = false;
 
   try {
-    const document = await prisma.curriculumDocument.findUnique({
-      where: { id: documentId },
+    const document = await prisma.curriculumDocument.findFirst({
+      where: {
+        id: documentId,
+        uploadedBy: await activeHubFilter(authorization.session),
+      },
       select: {
         id: true,
         storageKey: true,

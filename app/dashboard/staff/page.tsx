@@ -1,6 +1,7 @@
 import { UserRole } from "@/src/generated/prisma/enums";
 import { prisma } from "@/src/lib/prisma";
 import { requireRole } from "@/src/lib/authorization";
+import { activeHubFilter } from "@/src/lib/hub-access";
 import StaffForm from "./staff-form";
 import { InviteStaff } from "./invite-staff";
 import {
@@ -35,6 +36,7 @@ type InviteRole = "INSTRUCTOR" | "STUDENT" | "ADMIN" | "ACADEMIC_COORDINATOR";
 
 export default async function StaffPage() {
   const session = await requireRole(staffViewRoles);
+  const hubFilter = await activeHubFilter(session);
   const canReview =
     session.user.role === UserRole.SUPER_ADMIN ||
     session.user.role === UserRole.ADMIN;
@@ -60,6 +62,7 @@ export default async function StaffPage() {
           UserRole.INSTRUCTOR,
         ],
       },
+      ...hubFilter,
     },
     orderBy: { createdAt: "desc" },
     select: {
@@ -78,7 +81,7 @@ export default async function StaffPage() {
   const registrationRows: RegistrationRow[] = canReview
     ? (
         await prisma.user.findMany({
-          where: { registrationStatus: "PENDING" },
+          where: { registrationStatus: "PENDING", ...hubFilter },
           orderBy: { createdAt: "asc" },
           select: {
             id: true,
@@ -105,7 +108,10 @@ export default async function StaffPage() {
   const resetRows: ResetRequestRow[] = canReview
     ? (
         await prisma.passwordReset.findMany({
-          where: { status: { in: ["REQUESTED", "ISSUED"] } },
+          where: {
+            status: { in: ["REQUESTED", "ISSUED"] },
+            user: hubFilter,
+          },
           orderBy: { requestedAt: "desc" },
           take: 30,
           select: {

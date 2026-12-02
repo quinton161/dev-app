@@ -5,6 +5,7 @@ import { UserRole } from "@/src/generated/prisma/enums";
 import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
 import { isAcademicStaff } from "@/src/lib/instructor-access";
 import { instructorProjectAssessmentWhere } from "@/src/lib/student-record-access";
+import { activeHubId } from "@/src/lib/hub-access";
 import {
   ProjectReviewError,
   analyzeProjectAssessment,
@@ -54,8 +55,20 @@ export async function POST(
   }
 
   try {
-    const assessment = await prisma.projectAssessment.findUnique({
-      where: { id: assessmentId },
+    const hubId = await activeHubId(session);
+    const hubScope =
+      session.user.role === UserRole.INSTRUCTOR
+        ? instructorProjectAssessmentWhere(session.user.id, hubId)
+        : hubId
+          ? {
+              OR: [
+                { cohort: { hubId } },
+                { student: { user: { hubId } } },
+              ],
+            }
+          : {};
+    const assessment = await prisma.projectAssessment.findFirst({
+      where: { id: assessmentId, ...hubScope },
       select: { id: true, studentId: true },
     });
 
@@ -70,7 +83,7 @@ export async function POST(
       const visible = await prisma.projectAssessment.findFirst({
         where: {
           id: assessmentId,
-          ...instructorProjectAssessmentWhere(session.user.id),
+          ...instructorProjectAssessmentWhere(session.user.id, hubId),
         },
         select: { id: true },
       });

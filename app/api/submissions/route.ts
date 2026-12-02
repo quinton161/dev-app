@@ -126,6 +126,7 @@ export async function POST(request: Request) {
         id: assignmentId,
         status: "PUBLISHED",
         cohort: {
+          hubId: session.user.hubId,
           enrollments: {
             some: { status: "ACTIVE", studentId: student.id },
           },

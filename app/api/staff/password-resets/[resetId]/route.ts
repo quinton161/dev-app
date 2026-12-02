@@ -8,6 +8,7 @@ import {
   generateToken,
   hashToken,
 } from "@/src/lib/registration";
+import { activeHubFilter } from "@/src/lib/hub-access";
 
 const resetRoles: UserRole[] = [UserRole.SUPER_ADMIN, UserRole.ADMIN];
 
@@ -41,6 +42,7 @@ export async function POST(
     const reset = await prisma.passwordReset.findFirst({
       where: {
         id: resetId,
+        user: await activeHubFilter(session),
         status: {
           in: [PasswordResetStatus.REQUESTED, PasswordResetStatus.ISSUED],
         },

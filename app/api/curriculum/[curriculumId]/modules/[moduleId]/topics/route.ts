@@ -3,6 +3,7 @@ import { Prisma } from "@/src/generated/prisma/client";
 import { z } from "zod";
 import { prisma } from "@/src/lib/prisma";
 import { requireCurriculumManager } from "@/src/lib/curriculum-access";
+import { activeHubFilter } from "@/src/lib/hub-access";
 
 const topicSchema = z.object({
   number: z.number().int().min(1).max(100),
@@ -46,7 +47,14 @@ export async function POST(
   const { curriculumId, moduleId } = await params;
   try {
     const parentModule = await prisma.curriculumModule.findFirst({
-      where: { id: moduleId, curriculumId, curriculum: { isActive: true } },
+      where: {
+        id: moduleId,
+        curriculumId,
+        curriculum: {
+          isActive: true,
+          ...(await activeHubFilter(authorization.session)),
+        },
+      },
       select: { id: true },
     });
     if (!parentModule) {

@@ -97,8 +97,22 @@ enum AttendanceSource {
   INSTRUCTOR
 }
 
+model Hub {
+  id          String                   @id
+  name        String
+  city        String
+  users       User[]
+  cohorts     Cohort[]
+  curricula   Curriculum[]
+  invitations RegistrationInvitation[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 model User {
   id                 String             @id @default(cuid())
+  hubId              String
   firstName          String
   lastName           String
   email              String             @unique
@@ -116,6 +130,7 @@ model User {
   reviewedAt         DateTime?
   timeZone           String?
 
+  hub                 Hub                      @relation(fields: [hubId], references: [id], onDelete: Restrict)
   student             Student?
   instructor          Instructor?
   curriculumDocuments CurriculumDocument[]     @relation("CurriculumDocumentUploader")
@@ -141,6 +156,8 @@ model User {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([hubId])
 }
 
 model Student {
@@ -182,6 +199,7 @@ model Instructor {
 
 model Cohort {
   id                 String              @id @default(cuid())
+  hubId              String
   name               String
   code               String              @unique
   startDate          DateTime
@@ -189,6 +207,7 @@ model Cohort {
   status             CohortStatus        @default(PLANNED)
   timeZone           String              @default("Africa/Harare")
   instructorId       String?
+  hub                Hub                 @relation(fields: [hubId], references: [id], onDelete: Restrict)
   instructor         Instructor?         @relation(fields: [instructorId], references: [id])
   enrollments        Enrollment[]
   teachingPlans      TeachingPlan[]
@@ -199,6 +218,8 @@ model Cohort {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([hubId])
 }
 
 model Enrollment {
@@ -217,12 +238,14 @@ model Enrollment {
 
 model Curriculum {
   id            String               @id @default(cuid())
+  hubId         String
   code          String               @unique
   name          String
   type          CurriculumType
   description   String?
   isActive      Boolean              @default(true)
   archivedAt    DateTime?
+  hub           Hub                  @relation(fields: [hubId], references: [id], onDelete: Restrict)
   modules       CurriculumModule[]
   students      Student[]            @relation("StudentSpecialisation")
   documents     CurriculumDocument[]
@@ -234,6 +257,7 @@ model Curriculum {
   updatedAt DateTime @updatedAt
 
   @@index([type, isActive])
+  @@index([hubId])
 }
 
 model CurriculumDocument {
@@ -398,17 +422,17 @@ model LessonRecord {
 /// themselves with a check-in during the lesson window; instructors can record
 /// or correct it when they save the lesson record.
 model Attendance {
-  id             String           @id @default(cuid())
+  id             String            @id @default(cuid())
   lessonRecordId String?
   planItemId     String?
   studentId      String
-  status         AttendanceStatus @default(PRESENT)
-  source         AttendanceSource @default(INSTRUCTOR)
+  status         AttendanceStatus  @default(PRESENT)
+  source         AttendanceSource  @default(INSTRUCTOR)
   checkedInAt    DateTime?
   note           String?
-  lessonRecord   LessonRecord?    @relation(fields: [lessonRecordId], references: [id], onDelete: Cascade)
+  lessonRecord   LessonRecord?     @relation(fields: [lessonRecordId], references: [id], onDelete: Cascade)
   planItem       TeachingPlanItem? @relation(fields: [planItemId], references: [id], onDelete: Cascade)
-  student        Student          @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  student        Student           @relation(fields: [studentId], references: [id], onDelete: Cascade)
 
   @@unique([lessonRecordId, studentId])
   @@unique([planItemId, studentId])
@@ -503,6 +527,7 @@ model Submission {
 
 model RegistrationInvitation {
   id           String    @id @default(cuid())
+  hubId        String
   email        String?
   role         UserRole
   employeeCode String?
@@ -512,6 +537,7 @@ model RegistrationInvitation {
   acceptedAt   DateTime?
   acceptedById String?
   createdById  String
+  hub          Hub       @relation(fields: [hubId], references: [id], onDelete: Restrict)
   createdBy    User      @relation("InvitationIssuer", fields: [createdById], references: [id], onDelete: Restrict)
   acceptedBy   User?     @relation("InvitationAcceptor", fields: [acceptedById], references: [id], onDelete: SetNull)
 
@@ -520,6 +546,7 @@ model RegistrationInvitation {
 
   @@index([acceptedAt, expiresAt])
   @@index([createdById])
+  @@index([hubId])
 }
 
 model PasswordReset {

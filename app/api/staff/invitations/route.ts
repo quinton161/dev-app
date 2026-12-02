@@ -4,6 +4,7 @@ import { auth } from "../../../../auth";
 import { Prisma } from "@/src/generated/prisma/client";
 import { UserRole } from "@/src/generated/prisma/enums";
 import { prisma } from "@/src/lib/prisma";
+import { activeHubFilter, activeHubId } from "@/src/lib/hub-access";
 import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
 import {
   INVITATION_TTL_MS,
@@ -83,6 +84,7 @@ export async function GET() {
 
   try {
     const invitations = await prisma.registrationInvitation.findMany({
+      where: await activeHubFilter(session),
       orderBy: { createdAt: "desc" },
       take: 25,
       select: {
@@ -170,6 +172,14 @@ export async function POST(request: Request) {
     );
   }
 
+  const hubId = await activeHubId(session);
+  if (!hubId) {
+    return NextResponse.json(
+      { message: "Choose a hub before creating an invitation." },
+      { status: 400 },
+    );
+  }
+
   try {
     if (data.employeeCode) {
       const existing = await prisma.instructor.findUnique({
@@ -193,6 +203,7 @@ export async function POST(request: Request) {
 
     const invitation = await prisma.registrationInvitation.create({
       data: {
+        hubId,
         role: data.role,
         email: data.email ?? null,
         employeeCode:

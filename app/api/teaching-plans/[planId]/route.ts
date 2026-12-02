@@ -6,6 +6,7 @@ import { rejectPendingPasswordChange } from "@/src/lib/password-policy";
 import { academicApproverRoles } from "@/src/lib/assignment-access";
 import { notifyPlanPublished } from "@/src/lib/notifications";
 import { defaultLessonTimestamps } from "@/src/lib/lesson-schedule";
+import { activeHubFilter } from "@/src/lib/hub-access";
 
 const approvalSchema = z.object({
   status: z.enum(["APPROVED", "DRAFT"]),
@@ -53,8 +54,11 @@ export async function PATCH(
   }
 
   try {
-    const plan = await prisma.teachingPlan.findUnique({
-      where: { id: planId },
+    const plan = await prisma.teachingPlan.findFirst({
+      where: {
+        id: planId,
+        cohort: await activeHubFilter(session),
+      },
       select: {
         id: true,
         status: true,
