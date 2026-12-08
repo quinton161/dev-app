@@ -87,7 +87,7 @@ export function ForgotPasswordForm() {
           </p>
           <Link
             href="/login"
-            className="press sheen-hover mt-6 inline-flex w-full items-center justify-center rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] px-4 py-3 text-sm font-semibold text-white shadow-[0_20px_38px_-18px_rgba(29,78,216,0.95)] transition hover:brightness-[1.06]"
+            className="app-button press mt-6 inline-flex w-full items-center justify-center rounded-2xl border px-4 py-3 text-sm font-semibold transition"
           >
             Back to sign in
           </Link>

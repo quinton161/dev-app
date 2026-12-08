@@ -102,7 +102,7 @@ export function RegistrationRequests({
                     type="button"
                     onClick={() => void decide(registration.id, "APPROVE")}
                     disabled={busyId === registration.id}
-                    className="press sheen-hover inline-flex items-center gap-1.5 rounded-2xl border border-emerald-300/50 bg-[linear-gradient(135deg,#34d399,#059669)] px-3 py-1.5 text-xs font-semibold text-white shadow-[0_14px_28px_-16px_rgba(5,150,105,0.9)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="press inline-flex items-center gap-1.5 rounded-2xl border px-3 py-1.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     <Check size={13} aria-hidden="true" />
                     Approve

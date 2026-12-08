@@ -55,6 +55,7 @@ export default function MonitoringList({
             <button
               key={item.id}
               type="button"
+              aria-pressed={filter === item.id}
               onClick={() => setFilter(item.id)}
               className={cn(
                 "rounded-lg px-3 py-1.5 text-xs font-semibold transition",

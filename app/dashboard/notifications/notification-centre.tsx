@@ -193,6 +193,7 @@ export default function NotificationCentre({
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            aria-pressed={filter === "ALL"}
             onClick={() => setFilter("ALL")}
             className={cn(
               "rounded-lg px-3 py-1.5 text-xs font-semibold transition",
@@ -207,6 +208,7 @@ export default function NotificationCentre({
             <button
               key={category}
               type="button"
+              aria-pressed={filter === category}
               onClick={() => setFilter(category)}
               className={cn(
                 "rounded-lg px-3 py-1.5 text-xs font-semibold transition",

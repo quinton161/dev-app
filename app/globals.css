@@ -224,6 +224,41 @@ h1, h2 {
   outline-offset: -3px;
 }
 
+button:not([data-dismiss-overlay]),
+.app-button {
+  background: var(--uhms-blue);
+  color: white;
+  border-color: var(--uhms-blue);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+:is(button:not([data-dismiss-overlay]), .app-button):focus-visible {
+  outline: 2px solid var(--uhms-blue);
+  outline-offset: 3px;
+}
+
+:is(button, .app-button):is([aria-pressed="true"], [aria-selected="true"], [aria-current="true"]) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+:is(button, .app-button):is([aria-pressed="true"], [aria-selected="true"], [aria-current="true"]):not(:focus-visible) {
+  outline: 2px solid white;
+  outline-offset: -4px;
+}
+
+button:not([data-dismiss-overlay]):disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+input[type="file"]::file-selector-button {
+  background: var(--uhms-blue);
+  color: white;
+}
+
 /* -------------------------------------------------------------------------- */
 /*  Depth and motion                                                          */
 /* -------------------------------------------------------------------------- */

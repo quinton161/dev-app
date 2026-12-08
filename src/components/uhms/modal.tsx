@@ -78,6 +78,7 @@ export function Modal({
         >
           <motion.button
             type="button"
+            data-dismiss-overlay=""
             aria-label="Close dialog"
             tabIndex={-1}
             initial={{ opacity: 0 }}

@@ -240,7 +240,7 @@ export default function AssistantPanel({
                 type="submit"
                 disabled={sending || !input.trim()}
                 aria-label="Send message"
-                className="press flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#3b82f6,#1d4ed8)] text-white transition disabled:cursor-not-allowed disabled:opacity-45"
+                className="press flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl transition disabled:cursor-not-allowed disabled:opacity-45"
               >
                 <Send size={16} />
               </button>
@@ -254,9 +254,9 @@ export default function AssistantPanel({
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open the UHMS assistant"
-          className="glass-panel press fixed right-4 bottom-4 z-40 flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-slate-800 shadow-[0_18px_34px_-20px_rgba(29,78,216,0.75)] transition hover:text-uhms-blue sm:right-6 sm:bottom-6"
+          className="press fixed right-4 bottom-4 z-40 flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold sm:right-6 sm:bottom-6"
         >
-          <Sparkles size={17} className="text-uhms-blue" aria-hidden="true" />
+          <Sparkles size={17} aria-hidden="true" />
           Ask AI
         </button>
       ) : null}

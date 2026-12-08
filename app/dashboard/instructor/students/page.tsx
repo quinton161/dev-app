@@ -79,13 +79,13 @@ export default async function InstructorStudentsPage() {
           <>
             <Link
               href="/dashboard/instructor/marking"
-              className="press sheen-hover rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] font-semibold text-white shadow-[0_18px_34px_-18px_rgba(29,78,216,0.95),inset_0_1px_0_rgba(255,255,255,0.45)] transition hover:brightness-[1.06] disabled:cursor-not-allowed px-4 py-2 text-sm"
+              className="app-button press rounded-2xl border font-semibold transition disabled:cursor-not-allowed px-4 py-2 text-sm"
             >
               Marking queue
             </Link>
             <Link
               href="/dashboard/instructor/marking?tab=projects"
-              className="press rounded-2xl border border-white/80 bg-white/60 font-semibold text-slate-700 shadow-[0_10px_24px_-20px_rgba(15,23,42,0.6)] backdrop-blur-md transition hover:bg-white/85 disabled:cursor-not-allowed px-4 py-2 text-sm"
+              className="app-button press rounded-2xl border font-semibold transition disabled:cursor-not-allowed px-4 py-2 text-sm"
             >
               Projects awaiting review
             </Link>
