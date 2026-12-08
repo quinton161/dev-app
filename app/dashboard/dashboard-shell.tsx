@@ -19,13 +19,11 @@ import {
   LogOut,
   Menu,
   Search,
-  Sparkles,
   X,
 } from "lucide-react";
 import { UserRole } from "@/src/generated/prisma/enums";
 import { cn } from "@/src/components/uhms/cn";
 import { formatLabel } from "@/src/components/uhms/primitives";
-import { AmbientBackground } from "@/src/components/uhms/ambient";
 import { FloatingPanel, PageTransition } from "@/src/components/uhms/motion";
 import { GlassTooltip } from "@/src/components/uhms/tooltip";
 import { HubMark } from "@/src/components/uhms/hub-mark";
@@ -38,9 +36,11 @@ import {
 } from "@/src/lib/hubs";
 import { flattenNav, isNavActive, navForRole } from "./dashboard-nav";
 import AssistantPanel from "./assistant-panel";
+import { DashboardTour } from "./dashboard-tour";
 
 export default function DashboardShell({
   role,
+  userId,
   userName,
   userEmail,
   hub,
@@ -48,6 +48,7 @@ export default function DashboardShell({
   children,
 }: {
   role: UserRole;
+  userId: string;
   userName: string;
   userEmail: string;
   hub: HubBrand;
@@ -194,9 +195,7 @@ export default function DashboardShell({
   }
 
   return (
-    <div className="relative min-h-screen lg:pl-[18.75rem]">
-      <AmbientBackground />
-
+    <div className="relative min-h-screen lg:pl-[17.25rem]">
       <AnimatePresence>
         {sidebarOpen ? (
           <motion.button
@@ -207,7 +206,7 @@ export default function DashboardShell({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-30 cursor-default bg-slate-950/30 backdrop-blur-sm lg:hidden"
+            className="fixed inset-0 z-30 cursor-default bg-slate-950/35 lg:hidden"
             onClick={() => setSidebarOpen(false)}
           />
         ) : null}
@@ -217,11 +216,11 @@ export default function DashboardShell({
         id="dashboard-navigation"
         aria-label="Dashboard navigation"
         className={cn(
-          "glass-panel glass-sheen fixed inset-y-0 left-0 z-40 flex w-[17.25rem] flex-col rounded-r-[2rem] shadow-[0_40px_90px_-50px_rgba(15,23,42,0.6)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:inset-y-auto lg:top-3 lg:bottom-3 lg:left-3 lg:rounded-[1.75rem]",
+          "fixed inset-y-0 left-0 z-40 flex w-[17.25rem] flex-col border-r border-hairline bg-white transition-transform duration-200",
           sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0",
         )}
       >
-        <div className="flex h-[4.5rem] shrink-0 items-center justify-between border-b border-white/55 px-4">
+        <div className="flex h-[4.5rem] shrink-0 items-center justify-between border-b border-hairline px-4">
           <Link
             href="/dashboard"
             className="group flex items-center gap-3"
@@ -230,20 +229,20 @@ export default function DashboardShell({
             <HubMark
               hub={hub}
               size={40}
-              className="h-10 w-10 rounded-2xl shadow-[0_16px_30px_-14px_rgba(29,78,216,0.55)] transition-transform duration-300 group-hover:scale-[1.05] group-hover:rotate-[-2deg]"
+              className="h-10 w-10 rounded-lg"
             />
             <span className="leading-tight">
               <span className="block text-[0.95rem] font-semibold tracking-tight text-slate-900">
-                {hub.name}
+                {hub.systemName}
               </span>
-              <span className="block text-[10px] font-medium tracking-[0.12em] text-slate-500 uppercase">
-                {hub.subtitle}
+              <span className="block text-[11px] font-medium text-slate-600">
+                {hub.name}
               </span>
             </span>
           </Link>
           <button
             type="button"
-            className="press-soft rounded-xl border border-white/65 bg-white/45 p-1.5 text-slate-600 backdrop-blur transition hover:bg-white/75 lg:hidden"
+            className="press-soft rounded-xl border border-hairline bg-white p-1.5 text-slate-600 transition hover:bg-canvas lg:hidden"
             onClick={() => setSidebarOpen(false)}
             aria-label="Close navigation"
           >
@@ -302,7 +301,7 @@ export default function DashboardShell({
                           <motion.span
                             layoutId="uhms-nav-pill"
                             aria-hidden="true"
-                            className="absolute inset-0 rounded-2xl border border-white/25 bg-[linear-gradient(135deg,rgba(59,130,246,0.94),rgba(29,78,216,0.98))] shadow-[0_18px_34px_-18px_rgba(29,78,216,0.95),inset_0_1px_0_rgba(255,255,255,0.4)]"
+                            className="absolute inset-0 rounded-lg bg-uhms-blue"
                             transition={{ type: "spring", stiffness: 380, damping: 34 }}
                           />
                         ) : null}
@@ -338,9 +337,9 @@ export default function DashboardShell({
           ))}
         </nav>
 
-        <div className="shrink-0 space-y-2.5 border-t border-white/55 p-3.5">
+        <div className="shrink-0 space-y-2.5 border-t border-hairline p-3.5">
           <div className="glass-inset flex items-center gap-3 rounded-2xl px-3 py-2.5">
-            <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-[linear-gradient(135deg,#5b8dff,#1d4ed8)] text-xs font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]">
+            <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-uhms-blue text-xs font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]">
               {userName.charAt(0).toUpperCase()}
               <span className="absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500" />
             </span>
@@ -352,28 +351,20 @@ export default function DashboardShell({
                 {formatLabel(role)}
               </span>
             </span>
-            <Sparkles
-              size={14}
-              aria-hidden="true"
-              className="ml-auto shrink-0 text-uhms-blue/60"
-            />
           </div>
-          <p className="px-2 text-[10px] leading-4 text-slate-500">
-            <span className="font-semibold text-slate-600">Secure session</span> ·
-            role-based access is active.
-          </p>
         </div>
       </aside>
 
       <div className="flex min-h-screen min-w-0 flex-col">
-        <div className="sticky top-2.5 z-20 px-3 pt-2.5 sm:px-4 lg:top-3 lg:px-6 lg:pt-3">
+        <div className="sticky top-0 z-20 border-b border-hairline bg-white px-3 sm:px-4 lg:px-6">
           <header
             ref={headerRef}
-            className="glass-strong relative flex min-h-16 items-center gap-2 rounded-[1.35rem] px-2.5 py-2 sm:gap-3 sm:px-3"
+            className="relative flex min-h-16 items-center gap-2 py-2 sm:gap-3"
           >
             <button
               type="button"
-              className="press-soft rounded-xl border border-white/70 bg-white/50 p-2 text-slate-600 backdrop-blur transition hover:bg-white/80 lg:hidden"
+              data-tour="mobile-menu"
+              className="press-soft rounded-xl border border-hairline bg-white p-2 text-slate-600 transition hover:bg-canvas lg:hidden"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open menu"
               aria-expanded={sidebarOpen}
@@ -400,6 +391,7 @@ export default function DashboardShell({
               />
               <input
                 ref={searchRef}
+                data-tour="search"
                 type="search"
                 value={search}
                 onChange={(event) => {
@@ -487,7 +479,8 @@ export default function DashboardShell({
               <div className="relative">
                 <button
                   type="button"
-                  className="press-soft relative rounded-xl border border-white/65 bg-white/45 p-2 text-slate-600 backdrop-blur transition hover:bg-white/80"
+                  data-tour="notifications"
+                  className="press-soft relative rounded-xl border border-hairline bg-white p-2 text-slate-600 transition hover:bg-canvas"
                   aria-label="Notifications"
                   aria-expanded={notificationsOpen}
                   onClick={() => {
@@ -574,9 +567,12 @@ export default function DashboardShell({
               </div>
             </GlassTooltip>
 
+            <DashboardTour role={role} userId={userId} pathname={pathname} />
             <div className="relative shrink-0">
               <button
                 type="button"
+                data-tour="profile"
+                aria-label="Account menu"
                 className="press-soft flex items-center gap-2.5 rounded-2xl border border-transparent p-1 transition hover:border-white/65 hover:bg-white/50 sm:pr-2"
                 aria-expanded={profileOpen}
                 aria-haspopup="menu"
@@ -586,7 +582,7 @@ export default function DashboardShell({
                   setSearchOpen(false);
                 }}
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[linear-gradient(135deg,#5b8dff,#1d4ed8)] text-sm font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-uhms-blue text-sm font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]">
                   {userName.charAt(0).toUpperCase()}
                 </span>
                 <span className="hidden text-left xl:block">
@@ -644,7 +640,7 @@ export default function DashboardShell({
           </header>
         </div>
 
-        <main className="flex-1 px-3 py-6 pb-28 sm:px-5 lg:px-6 lg:py-8 lg:pb-12">
+        <main data-tour="dashboard" className="flex-1 px-3 py-6 pb-28 sm:px-5 lg:px-6 lg:py-8 lg:pb-12">
           <PageTransition routeKey={pathname}>{children}</PageTransition>
         </main>
       </div>
@@ -672,7 +668,7 @@ export default function DashboardShell({
                 <motion.span
                   layoutId="uhms-dock-pill"
                   aria-hidden="true"
-                  className="absolute inset-0 rounded-full bg-[linear-gradient(135deg,#3b82f6,#1d4ed8)] shadow-[0_12px_24px_-12px_rgba(29,78,216,0.9),inset_0_1px_0_rgba(255,255,255,0.4)]"
+                  className="absolute inset-0 rounded-full bg-uhms-blue"
                   transition={{ type: "spring", stiffness: 420, damping: 34 }}
                 />
               ) : null}

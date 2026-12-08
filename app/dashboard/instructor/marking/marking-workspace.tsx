@@ -70,16 +70,18 @@ export default function MarkingWorkspace({
   submissions,
   projects,
   initialTab = "submissions",
+  initialSubmission,
 }: {
   submissions: MarkableSubmission[];
   projects: ReviewableProject[];
   initialTab?: "submissions" | "projects";
+  initialSubmission?: MarkableSubmission;
 }) {
   const router = useRouter();
   const [tab, setTab] = useState<"submissions" | "projects">(initialTab);
-  const [selected, setSelected] = useState<MarkableSubmission | null>(null);
+  const [selected, setSelected] = useState<MarkableSubmission | null>(initialSubmission ?? null);
   const [project, setProject] = useState<ReviewableProject | null>(null);
-  const [score, setScore] = useState("");
+  const [score, setScore] = useState(initialSubmission?.grade ? String(initialSubmission.grade.score) : "");
   const [instructorScore, setInstructorScore] = useState("");
   const [pending, setPending] = useState(false);
   const [analysingId, setAnalysingId] = useState<string | null>(null);

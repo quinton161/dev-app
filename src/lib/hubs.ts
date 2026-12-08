@@ -16,7 +16,8 @@ export type HubBrand = {
   fontFamily?: string;
 };
 
-export const APP_NAME = "Dev Assessment App";
+export const APP_NAME = "Dev App";
+export const UNCOMMON_WORDMARK = "/uncommon-logo-B80_Lqbl%20(1).png";
 export const HUB_COOKIE = "uhms_hub";
 export const HUB_COOKIE_MAX_AGE = 60 * 60 * 24 * 180;
 export const ALL_HUBS_FILTER = "all";
@@ -36,7 +37,7 @@ function hub(id: string, name: string, city: string): HubBrand {
     subtitle: `${city} · Innovation Hub`,
     systemName: APP_NAME,
     tagline: `Learning, programmes and progress at ${name}.`,
-    logo: "/logo.svg",
+    logo: "/dev-app-192.png",
     accent: defaultAccent,
   };
 }

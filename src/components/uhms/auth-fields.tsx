@@ -302,10 +302,10 @@ export function AuthCheckbox({
 }
 
 const alertTones = {
-  error: "border-rose-200/70 bg-rose-50/70 text-rose-800 backdrop-blur-md",
+  error: "border-rose-200/70 bg-rose-50/70 text-rose-800",
   success:
-    "border-emerald-200/70 bg-emerald-50/70 text-emerald-800 backdrop-blur-md",
-  info: "border-blue-200/70 bg-blue-50/70 text-blue-900 backdrop-blur-md",
+    "border-emerald-200/70 bg-emerald-50/70 text-emerald-800",
+  info: "border-blue-200/70 bg-blue-50/70 text-blue-900",
 } as const;
 
 export function AuthAlert({
@@ -352,8 +352,8 @@ export function AuthSubmitButton({
       className={cn(
         "press sheen-hover inline-flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60",
         variant === "primary"
-          ? "border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] text-white shadow-[0_20px_38px_-18px_rgba(29,78,216,0.95),inset_0_1px_0_rgba(255,255,255,0.45)] hover:brightness-[1.06]"
-          : "border border-white/80 bg-white/55 text-slate-700 backdrop-blur-md hover:bg-white/80",
+          ? "border border-uhms-blue bg-uhms-blue text-white hover:bg-uhms-navy"
+          : "border border-hairline bg-white text-slate-700 hover:bg-canvas",
       )}
     >
       {loading ? (

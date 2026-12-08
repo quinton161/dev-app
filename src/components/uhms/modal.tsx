@@ -84,7 +84,7 @@ export function Modal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="absolute inset-0 cursor-default bg-slate-900/25 backdrop-blur-md"
+            className="absolute inset-0 cursor-default bg-slate-900/40"
             onClick={onClose}
           />
           <motion.div
@@ -101,11 +101,11 @@ export function Modal({
             exit={reduced ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.98 }}
             transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
-              "glass-strong glass-sheen relative z-10 w-full overflow-hidden rounded-t-[1.75rem] outline-none sm:rounded-3xl",
+              "glass-popover relative z-10 w-full overflow-hidden rounded-t-xl outline-none sm:rounded-xl",
               widths[size],
             )}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-white/60 px-5 py-4 sm:px-6">
+            <div className="flex items-start justify-between gap-4 border-b border-hairline px-5 py-4 sm:px-6">
               <div className="min-w-0">
                 <h2
                   id={titleId}
@@ -126,7 +126,7 @@ export function Modal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="press rounded-xl border border-white/60 bg-white/45 p-1.5 text-slate-500 backdrop-blur transition hover:bg-white/75 hover:text-slate-800"
+                className="press rounded-lg border border-hairline bg-white p-1.5 text-slate-600 hover:bg-canvas"
               >
                 <X size={18} />
               </button>
@@ -135,7 +135,7 @@ export function Modal({
               {children}
             </div>
             {footer ? (
-              <div className="flex flex-wrap justify-end gap-2 border-t border-white/60 bg-white/35 px-5 py-3 backdrop-blur sm:px-6">
+              <div className="flex flex-wrap justify-end gap-2 border-t border-hairline bg-canvas px-5 py-3 sm:px-6">
                 {footer}
               </div>
             ) : null}

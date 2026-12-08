@@ -261,6 +261,9 @@ export default async function StudentDashboardPage() {
     moduleProgress.find((module) => module.percent < 100) ??
     moduleProgress[moduleProgress.length - 1] ??
     null;
+  const modulesCompleted = moduleProgress.filter((module) => module.total > 0 && module.covered === module.total).length;
+  const reviewedProjects = projects.filter((project) => project.reviewedAt !== null).length;
+  const learningProgress = topicIds.length ? Math.round(coveredTopicIds.size * 100 / topicIds.length) : null;
 
   const displayZone = profile.user.timeZone || INSTITUTION_TIME_ZONE;
   const todaySchedule = dedupeOverlappingPlans(todayLessons);
@@ -314,7 +317,22 @@ export default async function StudentDashboardPage() {
         }
       />
 
-      <StatGrid columns={4}>
+      {currentModule && learningProgress !== null ? (
+        <Panel
+          className="mb-6"
+          title="Continue learning"
+          description={`Module ${currentModule.number} · ${currentModule.title}`}
+          actions={<Link href="/dashboard/student/progress" className={buttonClass({ variant: "secondary", size: "sm" })}>View learning roadmap</Link>}
+        >
+          <div className="mb-2 flex items-center justify-between gap-3 text-sm">
+            <span>Specialisation topics covered</span>
+            <span className="font-semibold">{learningProgress}%</span>
+          </div>
+          <ProgressBar value={learningProgress} label="Specialisation topics covered" />
+        </Panel>
+      ) : null}
+
+      <StatGrid columns={3}>
         <MetricCard
           label="Average score"
           value={average === null ? "—" : `${average}%`}
@@ -346,6 +364,8 @@ export default async function StudentDashboardPage() {
           icon={Award}
           tone="amber"
         />
+        <MetricCard label="Projects reviewed" value={reviewedProjects} detail={`${projects.length} submitted`} icon={Code2} />
+        <MetricCard label="Modules covered" value={modules.length ? `${modulesCompleted}/${modules.length}` : "—"} detail="In your specialisation" icon={BookOpen} />
       </StatGrid>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[1.15fr_1fr]">

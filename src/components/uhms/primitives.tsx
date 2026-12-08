@@ -24,7 +24,7 @@ export function PageFrame({
 }
 
 export function PageHeader({
-  eyebrow = "UHMS",
+  eyebrow,
   title,
   description,
   actions,
@@ -37,14 +37,10 @@ export function PageHeader({
   return (
     <header className="enter mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
       <div className="min-w-0">
-        <p className="glass-chip inline-flex items-center gap-2 rounded-full px-3 py-1 text-[10px] font-semibold tracking-[0.18em] text-uhms-blue uppercase">
-          <span
-            aria-hidden="true"
-            className="pulse-ring h-1.5 w-1.5 rounded-full bg-uhms-blue shadow-[0_0_10px_rgba(29,78,216,0.7)]"
-          />
-          {eyebrow}
-        </p>
-        <h1 className="title-gradient mt-3 text-[1.55rem] leading-tight font-semibold tracking-tight sm:text-[1.9rem]">
+        {eyebrow ? (
+          <p className="mb-1 text-sm font-semibold text-uhms-blue">{eyebrow}</p>
+        ) : null}
+        <h1 className="text-3xl leading-tight font-semibold tracking-tight text-uhms-navy sm:text-4xl">
           {title}
         </h1>
         {description ? (
@@ -182,14 +178,6 @@ const metricTones = {
   slate: "bg-slate-500/10 text-slate-700 ring-slate-500/15",
 } as const;
 
-const metricGlow = {
-  blue: "from-blue-400/24",
-  emerald: "from-emerald-400/22",
-  amber: "from-amber-400/24",
-  rose: "from-rose-400/22",
-  slate: "from-slate-400/16",
-} as const;
-
 export function MetricCard({
   label,
   value,
@@ -204,21 +192,14 @@ export function MetricCard({
   tone?: keyof typeof metricTones;
 }) {
   return (
-    <article className="glass-panel glass-sheen lift group relative overflow-hidden rounded-3xl p-5">
-      <span
-        aria-hidden="true"
-        className={cn(
-          "pointer-events-none absolute -top-12 -right-10 h-32 w-32 rounded-full bg-gradient-to-br to-transparent opacity-70 blur-2xl transition-opacity duration-300 group-hover:opacity-100",
-          metricGlow[tone],
-        )}
-      />
+    <article className="glass-panel rounded-xl p-5">
       <div className="relative flex items-start justify-between gap-3">
         <h2 className="text-sm font-medium text-slate-600">{label}</h2>
         {Icon ? (
           <span
             aria-hidden="true"
             className={cn(
-              "flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl ring-1 ring-inset backdrop-blur-sm transition-transform duration-300 group-hover:scale-[1.06]",
+              "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ring-1 ring-inset",
               metricTones[tone],
             )}
           >
@@ -274,7 +255,7 @@ export function EmptyState({
       {Icon ? (
         <span
           aria-hidden="true"
-          className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/75 bg-white/65 text-uhms-blue shadow-[0_14px_30px_-20px_rgba(15,23,42,0.6)] backdrop-blur-md"
+          className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/75 bg-white/65 text-uhms-blue shadow-[0_14px_30px_-20px_rgba(15,23,42,0.6)] "
         >
           <Icon size={20} />
         </span>
@@ -347,7 +328,7 @@ export function StatusBadge({ status }: { status: string }) {
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset backdrop-blur-md",
+        "inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ",
         tone,
       )}
     >
@@ -371,13 +352,13 @@ export function formatLabel(value: string) {
 
 const buttonVariants = {
   primary:
-    "sheen-hover border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] text-white shadow-[0_18px_34px_-18px_rgba(29,78,216,0.95),inset_0_1px_0_rgba(255,255,255,0.45),inset_0_-1px_0_rgba(8,30,90,0.2)] hover:brightness-[1.06] hover:shadow-[0_22px_42px_-18px_rgba(29,78,216,0.98)]",
+    "border border-uhms-blue bg-uhms-blue text-white hover:bg-uhms-navy",
   secondary:
-    "sheen-hover border border-white/80 bg-white/55 text-slate-700 shadow-[0_12px_26px_-22px_rgba(15,23,42,0.6),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl hover:border-white hover:bg-white/78 hover:text-slate-900",
+    "border border-hairline bg-white text-slate-700 hover:border-slate-400 hover:bg-canvas",
   ghost:
-    "border border-transparent text-slate-600 hover:border-white/65 hover:bg-white/55 hover:text-slate-900",
+    "border border-transparent text-slate-600 hover:border-hairline hover:bg-canvas hover:text-slate-900",
   danger:
-    "sheen-hover border border-rose-300/50 bg-[linear-gradient(135deg,#fb7185,#e11d48_60%,#9f1239)] text-white shadow-[0_18px_34px_-18px_rgba(190,18,60,0.95),inset_0_1px_0_rgba(255,255,255,0.35)] hover:brightness-105",
+    "border border-rose-700 bg-rose-700 text-white hover:bg-rose-800",
 } as const;
 
 const buttonSizes = {
@@ -395,7 +376,7 @@ export function buttonClass({
   className?: string;
 } = {}) {
   return cn(
-    "press inline-flex items-center justify-center rounded-2xl font-semibold disabled:cursor-not-allowed disabled:opacity-60",
+    "press inline-flex items-center justify-center rounded-lg font-semibold disabled:cursor-not-allowed disabled:opacity-60",
     buttonVariants[variant],
     buttonSizes[size],
     className,

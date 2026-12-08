@@ -288,9 +288,15 @@ export const STUDENT_NAV: NavSection[] = [
   },
 ];
 
+const SUPER_ADMIN_NAV: NavSection[] = [
+  { title: "Overview", items: [{ label: "Dashboard", href: dashboardRouteForRole(UserRole.SUPER_ADMIN), icon: Home }] },
+  ...ADMIN_NAV.slice(1),
+];
+
 export function navForRole(role: UserRole): NavSection[] {
   switch (role) {
     case UserRole.SUPER_ADMIN:
+      return SUPER_ADMIN_NAV;
     case UserRole.ADMIN:
       return ADMIN_NAV;
     case UserRole.ACADEMIC_COORDINATOR:
@@ -314,6 +320,8 @@ export function isNavActive(pathname: string, href: string) {
   }
 
   const homeRoutes = [
+    "/dashboard/super-admin",
+    "/dashboard/coordinator",
     "/dashboard/admin",
     "/dashboard/instructor",
     "/dashboard/student",

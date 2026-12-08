@@ -19,6 +19,7 @@ export default async function DashboardLayout({
   return (
     <DashboardShell
       role={role}
+      userId={session.user.id}
       userName={userName}
       userEmail={session.user.email ?? ""}
       hub={hub}
