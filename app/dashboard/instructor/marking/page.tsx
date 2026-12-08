@@ -1,7 +1,8 @@
+import Link from "next/link";
 import { UserRole } from "@/src/generated/prisma/enums";
 import { prisma } from "@/src/lib/prisma";
 import { requireRole } from "@/src/lib/authorization";
-import { EmptyState, PageFrame, PageHeader } from "@/src/components/uhms/primitives";
+import { buttonClass, EmptyState, PageFrame, PageHeader } from "@/src/components/uhms/primitives";
 import type { ProjectReview } from "@/src/lib/project-review-types";
 import { instructorProjectAssessmentWhere } from "@/src/lib/student-record-access";
 import { activeHubId } from "@/src/lib/hub-access";
@@ -17,7 +18,7 @@ type AssessmentJson = ProjectReview;
 export default async function InstructorMarkingPage({
   searchParams,
 }: {
-  searchParams: Promise<{ tab?: string }>;
+  searchParams: Promise<{ tab?: string; submission?: string }>;
 }) {
   const [session, params] = await Promise.all([
     requireRole([UserRole.INSTRUCTOR]),
@@ -28,6 +29,7 @@ export default async function InstructorMarkingPage({
     select: { id: true },
   });
   const hubId = await activeHubId(session);
+  const requestedSubmission = typeof params.submission === "string" ? params.submission : undefined;
 
   if (!instructor) {
     return (
@@ -44,6 +46,7 @@ export default async function InstructorMarkingPage({
   const [submissions, projects] = await Promise.all([
     prisma.submission.findMany({
       where: {
+        id: requestedSubmission,
         assignment: {
           cohort: {
             instructorId: instructor.id,
@@ -146,11 +149,14 @@ export default async function InstructorMarkingPage({
         eyebrow="Assessment"
         title="Marking & project reviews"
         description="Grade submitted work with feedback, and review AI GitHub assessments before releasing your final score."
+        actions={requestedSubmission ? <Link href="/dashboard/instructor/marking" className={buttonClass({ variant: "secondary" })}>Back to marking queue</Link> : undefined}
       />
       <MarkingWorkspace
+        key={requestedSubmission ?? "queue"}
         submissions={markable}
         projects={reviewable}
-        initialTab={params.tab === "projects" ? "projects" : "submissions"}
+        initialTab={!requestedSubmission && params.tab === "projects" ? "projects" : "submissions"}
+        initialSubmission={requestedSubmission ? markable[0] : undefined}
       />
     </PageFrame>
   );

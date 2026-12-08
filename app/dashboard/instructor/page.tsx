@@ -14,6 +14,10 @@ import {
 import { UserRole } from "@/src/generated/prisma/enums";
 import { prisma } from "@/src/lib/prisma";
 import { requireRole } from "@/src/lib/authorization";
+import { trackingThresholds } from "@/src/lib/academic-records";
+import { lessonTimeRange } from "@/src/lib/lesson-schedule";
+import { INSTITUTION_TIME_ZONE } from "@/src/lib/time-zone";
+import { instructorProjectAssessmentWhere } from "@/src/lib/student-record-access";
 import {
   buttonClass,
   DataTable,
@@ -22,6 +26,7 @@ import {
   PageFrame,
   PageHeader,
   Panel,
+  ProgressBar,
   StatGrid,
   StatusBadge,
 } from "@/src/components/uhms/primitives";
@@ -53,11 +58,18 @@ export default async function InstructorDashboardPage() {
 
   const today = utcDay();
   const tomorrow = new Date(today.getTime() + 86_400_000);
+  const assignedCohort = { instructorId: instructor.id, hubId: session.user.hubId };
+  const assignedProjects = {
+    AND: [
+      instructorProjectAssessmentWhere(session.user.id, session.user.hubId),
+      { student: { enrollments: { some: { status: "ACTIVE" as const, cohort: assignedCohort } } } },
+    ],
+  };
 
-  const [cohorts, todayLessons, upcoming, unrecorded, pendingMarking, fridayTests, grades, projectReviews] =
+  const [cohorts, todayLessons, upcoming, unrecorded, pendingMarking, fridayTests, projectReviews, roster, markingQueue, projectCount, scheduledTopics] =
     await Promise.all([
       prisma.cohort.findMany({
-        where: { instructorId: instructor.id },
+        where: assignedCohort,
         orderBy: { name: "asc" },
         include: {
           enrollments: { where: { status: "ACTIVE" }, select: { studentId: true } },
@@ -67,9 +79,9 @@ export default async function InstructorDashboardPage() {
       prisma.teachingPlanItem.findMany({
         where: {
           date: { gte: today, lt: tomorrow },
-          plan: { cohort: { instructorId: instructor.id } },
+          plan: { cohort: assignedCohort },
         },
-        orderBy: { title: "asc" },
+        orderBy: [{ startMinutes: "asc" }, { title: "asc" }],
         include: {
           plan: { select: { cohort: { select: { name: true, code: true } } } },
           record: { select: { status: true } },
@@ -78,7 +90,7 @@ export default async function InstructorDashboardPage() {
       prisma.teachingPlanItem.findMany({
         where: {
           date: { gte: tomorrow },
-          plan: { cohort: { instructorId: instructor.id } },
+          plan: { cohort: assignedCohort },
         },
         orderBy: { date: "asc" },
         take: 5,
@@ -90,7 +102,7 @@ export default async function InstructorDashboardPage() {
       prisma.teachingPlanItem.findMany({
         where: {
           date: { lt: today },
-          plan: { cohort: { instructorId: instructor.id } },
+          plan: { cohort: assignedCohort },
           record: { is: null },
         },
         orderBy: { date: "desc" },
@@ -102,7 +114,8 @@ export default async function InstructorDashboardPage() {
       prisma.submission.count({
         where: {
           status: "SUBMITTED",
-          assignment: { cohort: { instructorId: instructor.id } },
+          grade: { is: null },
+          assignment: { cohort: assignedCohort },
         },
       }),
       prisma.assignment.findMany({
@@ -110,39 +123,93 @@ export default async function InstructorDashboardPage() {
           kind: "WEEKLY_TEST",
           status: "PUBLISHED",
           dueAt: { gte: today },
-          cohort: { instructorId: instructor.id },
+          cohort: assignedCohort,
         },
         orderBy: { dueAt: "asc" },
         take: 3,
         include: { cohort: { select: { name: true, code: true } } },
       }),
-      prisma.grade.findMany({
+      prisma.projectAssessment.count({
+        where: { AND: [assignedProjects, { status: { not: "REVIEWED" } }] },
+      }),
+      prisma.student.findMany({
         where: {
-          submission: { assignment: { cohort: { instructorId: instructor.id } } },
+          user: { isActive: true, deletedAt: null, hubId: session.user.hubId },
+          enrollments: { some: { status: "ACTIVE", cohort: assignedCohort } },
         },
-        select: { score: true, maxScore: true },
+        orderBy: [{ user: { lastName: "asc" } }, { id: "asc" }],
+        select: {
+          id: true,
+          user: { select: { firstName: true, lastName: true } },
+          submissions: {
+            where: { assignment: { cohort: assignedCohort }, grade: { isNot: null } },
+            select: { grade: { select: { score: true, maxScore: true } } },
+          },
+          attendance: {
+            where: {
+              status: { not: "EXCUSED" },
+              OR: [
+                { planItem: { plan: { cohort: assignedCohort } } },
+                { planItemId: null, lessonRecord: { planItem: { plan: { cohort: assignedCohort } } } },
+              ],
+            },
+            select: { status: true },
+          },
+          _count: { select: { interventions: { where: { openedById: session.user.id, status: { in: ["OPEN", "IN_PROGRESS"] } } } } },
+        },
+      }),
+      prisma.submission.findMany({
+        where: { status: "SUBMITTED", grade: { is: null }, assignment: { cohort: assignedCohort } },
+        orderBy: [{ submittedAt: "asc" }, { id: "asc" }],
+        take: 6,
+        select: {
+          id: true,
+          assignment: { select: { title: true } },
+          student: { select: { id: true, user: { select: { firstName: true, lastName: true } } } },
+        },
       }),
       prisma.projectAssessment.count({
-        where: {
-          status: { not: "REVIEWED" },
-          student: {
-            enrollments: { some: { cohort: { instructorId: instructor.id } } },
-          },
+        where: assignedProjects,
+      }),
+      prisma.teachingPlanItem.findMany({
+        where: { topicId: { not: null }, plan: { status: "APPROVED", cohort: assignedCohort } },
+        select: {
+          topicId: true,
+          status: true,
+          record: { select: { status: true } },
+          plan: { select: { cohortId: true } },
         },
       }),
     ]);
 
-  const studentIds = new Set(
-    cohorts.flatMap((cohort) => cohort.enrollments.map((entry) => entry.studentId)),
-  );
-  const averageScore =
-    grades.length === 0
-      ? null
-      : Math.round(
-          (grades.reduce((sum, grade) => sum + grade.score / grade.maxScore, 0) /
-            grades.length) *
-            100,
-        );
+  const studentRows = roster.map((student) => {
+    const registeredGrades = student.submissions.flatMap(({ grade }) => grade && grade.maxScore > 0 ? [grade] : []);
+    const attended = student.attendance.filter(({ status }) => status === "PRESENT" || status === "LATE").length;
+    const marks = registeredGrades.length;
+    const average = marks ? Math.round(registeredGrades.reduce((total, grade) => total + grade.score / grade.maxScore, 0) * 100 / marks) : null;
+    const recorded = student.attendance.length;
+    const rate = recorded ? Math.round(attended * 100 / recorded) : null;
+    const reasons = [
+      ...(student._count.interventions ? ["Open support case"] : []),
+      ...(average !== null && marks >= 2 && average < trackingThresholds.lowAverageScore ? ["Low grades"] : []),
+      ...(rate !== null && recorded >= 2 && rate < trackingThresholds.lowAttendanceRate ? ["Low attendance"] : []),
+    ];
+    return { ...student, average, attended, recorded, rate, reasons };
+  });
+  const needingSupport = studentRows.filter((row) => row.reasons.length > 0);
+  const attendanceTotals = studentRows.reduce((total, row) => ({
+    attended: total.attended + row.attended,
+    recorded: total.recorded + row.recorded,
+  }), { attended: 0, recorded: 0 });
+  const delivery = new Map<string, { planned: Set<string>; covered: Set<string> }>();
+  for (const lesson of scheduledTopics) {
+    if (!lesson.topicId) continue;
+    const cohortId = lesson.plan.cohortId;
+    const topics = delivery.get(cohortId) ?? { planned: new Set<string>(), covered: new Set<string>() };
+    topics.planned.add(lesson.topicId);
+    if ((lesson.record?.status ?? lesson.status) === "COMPLETED") topics.covered.add(lesson.topicId);
+    delivery.set(cohortId, topics);
+  }
 
   const cohortRows = cohorts.map((cohort) => ({
     id: cohort.id,
@@ -178,21 +245,16 @@ export default async function InstructorDashboardPage() {
         }
       />
 
-      <StatGrid columns={4}>
+      <StatGrid columns={3}>
         <MetricCard
           label="My students"
-          value={studentIds.size}
-          detail={`${cohorts.length} cohort${cohorts.length === 1 ? "" : "s"} assigned`}
+          value={roster.length}
+          detail="Active students in your cohorts"
           icon={GraduationCap}
         />
         <MetricCard
-          label="Today's lessons"
-          value={todayLessons.length}
-          detail={
-            todayLessons.length === 0
-              ? "Nothing scheduled today"
-              : `${todayLessons.filter((lesson) => lesson.record).length} already recorded`
-          }
+          label="My cohorts"
+          value={cohorts.length}
           icon={CalendarDays}
         />
         <MetricCard
@@ -203,12 +265,14 @@ export default async function InstructorDashboardPage() {
           tone="amber"
         />
         <MetricCard
-          label="Student average"
-          value={averageScore === null ? "—" : `${averageScore}%`}
-          detail={`${grades.length} marks recorded`}
+          label="Average attendance"
+          value={attendanceTotals.recorded ? `${Math.round(attendanceTotals.attended * 100 / attendanceTotals.recorded)}%` : "—"}
+          detail="Recorded attendance for active students"
           icon={TrendingUp}
           tone="emerald"
         />
+        <MetricCard label="Projects submitted" value={projectCount} />
+        <MetricCard label="Students needing support" value={needingSupport.length} tone="rose" />
       </StatGrid>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[1.1fr_1fr]">
@@ -234,6 +298,7 @@ export default async function InstructorDashboardPage() {
                 <li key={lesson.id} className="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-slate-900">{lesson.title}</p>
+                    <p className="mt-0.5 text-xs text-slate-600">{lessonTimeRange(lesson, INSTITUTION_TIME_ZONE)}</p>
                     <p className="mt-0.5 text-xs text-slate-500">
                       {lesson.plan.cohort.name} ({lesson.plan.cohort.code})
                     </p>
@@ -291,6 +356,41 @@ export default async function InstructorDashboardPage() {
         </Panel>
       </div>
 
+      <div className="mt-6 grid gap-6 xl:grid-cols-2">
+        <Panel title="My students’ performance" actions={<Link href="/dashboard/instructor/students" className={buttonClass({ variant: "ghost", size: "sm" })}>All students</Link>}>
+          {studentRows.length ? (
+            <DataTable
+              caption="Performance in assigned cohorts"
+              rows={[...needingSupport, ...studentRows.filter((row) => !row.reasons.length)].slice(0, 8)}
+              getRowKey={(student) => student.id}
+              columns={[
+                { key: "student", header: "Student", cell: (student) => <Link className="font-semibold text-uhms-blue hover:underline" href={`/dashboard/students/${student.id}`}>{student.user.firstName} {student.user.lastName}</Link> },
+                { key: "grade", header: "Average grade", cell: (student) => student.average === null ? "—" : `${student.average}%` },
+                { key: "attendance", header: "Attendance", cell: (student) => student.rate === null ? "—" : `${student.rate}%` },
+                { key: "status", header: "Follow-up", cell: (student) => student.reasons.join(", ") || "—" },
+              ]}
+            />
+          ) : <EmptyState title="No active students" description="Students will appear here once enrolled in your cohorts." />}
+        </Panel>
+        <Panel title="Pending assessment queue" actions={<Link href="/dashboard/instructor/marking" className={buttonClass({ variant: "ghost", size: "sm" })}>Open marking queue</Link>}>
+          {markingQueue.length ? (
+            <ul className="divide-y divide-hairline">
+              {markingQueue.map((submission) => (
+                <li key={submission.id} className="py-2 text-sm">
+                  <Link href={`/dashboard/instructor/marking?submission=${encodeURIComponent(submission.id)}`} className="font-semibold text-slate-900 hover:text-uhms-blue hover:underline">
+                    {submission.assignment.title}
+                  </Link>
+                  <br />
+                  <Link href={`/dashboard/students/${submission.student.id}`} className="text-uhms-blue hover:underline">
+                    {submission.student.user.firstName} {submission.student.user.lastName}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : <EmptyState title="No assignments waiting" description="Submitted assignments appear here until graded. Project reviews are available in the marking queue." />}
+        </Panel>
+      </div>
+
       <div className="mt-6 grid gap-6 xl:grid-cols-[1fr_1fr]">
         <Panel title="Friday assessments" description="Published weekly tests coming up.">
           {fridayTests.length === 0 ? (
@@ -330,7 +430,7 @@ export default async function InstructorDashboardPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             <MetricCard
               label="Lessons without a record"
-              value={unrecorded.length}
+              value={unrecorded.length === 5 ? "5+" : unrecorded.length}
               detail="Past lessons not yet reported"
               icon={AlertTriangle}
               tone="rose"
@@ -362,6 +462,26 @@ export default async function InstructorDashboardPage() {
           ) : null}
         </Panel>
       </div>
+
+      <Panel className="mt-6" title="Curriculum delivery" description="Topics covered out of the distinct topics scheduled in each cohort’s approved plans.">
+        {delivery.size ? (
+          <ul className="space-y-4">
+            {cohorts.map((cohort) => {
+              const topics = delivery.get(cohort.id);
+              if (!topics) return null;
+              return (
+                <li key={cohort.id}>
+                  <div className="mb-2 flex flex-wrap justify-between gap-2 text-sm">
+                    <Link href={`/dashboard/cohorts/${cohort.id}`} className="font-semibold text-uhms-blue hover:underline">{cohort.name}</Link>
+                    <span>{topics.covered.size} of {topics.planned.size} topics covered</span>
+                  </div>
+                  <ProgressBar value={topics.covered.size} max={topics.planned.size} label={`${cohort.name} topic coverage`} />
+                </li>
+              );
+            })}
+          </ul>
+        ) : <EmptyState title="No topics scheduled" description="Link curriculum topics to approved lessons to track delivery here." />}
+      </Panel>
 
       <Panel
         className="mt-6"

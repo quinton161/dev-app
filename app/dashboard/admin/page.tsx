@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import {
   ArrowRight,
   BookOpen,
@@ -15,6 +16,7 @@ import { UserRole } from "@/src/generated/prisma/enums";
 import { prisma } from "@/src/lib/prisma";
 import { requireRole } from "@/src/lib/authorization";
 import { activeHubFilter } from "@/src/lib/hub-access";
+import { dashboardRouteForRole } from "@/src/lib/dashboard-routes";
 import {
   BarChart,
   buttonClass,
@@ -45,10 +47,13 @@ export default async function AdminDashboardPage() {
     UserRole.ADMIN,
     UserRole.ACADEMIC_COORDINATOR,
   ]);
+  if (session.user.role !== UserRole.ADMIN) redirect(dashboardRouteForRole(session.user.role));
   const hubFilter = await activeHubFilter(session);
   const cohortRelationFilter = { cohort: hubFilter };
 
   const today = startOfToday();
+  const tomorrow = new Date(today.getTime() + 86_400_000);
+  const todayLesson = { date: { gte: today, lt: tomorrow }, plan: { status: "APPROVED", ...cohortRelationFilter } };
   const horizon = new Date(today);
   horizon.setDate(horizon.getDate() + 14);
   const eightWeeksAgo = new Date(today);
@@ -66,6 +71,9 @@ export default async function AdminDashboardPage() {
     grades,
     upcoming,
     cohorts,
+    todaysLessons,
+    attendance,
+    pendingRegistrations,
   ] = await Promise.all([
     prisma.student.count({ where: { user: hubFilter } }),
     prisma.instructor.count({ where: { user: { ...hubFilter, isActive: true } } }),
@@ -113,7 +121,31 @@ export default async function AdminDashboardPage() {
         _count: { select: { enrollments: true, teachingPlans: true } },
       },
     }),
+    prisma.teachingPlanItem.findMany({
+      where: todayLesson,
+      orderBy: [{ startMinutes: "asc" }, { title: "asc" }],
+      take: 6,
+      select: { id: true, title: true, plan: { select: { cohort: { select: { name: true } } } } },
+    }),
+    prisma.attendance.groupBy({
+      by: ["status"],
+      where: {
+        OR: [
+          { planItem: todayLesson },
+          { planItemId: null, lessonRecord: { planItem: todayLesson } },
+        ],
+      },
+      _count: { _all: true },
+    }),
+    prisma.user.count({
+      where: { ...hubFilter, role: "STUDENT", deletedAt: null, registrationStatus: "PENDING" },
+    }),
   ]);
+
+  const present = attendance.find((row) => row.status === "PRESENT")?._count._all ?? 0;
+  const late = attendance.find((row) => row.status === "LATE")?._count._all ?? 0;
+  const absent = attendance.find((row) => row.status === "ABSENT")?._count._all ?? 0;
+  const recorded = present + late + absent;
 
   const gradedCount = grades.length;
   const averageScore =
@@ -163,17 +195,17 @@ export default async function AdminDashboardPage() {
   return (
     <PageFrame>
       <PageHeader
-        eyebrow="Institution overview"
-        title="Administration"
-        description="Live academic operations across every hub, cohort, curriculum track and assessment."
+        eyebrow="Hub operations"
+        title="Hub Admin"
+        description={session.user.name ? `Welcome, ${session.user.name}. Manage your hub’s daily academic operations.` : "Manage your hub’s daily academic operations."}
         actions={
           <>
             <Link
-              href="/dashboard/admin/assessments"
+              href="/dashboard/students"
               className={buttonClass({ variant: "primary" })}
             >
               <ListChecks size={16} aria-hidden="true" />
-              Manage assessments
+              Manage students
             </Link>
             <Link
               href="/dashboard/admin/analytics"
@@ -185,7 +217,7 @@ export default async function AdminDashboardPage() {
         }
       />
 
-      <StatGrid columns={4}>
+      <StatGrid columns={3}>
         <MetricCard
           label="Total students"
           value={studentCount}
@@ -200,20 +232,42 @@ export default async function AdminDashboardPage() {
           tone="emerald"
         />
         <MetricCard
-          label="Curriculum tracks"
+          label="Active curriculum tracks"
           value={curriculumCount}
-          detail={`${activeCohortCount} cohort${activeCohortCount === 1 ? "" : "s"} active`}
           icon={BookOpen}
           tone="slate"
         />
         <MetricCard
-          label="Published assessments"
-          value={publishedAssignments}
-          detail={`${draftPlans} plan${draftPlans === 1 ? "" : "s"} awaiting approval`}
+          label="Active cohorts"
+          value={activeCohortCount}
           icon={ClipboardCheck}
           tone="amber"
         />
+        <MetricCard label="Today's attendance" value={recorded ? `${Math.round(((present + late) / recorded) * 100)}%` : "—"} detail={`${present} present · ${late} late · ${absent} absent`} />
+        <MetricCard label="Pending registrations" value={pendingRegistrations} detail="Student accounts awaiting review" />
       </StatGrid>
+
+      <div className="mt-6 grid gap-6 xl:grid-cols-2">
+        <Panel title="Today's schedule" actions={<Link href="/dashboard/calendar" className={buttonClass({ variant: "ghost", size: "sm" })}>Open timetable</Link>}>
+          {todaysLessons.length ? (
+            <ul className="divide-y divide-hairline">
+              {todaysLessons.map((lesson) => (
+                <li key={lesson.id} className="py-2 text-sm">
+                  <p className="font-semibold">{lesson.title}</p>
+                  <p className="text-slate-600">{lesson.plan.cohort.name}</p>
+                </li>
+              ))}
+            </ul>
+          ) : <EmptyState title="No approved lessons today" description="Approved sessions will appear here when scheduled." />}
+        </Panel>
+        <Panel title="Pending actions">
+          <div className="flex flex-wrap gap-2">
+            <Link href="/dashboard/staff" className={buttonClass({ variant: "secondary" })}>Review registrations ({pendingRegistrations})</Link>
+            <Link href="/dashboard/teaching-plans" className={buttonClass({ variant: "secondary" })}>Teaching plan drafts ({draftPlans})</Link>
+            <Link href="/dashboard/cohorts" className={buttonClass({ variant: "secondary" })}>Manage cohorts</Link>
+          </div>
+        </Panel>
+      </div>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[1.15fr_1fr]">
         <Panel
