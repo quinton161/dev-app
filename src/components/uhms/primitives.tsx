@@ -350,16 +350,7 @@ export function formatLabel(value: string) {
 /*  Actions                                                                    */
 /* -------------------------------------------------------------------------- */
 
-const buttonVariants = {
-  primary:
-    "border border-uhms-blue bg-uhms-blue text-white hover:bg-uhms-navy",
-  secondary:
-    "border border-hairline bg-white text-slate-700 hover:border-slate-400 hover:bg-canvas",
-  ghost:
-    "border border-transparent text-slate-600 hover:border-hairline hover:bg-canvas hover:text-slate-900",
-  danger:
-    "border border-rose-700 bg-rose-700 text-white hover:bg-rose-800",
-} as const;
+type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 
 const buttonSizes = {
   sm: "min-h-8 px-3 py-1.5 text-xs gap-1.5",
@@ -367,29 +358,27 @@ const buttonSizes = {
 } as const;
 
 export function buttonClass({
-  variant = "primary",
   size = "md",
   className,
 }: {
-  variant?: keyof typeof buttonVariants;
+  variant?: ButtonVariant;
   size?: keyof typeof buttonSizes;
   className?: string;
 } = {}) {
   return cn(
-    "press inline-flex items-center justify-center rounded-lg font-semibold disabled:cursor-not-allowed disabled:opacity-60",
-    buttonVariants[variant],
+    "app-button press inline-flex items-center justify-center rounded-lg border font-semibold",
     buttonSizes[size],
     className,
   );
 }
 
 export function Button({
-  variant = "primary",
   size = "md",
   className,
+  variant,
   ...props
 }: ComponentPropsWithoutRef<"button"> & {
-  variant?: keyof typeof buttonVariants;
+  variant?: ButtonVariant;
   size?: keyof typeof buttonSizes;
 }) {
   return <button className={buttonClass({ variant, size, className })} {...props} />;

@@ -201,6 +201,7 @@ export default function DashboardShell({
           <motion.button
             key="sidebar-overlay"
             type="button"
+            data-dismiss-overlay=""
             aria-label="Close menu"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -433,10 +434,10 @@ export default function DashboardShell({
                             <button
                               key={item.href}
                               type="button"
-                              className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm text-slate-800 transition-colors duration-150 hover:bg-white/70"
+                              className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm"
                               onClick={() => navigate(item.href)}
                             >
-                              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-500/10 text-uhms-blue">
+                              <span className="flex h-7 w-7 items-center justify-center">
                                 <item.icon size={15} />
                               </span>
                               {item.label}
@@ -454,10 +455,10 @@ export default function DashboardShell({
                             <li key={`${item.href}-${item.label}`}>
                               <button
                                 type="button"
-                                className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm text-slate-800 transition-colors duration-150 hover:bg-white/70"
+                                className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm"
                                 onClick={() => navigate(item.href)}
                               >
-                                <item.icon size={16} className="text-uhms-blue" />
+                                <item.icon size={16} aria-hidden="true" />
                                 {item.label}
                               </button>
                             </li>
@@ -586,10 +587,10 @@ export default function DashboardShell({
                   {userName.charAt(0).toUpperCase()}
                 </span>
                 <span className="hidden text-left xl:block">
-                  <span className="block max-w-[10rem] truncate text-sm font-semibold text-slate-900">
+                  <span className="block max-w-[10rem] truncate text-sm font-semibold">
                     {userName}
                   </span>
-                  <span className="block text-[10px] text-slate-500">
+                  <span className="block text-[10px] text-white">
                     {formatLabel(role)}
                   </span>
                 </span>

@@ -148,13 +148,13 @@ export default function CurriculumDocuments({
               type="file"
               accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
               required
-              className="glass-field block w-full px-3 py-2 text-sm text-slate-700 file:mr-3 file:rounded-xl file:border-0 file:bg-white/70 file:px-3 file:py-2 file:font-semibold file:text-slate-700"
+              className="glass-field block w-full px-3 py-2 text-sm text-slate-700 file:mr-3 file:rounded-xl file:border-0 file:px-3 file:py-2 file:font-semibold"
             />
           </div>
           <button
             type="submit"
             disabled={isUploading}
-            className="press sheen-hover rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] font-semibold text-white shadow-[0_18px_34px_-18px_rgba(29,78,216,0.95),inset_0_1px_0_rgba(255,255,255,0.45)] transition hover:brightness-[1.06] disabled:cursor-not-allowed px-5 py-3 disabled:opacity-50"
+            className="press rounded-2xl border font-semibold transition disabled:cursor-not-allowed px-5 py-3 disabled:opacity-50"
           >
             {isUploading ? "Uploading..." : "Upload source"}
           </button>
@@ -396,7 +396,7 @@ function CurriculumDraftEditor({
           type="button"
           disabled={isSaving}
           onClick={() => void handleSave()}
-          className="press sheen-hover rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] font-semibold text-white shadow-[0_18px_34px_-18px_rgba(29,78,216,0.95),inset_0_1px_0_rgba(255,255,255,0.45)] transition hover:brightness-[1.06] disabled:cursor-not-allowed px-4 py-2 text-sm disabled:opacity-50"
+          className="press rounded-2xl border font-semibold transition disabled:cursor-not-allowed px-4 py-2 text-sm disabled:opacity-50"
         >
           {isSaving ? "Saving..." : "Save draft"}
         </button>

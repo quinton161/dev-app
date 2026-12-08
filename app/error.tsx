@@ -40,14 +40,14 @@ export default function RootError({
           <button
             type="button"
             onClick={() => reset()}
-            className="press sheen-hover inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_18px_34px_-18px_rgba(29,78,216,0.95)] transition hover:brightness-[1.06] sm:w-auto"
+            className="press inline-flex w-full items-center justify-center gap-2 rounded-2xl border px-5 py-2.5 text-sm font-semibold transition sm:w-auto"
           >
             <RotateCcw size={16} aria-hidden="true" />
             Try again
           </button>
           <Link
             href="/dashboard"
-            className="press-soft inline-flex w-full items-center justify-center rounded-2xl border border-white/70 bg-white/50 px-5 py-2.5 text-sm font-semibold text-slate-700 backdrop-blur-md transition hover:bg-white/80 sm:w-auto"
+            className="app-button press-soft inline-flex w-full items-center justify-center rounded-2xl border px-5 py-2.5 text-sm font-semibold transition sm:w-auto"
           >
             Back to dashboard
           </Link>

@@ -113,7 +113,7 @@ export function PasswordResetRequests({
                   type="button"
                   onClick={() => void issueLink(request.id)}
                   disabled={busyId === request.id}
-                  className="press sheen-hover rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] font-semibold text-white shadow-[0_18px_34px_-18px_rgba(29,78,216,0.95),inset_0_1px_0_rgba(255,255,255,0.45)] transition hover:brightness-[1.06] disabled:cursor-not-allowed inline-flex shrink-0 items-center gap-1.5 px-3 py-1.5 text-xs disabled:opacity-60"
+                  className="press rounded-2xl border font-semibold transition disabled:cursor-not-allowed inline-flex shrink-0 items-center gap-1.5 px-3 py-1.5 text-xs disabled:opacity-60"
                 >
                   <KeyRound size={13} aria-hidden="true" />
                   {busyId === request.id

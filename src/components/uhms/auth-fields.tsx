@@ -337,24 +337,17 @@ export function AuthSubmitButton({
   loading,
   loadingLabel = "Please wait...",
   disabled,
-  variant = "primary",
 }: {
   children: ReactNode;
   loading?: boolean;
   loadingLabel?: string;
   disabled?: boolean;
-  variant?: "primary" | "secondary";
 }) {
   return (
     <button
       type="submit"
       disabled={loading || disabled}
-      className={cn(
-        "press sheen-hover inline-flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60",
-        variant === "primary"
-          ? "border border-uhms-blue bg-uhms-blue text-white hover:bg-uhms-navy"
-          : "border border-hairline bg-white text-slate-700 hover:bg-canvas",
-      )}
+      className="app-button press inline-flex w-full items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-semibold"
     >
       {loading ? (
         <>

@@ -97,7 +97,7 @@ export default async function VerifyEmailPage({
           />
           <button
             type="submit"
-            className="press sheen-hover inline-flex items-center justify-center gap-2 rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_18px_34px_-18px_rgba(29,78,216,0.95)] transition hover:brightness-[1.06]"
+            className="press inline-flex items-center justify-center gap-2 rounded-2xl border px-4 py-2.5 text-sm font-semibold transition"
           >
             <Search size={15} aria-hidden="true" />
             Check status
@@ -171,7 +171,7 @@ function StatusCard({
         </p>
         <Link
           href="/login"
-          className="press mt-4 inline-flex items-center justify-center rounded-2xl border border-emerald-300/50 bg-[linear-gradient(135deg,#34d399,#059669)] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_16px_30px_-16px_rgba(5,150,105,0.9)] transition hover:brightness-105"
+          className="app-button press mt-4 inline-flex items-center justify-center rounded-2xl border px-4 py-2.5 text-sm font-semibold transition"
         >
           Sign in
         </Link>
@@ -193,7 +193,7 @@ function StatusCard({
         </p>
         <Link
           href="/register"
-          className="press mt-4 inline-flex items-center justify-center rounded-2xl border border-white/80 bg-white/70 px-4 py-2.5 text-sm font-semibold text-rose-800 shadow-sm backdrop-blur-md transition hover:bg-white/90"
+          className="app-button press mt-4 inline-flex items-center justify-center rounded-2xl border px-4 py-2.5 text-sm font-semibold transition"
         >
           Start a new registration
         </Link>
@@ -217,7 +217,7 @@ function StatusCard({
       <div className="mt-4 flex flex-wrap gap-2">
         <Link
           href="/verify-email"
-          className="press inline-flex items-center gap-2 rounded-2xl border border-white/80 bg-white/70 px-3.5 py-2 text-sm font-semibold text-amber-900 shadow-sm backdrop-blur-md transition hover:bg-white/90"
+          className="app-button press inline-flex items-center gap-2 rounded-2xl border px-3.5 py-2 text-sm font-semibold transition"
         >
           <Search size={14} aria-hidden="true" />
           Check again

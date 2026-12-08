@@ -116,13 +116,13 @@ export function ResetPasswordForm({ token = "" }: { token?: string }) {
         <div className="mt-5 grid gap-2 sm:grid-cols-2">
           <Link
             href="/forgot-password"
-            className="press inline-flex items-center justify-center rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_18px_34px_-18px_rgba(29,78,216,0.95)] transition hover:brightness-[1.06]"
+            className="app-button press inline-flex items-center justify-center rounded-2xl border px-4 py-2.5 text-sm font-semibold transition"
           >
             Request a reset link
           </Link>
           <Link
             href="/login"
-            className="press inline-flex items-center justify-center rounded-2xl border border-white/80 bg-white/60 px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm backdrop-blur-md transition hover:bg-white/85"
+            className="app-button press inline-flex items-center justify-center rounded-2xl border px-4 py-2.5 text-sm font-semibold transition"
           >
             Back to sign in
           </Link>
@@ -151,7 +151,7 @@ export function ResetPasswordForm({ token = "" }: { token?: string }) {
           </p>
           <Link
             href="/login"
-            className="press sheen-hover mt-6 inline-flex w-full items-center justify-center rounded-2xl border border-blue-300/50 bg-[linear-gradient(135deg,#3b76ff_0%,#1d4ed8_55%,#1636a0_100%)] px-4 py-3 text-sm font-semibold text-white shadow-[0_20px_38px_-18px_rgba(29,78,216,0.95)] transition hover:brightness-[1.06]"
+            className="app-button press mt-6 inline-flex w-full items-center justify-center rounded-2xl border px-4 py-3 text-sm font-semibold transition"
           >
             Sign in
           </Link>
